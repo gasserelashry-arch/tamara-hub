@@ -794,7 +794,15 @@
       position: relative;
       overflow-x: hidden;
     }
-    .container { max-width: 1480px; margin: 0 auto; position: relative; z-index: 1; }
+    /* Most of the page for UI; thin side gaps so design photo still peeks through */
+    .container {
+      max-width: none;
+      width: 94%;
+      margin: 0 auto;
+      padding: 0 12px;
+      position: relative;
+      z-index: 1;
+    }
 
     /* === Atmosphere stage: environment art only (no UI mockups) + real Atlas UI on top === */
     #atlas-greek-stage {
@@ -804,17 +812,22 @@
       pointer-events: none;
       overflow: hidden;
       background-color: #07030d;
-      background-image: url('assets/atlas-atm-dark.jpg?v=atm2');
+      background-image: url('assets/atlas-atm-dark.jpg?v=nolaurel1');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
+      transition: filter 0.55s ease, transform 0.55s ease;
+    }
+    /* After verification — blur photo so focus stays on the workflow */
+    #atlas-greek-stage.is-blurred {
+      filter: blur(14px) saturate(0.85) brightness(0.72);
+      transform: scale(1.06);
     }
     html[data-theme="dark"] body { background-color: #07030d; background-image: none; }
     #atlas-greek-stage::after {
       content: '';
       position: absolute;
       inset: 0;
-      /* soft center only — keep columns/rails/laurels from atmosphere visible */
       background: radial-gradient(ellipse 55% 52% at 50% 48%, rgba(7,3,13,0.55) 0%, rgba(7,3,13,0.2) 55%, transparent 78%);
       pointer-events: none;
     }
@@ -822,180 +835,70 @@
     html[data-theme="light"] #atlas-greek-stage {
       display: block;
       background-color: #efe4d4;
-      background-image: url('assets/atlas-atm-light.jpg?v=clear4');
+      background-image: url('assets/atlas-atm-light.jpg?v=nolaurel1');
     }
     html[data-theme="light"] #atlas-greek-stage::after {
       background: radial-gradient(ellipse 55% 52% at 50% 46%, rgba(250,246,240,0.55) 0%, rgba(250,246,240,0.22) 55%, transparent 80%);
     }
     html[data-theme="light"] body { background-color: #efe4d4; background-image: none; }
 
-    /*
-      Greek rails — crop from the clear reference photo (same pattern as the image).
-      No SVG redraw, no soft filters that blur the metal.
-    */
-    html[data-theme="light"] #atlas-greek-stage::before {
-      content: '';
-      display: block !important;
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 28px;
-      z-index: 2;
-      background-color: #0c0306;
-      background-image: url('assets/greek-meander-light-exact.png?v=clear4');
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-position: center top;
-      filter: none;
-      image-rendering: auto;
-      box-shadow: none;
-    }
+    /* No Greek strips / flower overlays — photo only */
+    html[data-theme="light"] #atlas-greek-stage::before,
     html[data-theme="dark"] #atlas-greek-stage::before {
-      content: '';
-      display: block !important;
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 28px;
-      z-index: 2;
-      background-color: #0c0306;
-      background-image: url('assets/greek-meander-light-exact.png?v=clear4');
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-position: center top;
-      filter: none;
-      image-rendering: auto;
-      box-shadow: none;
+      content: none !important;
+      display: none !important;
     }
-    html[data-theme="light"] .greek-meander-light-bottom {
-      display: block !important;
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 28px;
-      z-index: 2;
-      background-color: #0c0306;
-      background-image: url('assets/greek-meander-light-exact.png?v=clear4');
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-position: center bottom;
-      filter: none;
-      box-shadow: none;
-    }
-    html[data-theme="dark"] .greek-meander-dark-bottom {
-      display: block !important;
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 28px;
-      z-index: 2;
-      background-color: #0c0306;
-      background-image: url('assets/greek-meander-light-exact.png?v=clear4');
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-position: center bottom;
-      filter: none;
-      box-shadow: none;
-    }
-    html[data-theme="dark"] .greek-meander-light-bottom { display: none !important; }
-    html[data-theme="light"] .greek-meander-dark-bottom { display: none !important; }
-
-    /* Atmosphere already has columns/laurels — hide simple SVG overlays */
+    .greek-meander-light-bottom,
+    .greek-meander-dark-bottom,
     #atlas-greek-stage .greek-column,
     #atlas-greek-stage .greek-corner,
     #atlas-greek-stage .greek-veins,
-    #atlas-greek-stage .greek-meander { display: none !important; }
+    #atlas-greek-stage .greek-meander {
+      display: none !important;
+    }
 
-    /* Atlas tool banner — under page Greek rail; NO Greek painted on the bar itself */
-    /* Shape: rounded (not sharp) + half width centered — colors unchanged */
+    /* Atlas banner — restored pre-photo shape: full content width, rounded card */
     html[data-theme="light"] .top-nav {
       background: linear-gradient(180deg, #12121f 0%, #050510 48%, #0c0c18 100%) !important;
       border: 1.5px solid rgba(197, 160, 89, 0.55) !important;
       box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important;
       padding-top: 14px !important;
-      margin-top: 10px !important;
-      margin-bottom: 14px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      width: 50% !important;
-      max-width: 920px !important;
-      min-width: 320px !important;
+      margin-top: 12px !important;
+      margin-bottom: 16px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
       position: relative;
       overflow: hidden !important;
       border-radius: 18px !important;
     }
-    /* Dark Atlas banner — keep purple colors; rounded + half width only */
     html[data-theme="dark"] .top-nav {
-      background:
-        linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 30%, transparent 58%, rgba(0,0,0,0.30) 100%),
-        linear-gradient(90deg,
-          #050014 0%,
-          #0C021D 8%,
-          #1A0A2F 28%,
-          #3B1A6C 50%,
-          #1A0A2F 72%,
-          #0C021D 92%,
-          #050014 100%) !important;
-      border: 1px solid rgba(90, 50, 140, 0.45) !important;
-      box-shadow:
-        0 12px 32px rgba(0,0,0,0.55),
-        inset 0 1px 0 rgba(255,255,255,0.14),
-        inset 0 -1px 0 rgba(0,0,0,0.35) !important;
+      background: linear-gradient(180deg, #12121f 0%, #050510 48%, #0c0c18 100%) !important;
+      border: 1.5px solid rgba(197, 160, 89, 0.55) !important;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important;
       padding-top: 14px !important;
-      margin-top: 10px !important;
-      margin-bottom: 14px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      width: 50% !important;
-      max-width: 920px !important;
-      min-width: 320px !important;
+      margin-top: 12px !important;
+      margin-bottom: 16px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
       position: relative;
       overflow: hidden !important;
       border-radius: 18px !important;
-    }
-    /* Dark: ATLAS = silver metallic shine; Decision Engine = bronze shine */
-    html[data-theme="dark"] .top-nav .brand-title {
-      background-image: linear-gradient(180deg, #ffffff 0%, #f0eef4 22%, #c8c4d0 48%, #8e8a98 72%, #d8d4e0 100%) !important;
-      background-size: 100% 100% !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      filter: drop-shadow(0 0 6px rgba(220,210,255,0.35)) drop-shadow(0 1px 0 rgba(0,0,0,0.6)) !important;
-    }
-    html[data-theme="dark"] .top-nav .brand-sub span {
-      background-image: linear-gradient(180deg, #e8c898 0%, #c9a070 28%, #a87840 55%, #6e4020 78%, #d4b078 100%) !important;
-      background-size: 100% 100% !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      filter: drop-shadow(0 0 5px rgba(201,160,112,0.35)) drop-shadow(0 1px 0 rgba(0,0,0,0.5)) !important;
     }
     html[data-theme="light"] .top-nav::before,
-    html[data-theme="light"] .top-nav::after {
+    html[data-theme="light"] .top-nav::after,
+    html[data-theme="dark"] .top-nav::before,
+    html[data-theme="dark"] .top-nav::after {
       content: none !important;
       display: none !important;
       height: 0 !important;
       background: none !important;
     }
-    /* Dark Atlas satin sweep highlight */
-    html[data-theme="dark"] .top-nav::before {
-      content: '' !important;
-      display: block !important;
-      position: absolute !important;
-      left: 0; right: 0; top: 0;
-      height: 45% !important;
-      background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 60%, transparent 100%) !important;
-      pointer-events: none;
-      z-index: 0;
-    }
-    html[data-theme="dark"] .top-nav::after {
-      content: '' !important;
-      display: block !important;
-      position: absolute !important;
-      left: 8%; right: 8%; top: 0;
-      height: 2px !important;
-      background: linear-gradient(90deg, transparent, rgba(201,160,112,0.55), transparent) !important;
-      pointer-events: none;
-      z-index: 1;
-    }
-    html[data-theme="dark"] .top-nav > * { position: relative; z-index: 2; }
-    /* #atlas-nav-greek-under removed — no Greek strip under Atlas banner */
 
     /* Light verification — white card like photo 1; white framed steps */
     html[data-theme="light"] #gate-screen.gate-card {
@@ -1538,11 +1441,11 @@
       background: linear-gradient(135deg, #5300BA 0%, #7100D3 50%, #9600F1 100%) !important;
       border: 2px solid #d4af37 !important;
       box-shadow: 0 8px 28px rgba(83, 0, 186, 0.35) !important;
-      width: 50% !important;
-      max-width: 920px !important;
-      min-width: 320px !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
       border-radius: 18px !important;
     }
     html[data-theme="light"] .top-nav .brand-title,
@@ -17299,8 +17202,10 @@ function initData() {
     try {
       var gateScreen = document.getElementById('gate-screen');
       var workflowScreen = document.getElementById('workflow-screen');
+      var stage = document.getElementById('atlas-greek-stage');
       if (gateScreen) gateScreen.style.display = 'none';
       if (workflowScreen) workflowScreen.style.display = 'grid';
+      if (stage) stage.classList.add('is-blurred');
       renderSidebarTopics();
       if (cmsData && cmsData.topics && cmsData.topics.length > 0) {
         selectTopic(cmsData.topics[0].id);
@@ -17318,8 +17223,10 @@ function initData() {
     validateGate();
     var workflowScreen = document.getElementById('workflow-screen');
     var gateScreen = document.getElementById('gate-screen');
+    var stage = document.getElementById('atlas-greek-stage');
     if (workflowScreen) workflowScreen.style.display = 'none';
     if (gateScreen) gateScreen.style.display = 'block';
+    if (stage) stage.classList.remove('is-blurred');
   }
 
 
