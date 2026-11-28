@@ -789,8 +789,8 @@
     body {
       background-color: var(--bg-canvas);
       color: var(--text-bright);
-      /* Greek rail removed — small top gap so design photo peeks above Atlas banner */
-      padding: 14px 16px 28px;
+      /* nudge Atlas banner slightly higher (size unchanged) */
+      padding: 28px 16px 28px;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
@@ -858,7 +858,7 @@
       display: none !important;
     }
 
-    /* Atlas banner — same place as marked screenshot: near top, rounded, full content width */
+    /* Atlas banner — size unchanged; only shifted slightly up */
     html[data-theme="light"] .top-nav {
       background: linear-gradient(180deg, #12121f 0%, #050510 48%, #0c0c18 100%) !important;
       border: 1.5px solid rgba(197, 160, 89, 0.55) !important;
@@ -877,7 +877,7 @@
     }
     html[data-theme="dark"] .top-nav {
       background: linear-gradient(180deg, #12121f 0%, #050510 48%, #0c0c18 100%) !important;
-      border: 1.5px solid rgba(180, 120, 200, 0.35) !important;
+      border: 1.5px solid rgba(197, 160, 89, 0.55) !important;
       box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important;
       padding-top: 14px !important;
       margin-top: 0 !important;
