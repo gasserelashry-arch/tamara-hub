@@ -2603,7 +2603,7 @@
     "revoke_id": "DATA RECALIBRATION: Compare customer ID snippet against CS Hub for OCR/spelling typos or legal name changes. Escalate to Tech Support.",
     "phone_archiving": "OWNERSHIP PROOF GATE: Customer on recycled number must provide NID, Telecom contract, and Tawakkalna/Absher verification. Cross-linked to Unregistered Dues and Phone Number Change.",
     "unregistered_dues": "PROBE LOCATION FIRST: Determine if unauthorized dues reside under customer's National ID (National ID Fraud) or are linked to a recycled mobile number (Phone Number Archiving). If account is recognized, enforce full 4-point verification before disclosing details.",
-    "dispute": "CLAIM CASE STATUS RULE\n• Customer raises a claim OR Care raises the claim in CS Hub → Salesforce status = Closed.\n• Claim SLA inquiry / Tier+BP guidance (no ticket handoff) → Closed.\n• Working ONLY when the case is passed to another team (Dispute desk escalation, Tech Support ops, Trust & Safety security).\n\nCLAIMS TEAM ROUTING\n• Order claims / Buyer Protection / Claim SLA / Refund blocked by merchant → escalate to Dispute.\n• Tech Support ONLY for technical ops: refund not triggered, incorrect refund amount, loan≠order status, payment capture/gateway failures.\n• Trust & Safety stays for security fraud: National ID fraud, phone archiving, unrecognized-charge fraud, blacklisted device/phone.\n• Never communicate Action SLA to the customer.\n\nNEW CLAIM POLICY: Before raising ANY claim, customer must contact the merchant and wait 72 hours.\nClaim macros: Dispute Rejected - No Refund; Stuck Approved Order; External Dispute - First Interaction.\n\nNEW CLAIM POLICY (mandatory): Before raising ANY claim, the customer must contact the merchant and wait 72 hours. Do not create/raise a claim until the 72-hour wait after merchant contact is met (unless a separate critical exception is explicitly documented).\n\nCLAIMS & DISPUTES SOP: Claims can be raised in-app by the customer or created by agents in CS Hub. SLA strictly depends on Merchant Tier and Buyer Protection Eligibility: T0-T2 Eligible (Comms: Within 10 days, Action: 7 days), T0-T2 Ineligible (Comms: 21 days, Action: 21 days), T3 Eligible (Comms: Within 10 days, Action: 7 days), T3 Ineligible (Comms: 10 days, Action: 11 days). Never communicate Action SLA to the customer. When creating claims in CS Hub, use Macro 'External Dispute - First Interaction' in comments, then send 'Dispute Raised - Eligible for Buyer Protection' or 'Dispute Raised - Not Eligible for Buyer Protection' and submit as Closed.",
+    "dispute": "CLAIMS NAVIGATION (guided)\nA) Raise claim: 72h gate → Order STATUS → ISSUE → Merchant TIER → Buyer Protection → CS Hub Raise Claim\nB) SLA inquiry: Tier → BP → Comms/Action SLA (never tell Action SLA to customer)\nC) Resolution outcomes\nD) Cancel claim\nE) Stuck Approved/Authorized: Status → Issue (72h+ OR merchant cannot locate) → Exception List → Time-sensitive (flight/hotel 30m, consumable 3h, else 72h) → Evidence → cancel only if validated\n\nSTUCK APPROVED (KB)\n• Issue if Approved >72h OR merchant cannot locate (any date)\n• Exception List merchants auto-expire — do NOT cancel manually\n• Evidence: merchant chat screenshot required before cancel\n• Validate evidence + SLA + fraud flags before cancel/refund\n\nCASE STATUS: claim raised / Tier+BP guidance → Closed; handoff to Dispute/Tech/T&S → Working\nROUTING: order claims/BP/SLA → Dispute; tech ops → Tech; security fraud → T&S\nMacros: External Dispute - First Interaction; Stuck Approved Order; Dispute Rejected - No Refund",
     "open_banking": "OPEN BANKING UAE: Seamless direct debit setup via Central Bank-regulated Open Banking. Guides users to link their bank accounts for automated repayments. Do not collect bank credentials over the phone.",
     "tamaras_wallet": "TAMARA WALLET: Wallet balances come from cashback campaigns (Farah/PIF) or BPP goodwill refunds. Wallet funds can be used for order checkout; withdrawable funds can be paid out to registered IBAN.",
     "collection_process": "COLLECTIONS PROCESS: Automated payment reminders and collections notices trigger based on overdue days. Promise to Pay (PTP) can be registered to temporarily pause outbound reminder calls.",
@@ -3045,7 +3045,7 @@
       "id": "dispute",
       "tag": "Topic 42",
       "name": "Dispute & Claims Handling",
-      "desc": "Complete claims lifecycle: in-app & CS Hub creation, validation, SLA matrix by Merchant Tier & BP eligibility, claim resolution (Accept/Reject), and stuck approved orders.",
+      "desc": "Guided claims: Status → Issue → Tier → BP; Stuck Approved with exception list + time-sensitive rules; SLA by Tier→BP; resolution & cancel paths.",
       "relatedTopics": [
         "refunds_cancellations",
         "contact_merchant",
@@ -4511,107 +4511,280 @@
     },
     "dispute": {
       "step1": {
-        "prompt": "Step 1: What stage or aspect of the Claim / Dispute lifecycle are you handling?",
+        "prompt": "Claims navigation — select the path (every raise-claim path must confirm Status → Issue → Tier → BP):",
         "options": [
           {
-            "text": "0. NEW: Has customer contacted merchant and waited 72h? (required before raising ANY claim)",
+            "text": "A. Raise / Create a Claim (72h gate → Status → Issue → Merchant Tier → Buyer Protection)",
             "next": "step_claim_72h"
           },
           {
-            "text": "A. Claim Creation & In-App Validation (Customer submitted in app OR agent creating in CS Hub)",
-            "next": "step_dispute_creation"
+            "text": "B. Claim SLA Inquiry (Merchant Tier → Buyer Protection → Comms/Action SLA)",
+            "next": "step_dispute_sla_tier"
           },
           {
-            "text": "B. Claim SLA Inquiry & Tracking (Checking Comms vs Action SLA by Merchant Tier & Buyer Protection)",
-            "next": "step_dispute_sla"
-          },
-          {
-            "text": "C. Claim Resolution & Final Outcome (Merchant Accepted, Tamara Accepted / Goodwill, or Tamara Rejected)",
+            "text": "C. Claim Resolution & Final Outcome (Accept / Reject)",
             "next": "step_dispute_resolution"
           },
           {
-            "text": "D. Customer Requests to Cancel an Existing Dispute",
+            "text": "D. Cancel an existing Claim / Dispute",
             "next": "CLAIM_CANCEL_BY_CUST"
           },
           {
-            "text": "E. Stuck Approved Order (Authorized/Approved on Tamara but unfulfilled or cancelled at store)",
-            "next": "CLAIM_STUCK_APPROVED_ORDER"
-          }
-        ]
-      },
-      "step_dispute_creation": {
-        "prompt": "Step 2 (Creation & Validation): What is the specific creation scenario?",
-        "options": [
-          {
-            "text": "STOP: 72h after merchant contact not met → do not create claim",
-            "next": "CLAIM_72H_WAIT"
-          },
-          {
-            "text": "1. In-App Claim Validation: Claim has dummy or invalid email (e.g. merchant.com or phone@tamara)",
-            "next": "CLAIM_VALIDATE_INVALID_EMAIL"
-          },
-          {
-            "text": "2. Agent creating Claim in CS Hub: Customer is ELIGIBLE for Buyer Protection (Smart OR Non-Smart PIF)",
-            "next": "CLAIM_CSHUB_CREATE_BP_ELIGIBLE"
-          },
-          {
-            "text": "3. Agent creating Claim in CS Hub: Customer is NOT ELIGIBLE for Buyer Protection (Installments non-smart / intangible)",
-            "next": "CLAIM_CSHUB_CREATE_BP_INELIGIBLE"
-          }
-        ]
-      },
-      "step_dispute_sla": {
-        "prompt": "Step 2 (SLA Matrix): What is the Merchant Tier and Buyer Protection (BP) Eligibility?",
-        "options": [
-          {
-            "text": "1. Merchant Tier T0 to T2 | Buyer Protection Eligible (✅) -> Comms: Within 10 days | Action: 7 days",
-            "next": "CLAIM_SLA_T0_T2_BP"
-          },
-          {
-            "text": "2. Merchant Tier T0 to T2 | Buyer Protection Ineligible (❌) -> Comms: 21 days | Action: 21 days",
-            "next": "CLAIM_SLA_T0_T2_NO_BP"
-          },
-          {
-            "text": "3. Merchant Tier T3 | Buyer Protection Eligible (✅) -> Comms: Within 10 days | Action: 7 days",
-            "next": "CLAIM_SLA_T3_BP"
-          },
-          {
-            "text": "4. Merchant Tier T3 | Buyer Protection Ineligible (❌) -> Comms: 10 days | Action: 11 days",
-            "next": "CLAIM_SLA_T3_NO_BP"
-          }
-        ]
-      },
-      "step_dispute_resolution": {
-        "prompt": "Step 2 (Resolution Outcome): How is the claim being concluded?",
-        "options": [
-          {
-            "text": "1. Merchant Accepted: Store approved refund (Auto-closed or resolve in CS hub with 0 amount)",
-            "next": "CLAIM_RES_ACCEPT_MERCHANT"
-          },
-          {
-            "text": "2. Tamara Accepted: SLA breached, or customer proof more conclusive, or lesser refund (Wallet/Merchant payout)",
-            "next": "CLAIM_RES_ACCEPT_TAMARA"
-          },
-          {
-            "text": "3. Tamara Rejected: Merchant evidence is more conclusive (Proof of delivery or valid offline compensation)",
-            "next": "CLAIM_RES_REJECT_TAMARA"
-          },
-          {
-            "text": "4. Dispute Rejected - No Refund (macro) — not eligible after investigation",
-            "next": "CLAIM_RES_REJECT_NO_REFUND"
+            "text": "E. Stuck Approved / Authorized Order (exception list + time-sensitive rules)",
+            "next": "step_stuck_confirm_status"
           }
         ]
       },
       "step_claim_72h": {
-        "prompt": "72-hour claim gate — has the customer contacted the merchant and waited 72 hours?",
+        "prompt": "Gate 1 — 72h claim policy: has the customer contacted the merchant AND waited 72 hours?",
         "options": [
           {
-            "text": "NO — advise contact merchant and wait 72h (do not raise claim yet)",
+            "text": "NO — stop; advise contact merchant and wait 72h (do not raise claim)",
             "next": "CLAIM_72H_WAIT"
           },
           {
-            "text": "YES — 72h completed → continue claim creation",
-            "next": "step_dispute_creation"
+            "text": "YES — 72h completed (or critical stuck-approved exception path applies) → confirm order STATUS",
+            "next": "step_claim_order_status"
+          }
+        ]
+      },
+      "step_claim_order_status": {
+        "prompt": "Gate 2 — Confirm the ORDER STATUS in CS Hub (Order Details):",
+        "options": [
+          {
+            "text": "Order (Approved) — stuck / not fulfilled by merchant",
+            "next": "step_stuck_issue_gate"
+          },
+          {
+            "text": "Authorized (auth hold) — not captured / merchant cannot process",
+            "next": "step_stuck_issue_gate"
+          },
+          {
+            "text": "Captured / Updated / other active status — standard claim issue",
+            "next": "step_claim_issue"
+          },
+          {
+            "text": "In-app claim validation only (dummy/invalid email)",
+            "next": "CLAIM_VALIDATE_INVALID_EMAIL"
+          }
+        ]
+      },
+      "step_claim_issue": {
+        "prompt": "Gate 3 — What is the ORDER ISSUE / claim reason?",
+        "options": [
+          {
+            "text": "Not received / not as described / return or cancellation not processed",
+            "next": "step_claim_tier"
+          },
+          {
+            "text": "Merchant refund blocked / mediation needed",
+            "next": "step_claim_tier"
+          },
+          {
+            "text": "Merchant cannot locate order / unsuccessful / cannot process (stuck approved evidence)",
+            "next": "step_stuck_exception"
+          }
+        ]
+      },
+      "step_claim_tier": {
+        "prompt": "Gate 4 — Confirm MERCHANT TIER (required before Raise Claim / SLA):",
+        "options": [
+          { "text": "T0", "next": "step_claim_bp" },
+          { "text": "T1", "next": "step_claim_bp" },
+          { "text": "T2", "next": "step_claim_bp" },
+          { "text": "T3", "next": "step_claim_bp" }
+        ]
+      },
+      "step_claim_bp": {
+        "prompt": "Gate 5 — Is the customer BUYER PROTECTION eligible? Then raise claim in CS Hub (Order Details → Raise Claim).",
+        "options": [
+          {
+            "text": "Yes — BP Eligible (Smart any plan, OR Non-Smart PIF + eligible physical goods ≤120 days)",
+            "next": "CLAIM_CSHUB_CREATE_BP_ELIGIBLE"
+          },
+          {
+            "text": "No — BP Ineligible (Non-Smart installments / intangible / services / >120 days / blacklisted)",
+            "next": "CLAIM_CSHUB_CREATE_BP_INELIGIBLE"
+          }
+        ]
+      },
+      "step_dispute_sla_tier": {
+        "prompt": "Claims SLA — Step 1: What is the Merchant Tier?",
+        "options": [
+          { "text": "T0", "next": "step_dispute_sla_bp_t0t2" },
+          { "text": "T1", "next": "step_dispute_sla_bp_t0t2" },
+          { "text": "T2", "next": "step_dispute_sla_bp_t0t2" },
+          { "text": "T3", "next": "step_dispute_sla_bp_t3" }
+        ]
+      },
+      "step_dispute_sla_bp_t0t2": {
+        "prompt": "Claims SLA — Step 2 (Tier T0–T2): Buyer Protection eligible?",
+        "options": [
+          {
+            "text": "Yes — BP Eligible → Comms within 10 days | Action 7 days (internal)",
+            "next": "CLAIM_SLA_T0_T2_BP"
+          },
+          {
+            "text": "No — BP Ineligible → Comms 21 days | Action 21 days (internal)",
+            "next": "CLAIM_SLA_T0_T2_NO_BP"
+          }
+        ]
+      },
+      "step_dispute_sla_bp_t3": {
+        "prompt": "Claims SLA — Step 2 (Tier T3): Buyer Protection eligible?",
+        "options": [
+          {
+            "text": "Yes — BP Eligible → Comms within 10 days | Action 7 days (internal)",
+            "next": "CLAIM_SLA_T3_BP"
+          },
+          {
+            "text": "No — BP Ineligible → Comms 10 days | Action 11 days (internal)",
+            "next": "CLAIM_SLA_T3_NO_BP"
+          }
+        ]
+      },
+      "step_dispute_sla": {
+        "prompt": "Claims SLA — start with Merchant Tier:",
+        "options": [
+          { "text": "Continue → select Merchant Tier first", "next": "step_dispute_sla_tier" }
+        ]
+      },
+      "step_dispute_creation": {
+        "prompt": "Claim creation must follow Status → Issue → Tier → BP. Continue:",
+        "options": [
+          { "text": "Continue guided claim creation", "next": "step_claim_72h" }
+        ]
+      },
+      "step_dispute_resolution": {
+        "prompt": "Claim Resolution — how is the claim being concluded?",
+        "options": [
+          {
+            "text": "1. Merchant Accepted (store approved refund)",
+            "next": "CLAIM_RES_ACCEPT_MERCHANT"
+          },
+          {
+            "text": "2. Tamara Accepted (SLA breach / stronger customer proof / goodwill)",
+            "next": "CLAIM_RES_ACCEPT_TAMARA"
+          },
+          {
+            "text": "3. Tamara Rejected (merchant evidence stronger)",
+            "next": "CLAIM_RES_REJECT_TAMARA"
+          },
+          {
+            "text": "4. Dispute Rejected - No Refund (macro)",
+            "next": "CLAIM_RES_REJECT_NO_REFUND"
+          }
+        ]
+      },
+      "step_stuck_confirm_status": {
+        "prompt": "Stuck Approved — Gate 1: Is CS Hub status Order (Approved) or Authorized?",
+        "options": [
+          {
+            "text": "YES — Approved or Authorized (auth hold / not fulfilled)",
+            "next": "step_stuck_issue_gate"
+          },
+          {
+            "text": "NO — payment captured but order never reached Approved (different stuck path)",
+            "next": "ORD_STUCK_ESC"
+          }
+        ]
+      },
+      "step_stuck_issue_gate": {
+        "prompt": "Stuck Approved — Gate 2: When is Approved considered an ISSUE?",
+        "options": [
+          {
+            "text": "Approved on CS Hub for MORE than 72 hours",
+            "next": "step_stuck_exception"
+          },
+          {
+            "text": "Merchant cannot locate the order (any date) — customer has / will provide chat proof",
+            "next": "step_stuck_exception"
+          },
+          {
+            "text": "Approved less than 72h AND merchant still processing — NOT yet an issue",
+            "next": "CLAIM_STUCK_NOT_YET_ISSUE"
+          }
+        ]
+      },
+      "step_stuck_exception": {
+        "prompt": "Stuck Approved — Gate 3: Is the merchant on the Exception List (auto-expire approved orders)? Examples: Al Ahli, Flyadeal, Mrsool, Trip.com, GEIDEA, Mobily, Mazeed, Yaqoot, Saudia, Fitness First, Clarins, Lebara, Salam, Wasalt, Wingie, …",
+        "options": [
+          {
+            "text": "YES — on Exception List → do NOT cancel manually (auto-cancels)",
+            "next": "CLAIM_STUCK_EXCEPTION_NO_ACTION"
+          },
+          {
+            "text": "NO — not on Exception List → check time-sensitive rules",
+            "next": "step_stuck_timesensitive"
+          }
+        ]
+      },
+      "step_stuck_timesensitive": {
+        "prompt": "Stuck Approved — Gate 4: Is the order TIME-SENSITIVE?",
+        "options": [
+          {
+            "text": "YES — Flight tickets / hotel reservations / timed bookings",
+            "next": "step_stuck_ts_flight"
+          },
+          {
+            "text": "YES — Consumable (food, medicine, etc.)",
+            "next": "step_stuck_ts_consumable"
+          },
+          {
+            "text": "NO — not time-sensitive",
+            "next": "step_stuck_not_ts"
+          }
+        ]
+      },
+      "step_stuck_ts_flight": {
+        "prompt": "Time-sensitive (flight/hotel): has Approved status been unchanged for 30+ minutes?",
+        "options": [
+          {
+            "text": "YES ≥30 min → collect evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          },
+          {
+            "text": "NO <30 min → wait for threshold / merchant action",
+            "next": "CLAIM_STUCK_WAIT_THRESHOLD"
+          }
+        ]
+      },
+      "step_stuck_ts_consumable": {
+        "prompt": "Time-sensitive (consumable): has Approved status been unchanged for 3+ hours?",
+        "options": [
+          {
+            "text": "YES ≥3 hours → collect evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          },
+          {
+            "text": "NO <3 hours → wait for threshold / merchant action",
+            "next": "CLAIM_STUCK_WAIT_THRESHOLD"
+          }
+        ]
+      },
+      "step_stuck_not_ts": {
+        "prompt": "Not time-sensitive — how long since the order / Approved age?",
+        "options": [
+          {
+            "text": "Less than 72 hours → advise customer to raise claim via the app",
+            "next": "CLAIM_STUCK_ADVISE_APP_CLAIM"
+          },
+          {
+            "text": "72 hours or more → collect evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          }
+        ]
+      },
+      "step_stuck_evidence": {
+        "prompt": "Evidence gate — screenshot of customer↔merchant chat confirming order not in system / unsuccessful / cannot process?",
+        "options": [
+          {
+            "text": "YES — evidence ready; also validate SLA + fraud flags → cancel / release auth",
+            "next": "CLAIM_STUCK_CANCEL_VALIDATED"
+          },
+          {
+            "text": "NO — request evidence before cancelling",
+            "next": "CLAIM_STUCK_NEED_EVIDENCE"
           }
         ]
       }
@@ -7367,7 +7540,7 @@
     },
     "CLAIM_CSHUB_CREATE_BP_ELIGIBLE": {
       "headline": "CS Hub Claim Creation: Buyer Protection Eligible (✅)",
-      "agent_expl": "NEW CLAIM POLICY (mandatory): Before raising ANY claim, the customer must contact the merchant and wait 72 hours. Do not create/raise a claim until the 72-hour wait after merchant contact is met (unless a separate critical exception is explicitly documented).\n\nCustomer cannot/does not want to raise claim via app. Evidence is valid.\nConfirm Buyer Protection Eligibility:\n- Smart Subscribers: BPP applies to all orders (regardless of payment type).\n- Non-Smart Subscribers: BPP applies to PIF (Pay in Full) orders only.\n- Criteria: Order <= 120 days, account not blacklisted, online or in-store with scheduled delivery, physical merchandise (not customer-made, not services, not intangible, not cash equivalent).\nAction: CS panel > Order details tab > 'Raise Claim'. Fill in info (whole order = captured amount; specific item = item price). Link SF case. In comment field use Macro 'External Dispute - First Interaction', click 'Raise claim'.\nReply to customer with Macro: Dispute Raised - Eligible for Buyer Protection.\nSubmit as Closed.",
+      "agent_expl": "GATES COMPLETED: 72h merchant contact ✓ → Order STATUS confirmed ✓ → ISSUE confirmed ✓ → Merchant TIER confirmed ✓ → BP Eligible ✓\n\nNEW CLAIM POLICY: Do not raise until 72h after merchant contact (unless stuck-approved critical path).\nBP rules:\n- Smart: BPP on all orders\n- Non-Smart: BPP on PIF only\n- Order ≤120 days, not blacklisted, physical merchandise (not services/intangible/cash equivalent)\n\nAction: CS Hub > Order Details > yellow 'Raise Claim' → enter amount (whole order = captured; item = item price) → Link SF case → Macro 'External Dispute - First Interaction' in comment → Raise claim.\nCustomer macro: Dispute Raised - Eligible for Buyer Protection.\nSubmit Closed. Never tell Action SLA to customer.",
       "cust_msg": "We have raised a formal claim on your behalf with the merchant under Tamara's Buyer Protection Program. We will follow up directly with the store to ensure resolution.",
       "system_action": "CS panel > Order details > 'Raise Claim'. Enter captured/item amount. Link SF case. Comment: Macro 'External Dispute - First Interaction'. Send Macro: Dispute Raised - Eligible for Buyer Protection. Submit as Closed.",
       "comment_template": "Action: CS Hub Claim Creation\nBuyer Protection Eligibility: Eligible (✅)\nClaim Type: Order/Item Dispute\nLinked SF Case. Macro: External Dispute - First Interaction submitted in portal.",
@@ -7389,7 +7562,7 @@
     },
     "CLAIM_CSHUB_CREATE_BP_INELIGIBLE": {
       "headline": "CS Hub Claim Creation: Buyer Protection Ineligible (❌)",
-      "agent_expl": "NEW CLAIM POLICY (mandatory): Before raising ANY claim, the customer must contact the merchant and wait 72 hours. Do not create/raise a claim until the 72-hour wait after merchant contact is met (unless a separate critical exception is explicitly documented).\n\nCustomer cannot/does not want to raise via app. Customer is NOT eligible for Buyer Protection (Non-Smart customer on installment plan, or order > 120 days, or intangible goods / services / cash equivalent).\nAction: CS panel > Order details tab > 'Raise Claim' > Mark claim as 'Not eligible for BP'.\nEnter claimed amount (whole order = captured amount; specific item = item price). Link SF case. In comment field use Macro 'External Dispute - First Interaction', click 'Raise claim'.\nReply to customer with Macro: Dispute Raised - Not Eligible for Buyer Protection.\nSubmit as Closed.",
+      "agent_expl": "GATES COMPLETED: 72h merchant contact ✓ → Order STATUS confirmed ✓ → ISSUE confirmed ✓ → Merchant TIER confirmed ✓ → BP Ineligible ✓\n\nNOT eligible: Non-Smart installments, intangible/services/cash equivalent, order >120 days, or blacklisted.\n\nAction: CS Hub > Order Details > 'Raise Claim' > Mark 'Not eligible for BP' → enter amount → Link SF case → Macro 'External Dispute - First Interaction' → Raise claim.\nCustomer macro: Dispute Raised - Not Eligible for Buyer Protection.\nSubmit Closed. Never tell Action SLA to customer.",
       "cust_msg": "We have communicated your claim inquiry to the merchant. Please note that this order is not covered under the Buyer Protection Program, but our team is actively mediating with the merchant.",
       "system_action": "CS panel > Order details > 'Raise Claim' > Mark 'Not eligible for BP'. Enter amount. Link SF case. Comment: External Dispute - First Interaction. Send Macro: Dispute Raised - Not Eligible for Buyer Protection. Submit as Closed.",
       "comment_template": "Action: CS Hub Claim Creation\nBuyer Protection Eligibility: Not Eligible (❌)\nReason: Non-Smart Installment / Ineligible Category\nClaim raised to merchant. Macro: Dispute Raised - Not Eligible for Buyer Protection.",
@@ -7582,11 +7755,11 @@
       "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
     },
     "CLAIM_STUCK_APPROVED_ORDER": {
-      "headline": "Stuck Approved Order Resolution",
-      "agent_expl": "When is an approved order considered an issue? Order status is 'Approved' on Tamara, but the merchant has not processed/captured it, or customer cancelled directly with merchant.\nPolicy & Evidence:\n- Check if time-sensitive or merchant is listed on exceptions.\n- If customer has evidence merchant will not fulfill or confirmed cancellation, cancel the authorization hold in CS Hub to release customer funds immediately.",
-      "cust_msg": "Dear Valued Partner,Thank you for contacting Tamara.You can authorize an approved order directly from your Partner Portal. Please note that If the order wasn’t actioned from your end, Tamara will cancel the order and refund the paid amount to the customer.Best regards,Partner care team.",
-      "system_action": "Check order in CS Hub. Status = Approved. Verify merchant cancellation / timeout evidence. Release authorization hold. Issue Type: Order > Placing an Order > cannot see order (stuck order). Submit as Closed.",
-      "comment_template": "Action: Stuck Approved Order Resolution\nOrder stuck in Approved state without capture.\nAuthorization hold released. Issue Type: Order > Placing an Order > cannot see order (stuck order).",
+      "headline": "Stuck Approved Order — use guided path E",
+      "agent_expl": "Use Dispute & Claims → E. Stuck Approved / Authorized Order.\nMandatory gates: Status (Approved/Authorized) → Issue (72h+ OR merchant cannot locate) → Exception List → Time-sensitive rules → Evidence → cancel/refund only after evidence + SLA + fraud checks.\nException list merchants auto-expire approved orders — do NOT cancel manually.",
+      "cust_msg": "We are reviewing your approved order status with the merchant and will confirm the next step based on Tamara policy.",
+      "system_action": "Follow guided stuck-approved path (exception list + time-sensitive). Do not skip evidence / fraud / SLA checks before cancel.",
+      "comment_template": "Action: Stuck Approved Order — routed via guided claims path E",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
@@ -7599,6 +7772,118 @@
       "macro_id": "MAC_019",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
+      "_kb_source": "KB Ashry — Approved order issue / time-sensitive / exception list",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_NOT_YET_ISSUE": {
+      "headline": "Approved order — not yet an issue (<72h, merchant still processing)",
+      "agent_expl": "KB: An Approved order is an ISSUE only if (1) Approved on CS Hub > 72 hours, OR (2) merchant cannot locate the order (any date).\nThis case is still within 72 hours and merchant is processing — do NOT cancel yet.\nMacro reference: Approved less than 72 hours / Time-sensitive (if becoming time-sensitive, re-check path E).",
+      "cust_msg": "Your order is still within the normal approval window. Please allow the merchant time to process it. If they confirm they cannot find the order, or if it remains Approved for more than 72 hours, contact us again with the merchant chat screenshot.",
+      "system_action": "Do not cancel. Document order ID + Approved timestamp. Advise customer to follow up if >72h or merchant cannot locate. Closed.",
+      "comment_template": "Resolution: Stuck Approved — not yet an issue\nApproved age < 72h; merchant still processing\nMacro note: Approved less than 72 hours / Time-sensitive",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Approved less than 72 hours / Time-sensitive",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — When is an approved order considered an issue?",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_EXCEPTION_NO_ACTION": {
+      "headline": "Exception List merchant — do NOT cancel (auto-expire)",
+      "agent_expl": "KB Exception List: merchant auto-cancels / auto-expires Approved orders after their configured minutes (examples: Al Ahli 30m, Flyadeal 30m, Mrsool 30m, Trip.com 30m, GEIDEA 30m, Mobily 60m, Mazeed/Yaqoot 72m, many others 4320m / 72h).\nAction: Do NOT manually cancel. Explain auto-cancellation to customer. Monitor until auto-expire if needed.\nIf customer has merchant 'cannot locate' proof and urgency, still do not override exception-list auto-cancel — document and advise wait for auto-cancel / Partner Care if merchant-side.",
+      "cust_msg": "This merchant automatically cancels approved orders that are not actioned within their set timeframe. No manual cancellation is required from Tamara — the order will expire automatically and any held amount will be released per policy.",
+      "system_action": "Confirm merchant on Exception List. Do not cancel in CS Hub. Advise auto-expire. Macro: Stuck Approved Order (exception). Closed.",
+      "comment_template": "Resolution: Stuck Approved — Exception List\nMerchant: [MERCHANT]\nAuto-expire: [MINUTES] minutes\nAction: No manual cancel (auto-expire applies)",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Exception List (auto_expire_approved_orders_after_minutes)",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_WAIT_THRESHOLD": {
+      "headline": "Time-sensitive — wait for threshold before cancel",
+      "agent_expl": "Time-sensitive thresholds (KB):\n• Flight/hotel/bookings: act only after Approved unchanged ≥30 minutes\n• Consumables (food/medicine): act only after Approved unchanged ≥3 hours\nCurrent age is below threshold — wait, then re-run path E. Still check Exception List before any cancel.",
+      "cust_msg": "Your order is still inside the short processing window for this type of purchase. Please wait a little longer; if the merchant still cannot process it after the window, contact us again with the merchant chat screenshot.",
+      "system_action": "Do not cancel yet. Note Approved timestamp + category (flight/hotel vs consumable). Reassess after threshold. Closed guidance.",
+      "comment_template": "Resolution: Stuck Approved — below time-sensitive threshold\nCategory: [flight/hotel|consumable]\nApproved age: [AGE]\nAction: Wait for threshold then reassess",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Approved less than 72 hours / Time-sensitive",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Time-Sensitive matrix",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_ADVISE_APP_CLAIM": {
+      "headline": "Not time-sensitive + <72h — advise in-app claim",
+      "agent_expl": "KB (not time-sensitive, <72 hours): advise the customer to raise a claim via the Tamara app.\nDo not manually cancel yet unless merchant cannot locate (that branch uses exception + evidence path).\nIf they cannot use the app after 72h / with evidence, use Raise Claim in CS Hub after Tier + BP gates (path A).",
+      "cust_msg": "Please raise a claim from your Tamara app on this order so we can follow up with the merchant. If the merchant confirms they cannot find the order, attach that chat screenshot to your claim.",
+      "system_action": "Advise in-app claim. Do not cancel authorization yet (<72h, not time-sensitive). Closed guidance.",
+      "comment_template": "Resolution: Stuck Approved — <72h not time-sensitive\nAction: Advised customer to raise claim via app",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "External Dispute - First Interaction",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Dispute",
+      "issueType": "Order > Dispute > Return/cancellation not processed",
+      "issue_type_leaf": "Return/cancellation not processed",
+      "_kb_source": "KB Ashry — Time-Sensitive / not time-sensitive <72h",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_NEED_EVIDENCE": {
+      "headline": "Collect merchant evidence before cancel",
+      "agent_expl": "KB required evidence before cancellation: screenshot of customer conversation with merchant confirming the order (1) was not showing in their system, (2) was unsuccessful, or (3) could not be processed.\nAlso validate SLA and fraud flags before cancel/refund. Set Pending Customer if needed.",
+      "cust_msg": "To proceed with cancelling the approved order, please send a screenshot of your chat with the merchant confirming they cannot find or process the order.",
+      "system_action": "Request merchant chat screenshot. Do not cancel until evidence received. Pending Customer or Closed guidance.",
+      "comment_template": "Action: Stuck Approved — evidence required\nRequested: merchant chat screenshot (not in system / unsuccessful / cannot process)\nCancel blocked until evidence + fraud/SLA checks",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Request",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Required evidence for cancellation",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_CANCEL_VALIDATED": {
+      "headline": "Cancel / release Approved order (validated)",
+      "agent_expl": "KB policy for stuck Approved (not on Exception List; threshold met):\n1) Evidence OK (merchant chat: not in system / unsuccessful / cannot process)\n2) Validate SLA + fraud flags\n3) Cancel order / release authorization hold in CS Hub to free customer funds\n4) Macro: Stuck Approved Order\n5) Issue Type: Order > Placing an Order > cannot see order (stuck order)\n6) Salesforce: Closed\nCS Hub tip: Order Details shows status Order (Approved); use Raise Claim only for dispute mediation paths — for stuck approved cancellation follow cancel/release auth steps.",
+      "cust_msg": "We have cancelled the stuck approved order and released the authorization hold so your funds can return per your bank’s timeline. You can track the update in your Tamara app under Orders.",
+      "system_action": "CS Hub: confirm Approved/Authorized → cancel order / release auth hold. Attach evidence. Macro: Stuck Approved Order. Issue Type: cannot see order (stuck order). Submit Closed.",
+      "comment_template": "Action: Stuck Approved Order — cancelled\nStatus: Approved/Authorized\nException List: NO\nTime-sensitive check: [flight/hotel≥30m | consumable≥3h | not-TS≥72h]\nEvidence: merchant chat attached\nFraud/SLA flags: checked\nMacro: Stuck Approved Order\nIssue Type: Order > Placing an Order > cannot see order (stuck order)",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Request",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "macro_id": "MAC_019",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging",
+      "_kb_source": "KB Ashry — Approved issue + time-sensitive + exception list + evidence",
       "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
     },
     "UNREC_REFLECTED_ON_CS": {
