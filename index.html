@@ -687,10 +687,15 @@
       color: #78350f !important;
     }
     html[data-theme="light"] .before-escalating-body,
+    html[data-theme="light"] .policy-body {
+      background: #efe2c6 !important;
+      border-color: #b8860b !important;
+    }
     html[data-theme="light"] .before-escalating-body *,
     html[data-theme="light"] #before-escalating-text,
     html[data-theme="light"] #topic-policy-text {
       color: #1a120b !important;
+      font-weight: 700 !important;
     }
 
     /* Ops health admin panel */
@@ -1351,16 +1356,35 @@
     .before-escalating-panel.open .before-escalating-toggle .be-chevron {
       transform: rotate(180deg);
     }
-    .before-escalating-body {
+    .before-escalating-body,
+    .policy-body {
       display: none;
       margin-top: 8px;
       border: 1.5px solid var(--gold-metallic);
       border-radius: var(--radius-md);
-      background: var(--card-subtle);
-      padding: 12px 14px;
+      background: rgba(212, 175, 55, 0.16);
+      padding: 14px 16px;
     }
-    .before-escalating-panel.open .before-escalating-body {
+    .before-escalating-panel.open .before-escalating-body,
+    .policy-panel.open .policy-body {
       display: block;
+    }
+    #topic-policy-text,
+    #before-escalating-text {
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      line-height: 1.7 !important;
+      letter-spacing: 0.01em;
+      color: var(--text-bright) !important;
+    }
+    #before-escalating-text {
+      font-family: 'Source Sans 3', sans-serif !important;
+    }
+    html[data-theme="dark"] .before-escalating-body,
+    html[data-theme="dark"] .policy-body {
+      background: rgba(83, 0, 186, 0.28) !important;
+      border-color: rgba(212, 175, 55, 0.65) !important;
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.12);
     }
     html[data-theme="light"] .before-escalating-toggle {
       background: rgba(212, 175, 55, 0.18) !important;
@@ -1371,9 +1395,11 @@
     html[data-theme="light"] .before-escalating-toggle .be-chevron {
       color: #aa8214 !important;
     }
-    html[data-theme="light"] .before-escalating-body {
-      background: #faf6f0 !important;
-      border-color: #d4af37 !important;
+    html[data-theme="light"] .before-escalating-body,
+    html[data-theme="light"] .policy-body {
+      background: #e8d5a8 !important;
+      border-color: #a16207 !important;
+      box-shadow: inset 0 0 0 1px rgba(120, 53, 15, 0.08);
     }
 
     .decision-display {
@@ -1625,7 +1651,7 @@
             <span class="be-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="before-escalating-body policy-body" id="policy-body">
-            <div id="topic-policy-text" style="white-space:pre-line; line-height:1.65; margin:0; font-size:12.5px; color:var(--text-bright);">Follow standard verification rules.</div>
+            <div id="topic-policy-text" style="white-space:pre-line; line-height:1.7; margin:0; font-size:13px; font-weight:700; color:var(--text-bright);">Follow standard verification rules.</div>
           </div>
         </div>
         <div id="before-escalating-panel" class="before-escalating-panel" style="display:none; margin-bottom:16px;">
@@ -1637,7 +1663,7 @@
             <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
               <button type="button" class="btn-copy" style="padding:3px 8px; font-size:9.5px;" onclick="event.stopPropagation(); window.copyBeforeEscalatingTemplate()">Copy Checklist</button>
             </div>
-            <pre id="before-escalating-text" style="white-space:pre-wrap; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.55; margin:0; color:var(--text-bright);"></pre>
+            <pre id="before-escalating-text" style="white-space:pre-wrap; font-family:'Source Sans 3',sans-serif; font-size:13px; font-weight:700; line-height:1.7; margin:0; color:var(--text-bright);"></pre>
           </div>
         </div>
         <!-- Unique Transfers SLA browser (pinned Topic 00) -->
