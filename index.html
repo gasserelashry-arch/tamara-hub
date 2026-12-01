@@ -1676,16 +1676,34 @@
                   <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">1. Category / Topic</label>
                   <select id="trf-category-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersCategoryChange()"></select>
                 </div>
-                <div>
-                  <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">2. Situation</label>
-                  <select id="trf-situation-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersSituationChange()"></select>
+                <div id="trf-claim-route-wrap" style="display:none;">
+                  <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">2. Claim handling type</label>
+                  <select id="trf-claim-route-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersClaimRouteChange()">
+                    <option value="">— Normal Claim SLA or Fraud Flags? —</option>
+                    <option value="normal">Normal Claim SLA handling</option>
+                    <option value="fraud">Claims Fraud Flags</option>
+                  </select>
                 </div>
+              </div>
+              <div id="trf-time-sensitive-nav" style="display:none; margin-bottom:12px;">
+                <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">3. Is the order TIME-SENSITIVE?</label>
+                <select id="trf-time-sensitive-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersTimeSensitiveChange()">
+                  <option value="">— Select time-sensitive status —</option>
+                  <option value="flight_hotel">Yes — Flight / hotel / bookings (act if Approved unchanged ≥30 min)</option>
+                  <option value="consumable">Yes — Consumable food / medicine (act if Approved unchanged ≥3 hours)</option>
+                  <option value="no">No — not time-sensitive (72h / app-claim rules as applicable)</option>
+                </select>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">KB: stuck-Approved time-sensitive thresholds — flight/hotel 30 min · consumable 3 hours · otherwise 72h.</div>
+              </div>
+              <div style="margin-bottom:12px;">
+                <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">Situation</label>
+                <select id="trf-situation-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersSituationChange()"></select>
               </div>
               <div id="trf-tier-bp-nav" style="display:none; margin-bottom:12px;">
                 <div style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; margin-bottom:8px;">Claims SLA navigation — Tier → Buyer Protection → SLA</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                   <div>
-                    <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">3. Merchant Tier</label>
+                    <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">4. Merchant Tier</label>
                     <select id="trf-tier-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersTierBpChange()">
                       <option value="">— Select merchant tier —</option>
                       <option value="T0">T0</option>
@@ -1695,7 +1713,7 @@
                     </select>
                   </div>
                   <div>
-                    <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">4. Buyer Protected?</label>
+                    <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">5. Buyer Protected?</label>
                     <select id="trf-bp-select" class="sidebar-search" style="margin:0; width:100%; font-weight:700;" onchange="window.onTransfersTierBpChange()">
                       <option value="">— Select BP eligibility —</option>
                       <option value="yes">Yes — Buyer Protection Eligible (✅)</option>
@@ -4615,10 +4633,22 @@
       "step_claim_tier": {
         "prompt": "Gate 4 — Confirm MERCHANT TIER (required before Raise Claim / SLA):",
         "options": [
-          { "text": "T0", "next": "step_claim_bp" },
-          { "text": "T1", "next": "step_claim_bp" },
-          { "text": "T2", "next": "step_claim_bp" },
-          { "text": "T3", "next": "step_claim_bp" }
+          {
+            "text": "T0",
+            "next": "step_claim_bp"
+          },
+          {
+            "text": "T1",
+            "next": "step_claim_bp"
+          },
+          {
+            "text": "T2",
+            "next": "step_claim_bp"
+          },
+          {
+            "text": "T3",
+            "next": "step_claim_bp"
+          }
         ]
       },
       "step_claim_bp": {
@@ -4637,10 +4667,22 @@
       "step_dispute_sla_tier": {
         "prompt": "Claims SLA — Step 1: What is the Merchant Tier?",
         "options": [
-          { "text": "T0", "next": "step_dispute_sla_bp_t0t2" },
-          { "text": "T1", "next": "step_dispute_sla_bp_t0t2" },
-          { "text": "T2", "next": "step_dispute_sla_bp_t0t2" },
-          { "text": "T3", "next": "step_dispute_sla_bp_t3" }
+          {
+            "text": "T0",
+            "next": "step_dispute_sla_bp_t0t2"
+          },
+          {
+            "text": "T1",
+            "next": "step_dispute_sla_bp_t0t2"
+          },
+          {
+            "text": "T2",
+            "next": "step_dispute_sla_bp_t0t2"
+          },
+          {
+            "text": "T3",
+            "next": "step_dispute_sla_bp_t3"
+          }
         ]
       },
       "step_dispute_sla_bp_t0t2": {
@@ -4672,13 +4714,19 @@
       "step_dispute_sla": {
         "prompt": "Claims SLA — start with Merchant Tier:",
         "options": [
-          { "text": "Continue → select Merchant Tier first", "next": "step_dispute_sla_tier" }
+          {
+            "text": "Continue → select Merchant Tier first",
+            "next": "step_dispute_sla_tier"
+          }
         ]
       },
       "step_dispute_creation": {
         "prompt": "Claim creation must follow Status → Issue → Tier → BP. Continue:",
         "options": [
-          { "text": "Continue guided claim creation", "next": "step_claim_72h" }
+          {
+            "text": "Continue guided claim creation",
+            "next": "step_claim_72h"
+          }
         ]
       },
       "step_dispute_resolution": {
@@ -5053,19 +5101,15 @@
     },
     "transfers_sla": {
       "step1": {
-        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (use Claims SLA for Tier + Buyer Protection matrix):",
+        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (Claims = normal SLA or fraud):",
         "options": [
           {
-            "text": "Claims SLA",
-            "next": "step_trf_CLAIMS_SLA_TIER"
+            "text": "Claims",
+            "next": "step_trf_CLAIMS_ROUTE"
           },
           {
             "text": "Account (13)",
             "next": "step_trf_ACCOUNT"
-          },
-          {
-            "text": "Claims (1)",
-            "next": "step_trf_CLAIMS_TRUST_SAFETY"
           },
           {
             "text": "Due Date Preference (5)",
@@ -5166,12 +5210,42 @@
           }
         ]
       },
-      "step_trf_CLAIMS_TRUST_SAFETY": {
-        "prompt": "Transfers SLA → Claims — pick the exact situation :",
+      "step_trf_CLAIMS_ROUTE": {
+        "prompt": "Claims — is this normal Claim SLA handling or Claims Fraud Flags?",
         "options": [
+          {
+            "text": "Normal Claim SLA handling (then time-sensitive → Tier → Buyer Protection)",
+            "next": "step_trf_CLAIMS_TIME_SENSITIVE"
+          },
           {
             "text": "Claims Fraud Flags",
             "next": "TRF_FLOW_TRF_34_1"
+          }
+        ]
+      },
+      "step_trf_CLAIMS_TIME_SENSITIVE": {
+        "prompt": "Is the order TIME-SENSITIVE? (KB: flight/hotel ≥30 min stuck Approved; consumable ≥3 hours; otherwise not time-sensitive / 72h rules)",
+        "options": [
+          {
+            "text": "Yes — Flight / hotel / bookings (≥30 min threshold)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          },
+          {
+            "text": "Yes — Consumable food / medicine (≥3 hours threshold)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          },
+          {
+            "text": "No — not time-sensitive (72h / app-claim rules as applicable)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          }
+        ]
+      },
+      "step_trf_CLAIMS_TRUST_SAFETY": {
+        "prompt": "Claims — choose handling type:",
+        "options": [
+          {
+            "text": "Continue → normal vs fraud routing",
+            "next": "step_trf_CLAIMS_ROUTE"
           }
         ]
       },
@@ -7090,7 +7164,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_14_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "PLAN_CHANGE_REJECT": {
       "headline": "Wrong Installment Plan Selected",
@@ -7212,7 +7286,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_28_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "VUL_HARDSHIP": {
       "headline": "Vulnerable Customer Hardship Protocol",
@@ -7799,117 +7873,6 @@
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "_kb_source": "KB Ashry — Approved order issue / time-sensitive / exception list",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_NOT_YET_ISSUE": {
-      "headline": "Approved order — not yet an issue (<72h, merchant still processing)",
-      "agent_expl": "KB: An Approved order is an ISSUE only if (1) Approved on CS Hub > 72 hours, OR (2) merchant cannot locate the order (any date).\nThis case is still within 72 hours and merchant is processing — do NOT cancel yet.\nMacro reference: Approved less than 72 hours / Time-sensitive (if becoming time-sensitive, re-check path E).",
-      "cust_msg": "Your order is still within the normal approval window. Please allow the merchant time to process it. If they confirm they cannot find the order, or if it remains Approved for more than 72 hours, contact us again with the merchant chat screenshot.",
-      "system_action": "Do not cancel. Document order ID + Approved timestamp. Advise customer to follow up if >72h or merchant cannot locate. Closed.",
-      "comment_template": "Resolution: Stuck Approved — not yet an issue\nApproved age < 72h; merchant still processing\nMacro note: Approved less than 72 hours / Time-sensitive",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "Approved less than 72 hours / Time-sensitive",
-      "interaction_type": "Inquiry",
-      "issue_category": "Order",
-      "issue_sub_category": "Placing an Order",
-      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
-      "issue_type_leaf": "cannot see order (stuck order)",
-      "_kb_source": "KB Ashry — When is an approved order considered an issue?",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_EXCEPTION_NO_ACTION": {
-      "headline": "Exception List merchant — do NOT cancel (auto-expire)",
-      "agent_expl": "KB Exception List: merchant auto-cancels / auto-expires Approved orders after their configured minutes (examples: Al Ahli 30m, Flyadeal 30m, Mrsool 30m, Trip.com 30m, GEIDEA 30m, Mobily 60m, Mazeed/Yaqoot 72m, many others 4320m / 72h).\nAction: Do NOT manually cancel. Explain auto-cancellation to customer. Monitor until auto-expire if needed.\nIf customer has merchant 'cannot locate' proof and urgency, still do not override exception-list auto-cancel — document and advise wait for auto-cancel / Partner Care if merchant-side.",
-      "cust_msg": "This merchant automatically cancels approved orders that are not actioned within their set timeframe. No manual cancellation is required from Tamara — the order will expire automatically and any held amount will be released per policy.",
-      "system_action": "Confirm merchant on Exception List. Do not cancel in CS Hub. Advise auto-expire. Macro: Stuck Approved Order (exception). Closed.",
-      "comment_template": "Resolution: Stuck Approved — Exception List\nMerchant: [MERCHANT]\nAuto-expire: [MINUTES] minutes\nAction: No manual cancel (auto-expire applies)",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "Stuck Approved Order",
-      "interaction_type": "Inquiry",
-      "issue_category": "Order",
-      "issue_sub_category": "Placing an Order",
-      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
-      "issue_type_leaf": "cannot see order (stuck order)",
-      "_kb_source": "KB Ashry — Exception List (auto_expire_approved_orders_after_minutes)",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_WAIT_THRESHOLD": {
-      "headline": "Time-sensitive — wait for threshold before cancel",
-      "agent_expl": "Time-sensitive thresholds (KB):\n• Flight/hotel/bookings: act only after Approved unchanged ≥30 minutes\n• Consumables (food/medicine): act only after Approved unchanged ≥3 hours\nCurrent age is below threshold — wait, then re-run path E. Still check Exception List before any cancel.",
-      "cust_msg": "Your order is still inside the short processing window for this type of purchase. Please wait a little longer; if the merchant still cannot process it after the window, contact us again with the merchant chat screenshot.",
-      "system_action": "Do not cancel yet. Note Approved timestamp + category (flight/hotel vs consumable). Reassess after threshold. Closed guidance.",
-      "comment_template": "Resolution: Stuck Approved — below time-sensitive threshold\nCategory: [flight/hotel|consumable]\nApproved age: [AGE]\nAction: Wait for threshold then reassess",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "Approved less than 72 hours / Time-sensitive",
-      "interaction_type": "Inquiry",
-      "issue_category": "Order",
-      "issue_sub_category": "Placing an Order",
-      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
-      "issue_type_leaf": "cannot see order (stuck order)",
-      "_kb_source": "KB Ashry — Time-Sensitive matrix",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_ADVISE_APP_CLAIM": {
-      "headline": "Not time-sensitive + <72h — advise in-app claim",
-      "agent_expl": "KB (not time-sensitive, <72 hours): advise the customer to raise a claim via the Tamara app.\nDo not manually cancel yet unless merchant cannot locate (that branch uses exception + evidence path).\nIf they cannot use the app after 72h / with evidence, use Raise Claim in CS Hub after Tier + BP gates (path A).",
-      "cust_msg": "Please raise a claim from your Tamara app on this order so we can follow up with the merchant. If the merchant confirms they cannot find the order, attach that chat screenshot to your claim.",
-      "system_action": "Advise in-app claim. Do not cancel authorization yet (<72h, not time-sensitive). Closed guidance.",
-      "comment_template": "Resolution: Stuck Approved — <72h not time-sensitive\nAction: Advised customer to raise claim via app",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "External Dispute - First Interaction",
-      "interaction_type": "Inquiry",
-      "issue_category": "Order",
-      "issue_sub_category": "Dispute",
-      "issueType": "Order > Dispute > Return/cancellation not processed",
-      "issue_type_leaf": "Return/cancellation not processed",
-      "_kb_source": "KB Ashry — Time-Sensitive / not time-sensitive <72h",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_NEED_EVIDENCE": {
-      "headline": "Collect merchant evidence before cancel",
-      "agent_expl": "KB required evidence before cancellation: screenshot of customer conversation with merchant confirming the order (1) was not showing in their system, (2) was unsuccessful, or (3) could not be processed.\nAlso validate SLA and fraud flags before cancel/refund. Set Pending Customer if needed.",
-      "cust_msg": "To proceed with cancelling the approved order, please send a screenshot of your chat with the merchant confirming they cannot find or process the order.",
-      "system_action": "Request merchant chat screenshot. Do not cancel until evidence received. Pending Customer or Closed guidance.",
-      "comment_template": "Action: Stuck Approved — evidence required\nRequested: merchant chat screenshot (not in system / unsuccessful / cannot process)\nCancel blocked until evidence + fraud/SLA checks",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "Stuck Approved Order",
-      "interaction_type": "Request",
-      "issue_category": "Order",
-      "issue_sub_category": "Placing an Order",
-      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
-      "issue_type_leaf": "cannot see order (stuck order)",
-      "_kb_source": "KB Ashry — Required evidence for cancellation",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
-    },
-    "CLAIM_STUCK_CANCEL_VALIDATED": {
-      "headline": "Cancel / release Approved order (validated)",
-      "agent_expl": "KB policy for stuck Approved (not on Exception List; threshold met):\n1) Evidence OK (merchant chat: not in system / unsuccessful / cannot process)\n2) Validate SLA + fraud flags\n3) Cancel order / release authorization hold in CS Hub to free customer funds\n4) Macro: Stuck Approved Order\n5) Issue Type: Order > Placing an Order > cannot see order (stuck order)\n6) Salesforce: Closed\nCS Hub tip: Order Details shows status Order (Approved); use Raise Claim only for dispute mediation paths — for stuck approved cancellation follow cancel/release auth steps.",
-      "cust_msg": "We have cancelled the stuck approved order and released the authorization hold so your funds can return per your bank’s timeline. You can track the update in your Tamara app under Orders.",
-      "system_action": "CS Hub: confirm Approved/Authorized → cancel order / release auth hold. Attach evidence. Macro: Stuck Approved Order. Issue Type: cannot see order (stuck order). Submit Closed.",
-      "comment_template": "Action: Stuck Approved Order — cancelled\nStatus: Approved/Authorized\nException List: NO\nTime-sensitive check: [flight/hotel≥30m | consumable≥3h | not-TS≥72h]\nEvidence: merchant chat attached\nFraud/SLA flags: checked\nMacro: Stuck Approved Order\nIssue Type: Order > Placing an Order > cannot see order (stuck order)",
-      "team": "Customer Care",
-      "sla": "Immediate",
-      "sf_status": "Closed",
-      "macro": "Stuck Approved Order",
-      "interaction_type": "Request",
-      "issue_category": "Order",
-      "issue_sub_category": "Placing an Order",
-      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
-      "issue_type_leaf": "cannot see order (stuck order)",
-      "macro_id": "MAC_019",
-      "macro_lob": "Customer Care",
-      "macro_channel": "Email;Phone;Messaging",
-      "_kb_source": "KB Ashry — Approved issue + time-sensitive + exception list + evidence",
       "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
     },
     "UNREC_REFLECTED_ON_CS": {
@@ -8612,7 +8575,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_28_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "DEC_CUST_ZERO_DUES_CLOSE": {
       "headline": "Deceased Customer (Zero Dues + Death Certificate Verified) -> Permanent Account Closure",
@@ -8634,7 +8597,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_28_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "DEC_CUST_PENDING_DOCS": {
       "headline": "Deceased Customer — Collections Frozen Immediately & Awaiting Required Documents",
@@ -8656,7 +8619,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_28_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "VUL_PHYSICAL_ESCALATE": {
       "headline": "Vulnerable Customer: Total Physical Disability -> Escalate to Special Operations",
@@ -8678,7 +8641,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_29_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "VUL_PENDING_DOCS": {
       "headline": "Vulnerable Customer — Reminders Paused & Awaiting Official Documentation",
@@ -8787,7 +8750,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_27_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NODE_BRANCH_801196_874_MAIN": {
       "headline": "How to add/remove a card",
@@ -8827,7 +8790,7 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_27_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NODE_BRANCH_073357_390_MAIN": {
       "headline": "Cards Can be added or removed from the APP",
@@ -9187,7 +9150,7 @@
       "sf_status": "Working",
       "issueType": "Payment > Murabha - Pay By Finance > Early Settlement",
       "_sla_catalog_id": "TRF_30_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "PAA_ELIGIBLE_OK": {
       "type": "outcome",
@@ -9888,7 +9851,7 @@
       "escalation_template": "BEFORE ESCALATING — Refunds Operational (Tech Support)\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (refund not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp of the issue\n• Whether cancellation was within or after the 14-day cool-off\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA: 5 business days (Tech Support)\n\nEscalate when:\n1) Refund has not been triggered\n2) Incorrect refund amount\n3) Loan is not matching the order status (confirmed on CS Hub)",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "REF_ESC_INCORRECT": {
       "type": "outcome",
@@ -9908,7 +9871,7 @@
       "escalation_template": "BEFORE ESCALATING — Refunds Operational (Tech Support)\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (refund not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp of the issue\n• Whether cancellation was within or after the 14-day cool-off\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA: 5 business days (Tech Support)\n\nEscalate when:\n1) Refund has not been triggered\n2) Incorrect refund amount\n3) Loan is not matching the order status (confirmed on CS Hub)",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_15_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "REF_ESC_LOAN_MISMATCH": {
       "type": "outcome",
@@ -9928,7 +9891,7 @@
       "escalation_template": "BEFORE ESCALATING — Refunds Operational (Tech Support)\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (refund not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp of the issue\n• Whether cancellation was within or after the 14-day cool-off\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA: 5 business days (Tech Support)\n\nEscalate when:\n1) Refund has not been triggered\n2) Incorrect refund amount\n3) Loan is not matching the order status (confirmed on CS Hub)",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "REF_ALREADY_PROCESSED": {
       "type": "outcome",
@@ -9965,7 +9928,7 @@
       "escalation_template": "BEFORE ESCALATING — Refunds Operational (Tech Support)\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (refund not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp of the issue\n• Whether cancellation was within or after the 14-day cool-off\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA: 5 business days (Tech Support)\n\nEscalate when:\n1) Refund has not been triggered\n2) Incorrect refund amount\n3) Loan is not matching the order status (confirmed on CS Hub)",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_18_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "REF_BLOCKED_MERCHANT": {
       "type": "outcome",
@@ -9985,7 +9948,7 @@
       "escalation_template": "BEFORE ESCALATING — Refund Blocked by Merchant (Trust & Safety)\n\nRequired steps / info to collect:\n• Customer ID / Order ID\n• Merchant name\n• Evidence refund is blocked by merchant\n• Screenshots / portal notes\n• Macro: Ticket Escalated\n• Issue Type: Refunds and Cancellations > Refund Blocked by Merchant\n• Submit as: Working\n• SLA: 5 days (Trust & Safety)",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_35_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_INCORRECT_ESC": {
       "type": "outcome",
@@ -10005,7 +9968,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\n\nRequired in case comment:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp\n• Within or after 14-day cool-off\n• Macro: Ticket Escalated | Submit as: Working | SLA: 5 business days (Tech Support)\n\nEscalate when: refund not triggered | incorrect amount | loan ≠ order status (confirmed).\n\nFEE POLICY QUESTIONS: do NOT answer Murabaha/CPF cool-off rules here — open topic\n\"BNPL & BNPL+ Refunds\" and pick BNPL or BNPL+ first.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_15_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_NOT_TRIGGERED": {
       "type": "outcome",
@@ -10025,7 +9988,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\n\nRequired in case comment:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Cancellation type (full or partial)\n• Description (not triggered / incorrect amount / loan-order mismatch)\n• Screenshot (customer and/or CS Hub)\n• Timestamp\n• Within or after 14-day cool-off\n• Macro: Ticket Escalated | Submit as: Working | SLA: 5 business days (Tech Support)\n\nEscalate when: refund not triggered | incorrect amount | loan ≠ order status (confirmed).\n\nFEE POLICY QUESTIONS: do NOT answer Murabaha/CPF cool-off rules here — open topic\n\"BNPL & BNPL+ Refunds\" and pick BNPL or BNPL+ first.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_LOAN_MISMATCH": {
       "type": "outcome",
@@ -10045,7 +10008,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_ALREADY_PROCESSED": {
       "type": "outcome",
@@ -10082,7 +10045,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_18_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_BLOCKED": {
       "type": "outcome",
@@ -10102,7 +10065,7 @@
       "escalation_template": "BEFORE ESCALATING — Blocked by Merchant (Trust & Safety)\nMacro: Ticket Escalated | Issue: Refund Blocked by Merchant | Working | SLA 5 days",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_35_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_MERCHANT_DISPUTE": {
       "type": "outcome",
@@ -10122,7 +10085,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_15_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_MERCHANT_UNABLE": {
       "type": "outcome",
@@ -10550,7 +10513,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_15_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_NOT_PROCESSED": {
       "type": "outcome",
@@ -10570,7 +10533,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_FAILED": {
       "type": "outcome",
@@ -10610,7 +10573,7 @@
       "escalation_template": "BEFORE ESCALATING — Normal Refund Cases (Tech Support)\nKB Edge Cases + Transfers SLA\n\nEscalate: not triggered | incorrect amount | loan≠order (confirmed)\n\nCase comment: Customer ID · Order ID · BNPL/BNPL+ · full/partial · description · screenshots · timestamp · cool-off flag\nMacro: Ticket Escalated | Working | SLA 5 BD (already processed tech path: 3 BD)\n\nDo NOT send BNPL+ - Refunds for incorrect amount.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_20_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "NR_MERCHANT_CANCEL": {
       "type": "outcome",
@@ -11361,7 +11324,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_15_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_NOT_PROCESSED": {
       "type": "outcome",
@@ -11382,7 +11345,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_FAILED": {
       "type": "outcome",
@@ -11424,7 +11387,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_20_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_WALLET": {
       "type": "outcome",
@@ -11445,7 +11408,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_18_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_BLOCKED": {
       "type": "outcome",
@@ -11466,7 +11429,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_35_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_MERCHANT_CANCEL": {
       "type": "outcome",
@@ -11508,7 +11471,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_TIMELINE": {
       "type": "outcome",
@@ -12088,7 +12051,7 @@
       "cust_msg_ar": "يا هلا وسهلانعتذر على الاشكالية اللي واجهتك، لا تشيل هم تم رفع طلبك الى الفريق المختص لمعالجته باسرع وقت ممكن. نشكر لك تفهمك وأي خدمة ثانية؟‎ حنا موجودين❤️",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_16_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_DELAY_STMT": {
       "type": "outcome",
@@ -12147,7 +12110,7 @@
       "cust_msg_ar": "يا هلا وسهلا (اسم العميل)نعتذرلك عن أي صعوبات حدثت اثناء استخدام خدمات تمارا ونتفهم تمامًا أهمية حل هذا الأمر بالنسبة لك.حاليا يعمل فريقنا التقني على التحقق من أسباب المشكلة لنتمكن من حلها في أقرب وقت، ولا تشيل هم بنتواصل معك بمجرد تسوية الأمر لمشاركة جميع التفاصيل المطلوبة.نقدر صبرك و تفهمك.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_18_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_FAILED_MACRO": {
       "type": "outcome",
@@ -12206,7 +12169,7 @@
       "cust_msg_ar": "هلا وسهلا (اسم العميل)،رفعنا طلبك للتاجر، لكن للأسف ما وصلنا منهم أي رد خلال الفترة المطلوبة.علشان كذا، أصدرنا لك الاسترجاع مباشرة من طرفنا. المبلغ: [أدخل المبلغ] التاريخ: [أدخل التاريخ].يمكنك توقّع وصول المبلغ المسترد إلى حسابك البنكي في خلال ٧ أيام، حسب إجراءات البنك الخاص بك.شكرًا على صبرك وتفهمك خلال فترة التحقيق في هذي الحالة.أي خدمة ثانية؟ حنا موجودين.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_35_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_INC_CONTACT_STORE": {
       "type": "outcome",
@@ -12406,7 +12369,7 @@
       "cust_msg_ar": "هلا وسهلا (اسم العميل)،شكرًا لتواصلكم مع تمارا.تم التأكد من سداد جميع الأقساط. ورفعنا الآن طلبك للفريق المختص لمعالجة استرجاع رسوم المرابحة الزايدة. إذا كنت مؤهل، راح يتم الاسترجاع خلال مدة تصل إلى ٧ أيام، حسب إجراءات البنك اللي تتعامل معه.أي خدمة ثانية؟ حنا موجودين.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_30_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_ES_SERVICE": {
       "type": "outcome",
@@ -12426,7 +12389,7 @@
       "cust_msg_ar": "هلا وسهلا (اسم العميل)،شكرًا لتواصلكم مع تمارا.تم التأكد من سداد جميع الأقساط. ورفعنا طلبك للفريق المختص لمعالجة استرجاع رسوم الخدمة المرتبطة بالأقساط التي تم سدادها مبكرًا. إذا كنت مؤهلًا، راح يتم الاسترجاع خلال مدة تصل إلى 7 أيام، حسب إجراءات البنك اللي تتعامل معه.أي خدمة ثانية؟ حنا موجودين.",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_30_1",
-      "_sla_match_score": 1.0
+      "_sla_match_score": 1
     },
     "RF_UNRECORDED_WALLET": {
       "type": "outcome",
@@ -13703,6 +13666,117 @@
       "issue_category": "Smart Membership",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_12_1"
+    },
+    "CLAIM_STUCK_NOT_YET_ISSUE": {
+      "headline": "Approved order — not yet an issue (<72h, merchant still processing)",
+      "agent_expl": "KB: An Approved order is an ISSUE only if (1) Approved on CS Hub > 72 hours, OR (2) merchant cannot locate the order (any date).\nThis case is still within 72 hours and merchant is processing — do NOT cancel yet.\nMacro reference: Approved less than 72 hours / Time-sensitive (if becoming time-sensitive, re-check path E).",
+      "cust_msg": "Your order is still within the normal approval window. Please allow the merchant time to process it. If they confirm they cannot find the order, or if it remains Approved for more than 72 hours, contact us again with the merchant chat screenshot.",
+      "system_action": "Do not cancel. Document order ID + Approved timestamp. Advise customer to follow up if >72h or merchant cannot locate. Closed.",
+      "comment_template": "Resolution: Stuck Approved — not yet an issue\nApproved age < 72h; merchant still processing\nMacro note: Approved less than 72 hours / Time-sensitive",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Approved less than 72 hours / Time-sensitive",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — When is an approved order considered an issue?",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_EXCEPTION_NO_ACTION": {
+      "headline": "Exception List merchant — do NOT cancel (auto-expire)",
+      "agent_expl": "KB Exception List: merchant auto-cancels / auto-expires Approved orders after their configured minutes (examples: Al Ahli 30m, Flyadeal 30m, Mrsool 30m, Trip.com 30m, GEIDEA 30m, Mobily 60m, Mazeed/Yaqoot 72m, many others 4320m / 72h).\nAction: Do NOT manually cancel. Explain auto-cancellation to customer. Monitor until auto-expire if needed.\nIf customer has merchant 'cannot locate' proof and urgency, still do not override exception-list auto-cancel — document and advise wait for auto-cancel / Partner Care if merchant-side.",
+      "cust_msg": "This merchant automatically cancels approved orders that are not actioned within their set timeframe. No manual cancellation is required from Tamara — the order will expire automatically and any held amount will be released per policy.",
+      "system_action": "Confirm merchant on Exception List. Do not cancel in CS Hub. Advise auto-expire. Macro: Stuck Approved Order (exception). Closed.",
+      "comment_template": "Resolution: Stuck Approved — Exception List\nMerchant: [MERCHANT]\nAuto-expire: [MINUTES] minutes\nAction: No manual cancel (auto-expire applies)",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Exception List (auto_expire_approved_orders_after_minutes)",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_WAIT_THRESHOLD": {
+      "headline": "Time-sensitive — wait for threshold before cancel",
+      "agent_expl": "Time-sensitive thresholds (KB):\n• Flight/hotel/bookings: act only after Approved unchanged ≥30 minutes\n• Consumables (food/medicine): act only after Approved unchanged ≥3 hours\nCurrent age is below threshold — wait, then re-run path E. Still check Exception List before any cancel.",
+      "cust_msg": "Your order is still inside the short processing window for this type of purchase. Please wait a little longer; if the merchant still cannot process it after the window, contact us again with the merchant chat screenshot.",
+      "system_action": "Do not cancel yet. Note Approved timestamp + category (flight/hotel vs consumable). Reassess after threshold. Closed guidance.",
+      "comment_template": "Resolution: Stuck Approved — below time-sensitive threshold\nCategory: [flight/hotel|consumable]\nApproved age: [AGE]\nAction: Wait for threshold then reassess",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Approved less than 72 hours / Time-sensitive",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Time-Sensitive matrix",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_ADVISE_APP_CLAIM": {
+      "headline": "Not time-sensitive + <72h — advise in-app claim",
+      "agent_expl": "KB (not time-sensitive, <72 hours): advise the customer to raise a claim via the Tamara app.\nDo not manually cancel yet unless merchant cannot locate (that branch uses exception + evidence path).\nIf they cannot use the app after 72h / with evidence, use Raise Claim in CS Hub after Tier + BP gates (path A).",
+      "cust_msg": "Please raise a claim from your Tamara app on this order so we can follow up with the merchant. If the merchant confirms they cannot find the order, attach that chat screenshot to your claim.",
+      "system_action": "Advise in-app claim. Do not cancel authorization yet (<72h, not time-sensitive). Closed guidance.",
+      "comment_template": "Resolution: Stuck Approved — <72h not time-sensitive\nAction: Advised customer to raise claim via app",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "External Dispute - First Interaction",
+      "interaction_type": "Inquiry",
+      "issue_category": "Order",
+      "issue_sub_category": "Dispute",
+      "issueType": "Order > Dispute > Return/cancellation not processed",
+      "issue_type_leaf": "Return/cancellation not processed",
+      "_kb_source": "KB Ashry — Time-Sensitive / not time-sensitive <72h",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_NEED_EVIDENCE": {
+      "headline": "Collect merchant evidence before cancel",
+      "agent_expl": "KB required evidence before cancellation: screenshot of customer conversation with merchant confirming the order (1) was not showing in their system, (2) was unsuccessful, or (3) could not be processed.\nAlso validate SLA and fraud flags before cancel/refund. Set Pending Customer if needed.",
+      "cust_msg": "To proceed with cancelling the approved order, please send a screenshot of your chat with the merchant confirming they cannot find or process the order.",
+      "system_action": "Request merchant chat screenshot. Do not cancel until evidence received. Pending Customer or Closed guidance.",
+      "comment_template": "Action: Stuck Approved — evidence required\nRequested: merchant chat screenshot (not in system / unsuccessful / cannot process)\nCancel blocked until evidence + fraud/SLA checks",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Request",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "_kb_source": "KB Ashry — Required evidence for cancellation",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "CLAIM_STUCK_CANCEL_VALIDATED": {
+      "headline": "Cancel / release Approved order (validated)",
+      "agent_expl": "KB policy for stuck Approved (not on Exception List; threshold met):\n1) Evidence OK (merchant chat: not in system / unsuccessful / cannot process)\n2) Validate SLA + fraud flags\n3) Cancel order / release authorization hold in CS Hub to free customer funds\n4) Macro: Stuck Approved Order\n5) Issue Type: Order > Placing an Order > cannot see order (stuck order)\n6) Salesforce: Closed\nCS Hub tip: Order Details shows status Order (Approved); use Raise Claim only for dispute mediation paths — for stuck approved cancellation follow cancel/release auth steps.",
+      "cust_msg": "We have cancelled the stuck approved order and released the authorization hold so your funds can return per your bank’s timeline. You can track the update in your Tamara app under Orders.",
+      "system_action": "CS Hub: confirm Approved/Authorized → cancel order / release auth hold. Attach evidence. Macro: Stuck Approved Order. Issue Type: cannot see order (stuck order). Submit Closed.",
+      "comment_template": "Action: Stuck Approved Order — cancelled\nStatus: Approved/Authorized\nException List: NO\nTime-sensitive check: [flight/hotel≥30m | consumable≥3h | not-TS≥72h]\nEvidence: merchant chat attached\nFraud/SLA flags: checked\nMacro: Stuck Approved Order\nIssue Type: Order > Placing an Order > cannot see order (stuck order)",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Stuck Approved Order",
+      "interaction_type": "Request",
+      "issue_category": "Order",
+      "issue_sub_category": "Placing an Order",
+      "issueType": "Order > Placing an Order > cannot see order (stuck order)",
+      "issue_type_leaf": "cannot see order (stuck order)",
+      "macro_id": "MAC_019",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging",
+      "_kb_source": "KB Ashry — Approved issue + time-sensitive + exception list + evidence",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
     }
   },
   "officialIssueTypes": [
@@ -13970,11 +14044,11 @@
       "category": "Claims",
       "situation": "Claim SLA by Merchant Tier + Buyer Protection",
       "issueFull": "Order > Dispute > Claim SLA Matrix (Tier + BP)",
-      "sla": "Depends on Tier + Buyer Protection — complete steps 3–4",
+      "sla": "Depends on time-sensitive + Tier + Buyer Protection — complete steps 2–4",
       "status": "Closed",
       "macro": "External Dispute - First Interaction",
       "requiresTierBp": true,
-      "escalationTemplate": "CLAIMS SLA FLOW\n1) Confirm claim situation\n2) Select Merchant Tier (T0 / T1 / T2 / T3)\n3) Select Buyer Protection Yes/No\n4) Use Comms SLA with customer; keep Action SLA internal only",
+      "escalationTemplate": "CLAIMS SLA FLOW\n1) Confirm claim situation (not Claims Fraud Flags)\n2) Is the order TIME-SENSITIVE? Flight/hotel ≥30 min; consumable ≥3h; else not TS / 72h\n3) Select Merchant Tier (T0 / T1 / T2 / T3)\n4) Select Buyer Protection Yes/No\n5) Use Comms SLA with customer; keep Action SLA internal only",
       "_escalation_source": "Claims Guidelines — Merchant Tier + BP Eligibility"
     },
     {
@@ -16275,19 +16349,15 @@
     },
     "transfers_sla": {
       "step1": {
-        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (use Claims SLA for Tier + Buyer Protection matrix):",
+        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (Claims = normal SLA or fraud):",
         "options": [
           {
-            "text": "Claims SLA",
-            "next": "step_trf_CLAIMS_SLA_TIER"
+            "text": "Claims",
+            "next": "step_trf_CLAIMS_ROUTE"
           },
           {
             "text": "Account (13)",
             "next": "step_trf_ACCOUNT"
-          },
-          {
-            "text": "Claims (1)",
-            "next": "step_trf_CLAIMS_TRUST_SAFETY"
           },
           {
             "text": "Due Date Preference (5)",
@@ -16388,12 +16458,42 @@
           }
         ]
       },
-      "step_trf_CLAIMS_TRUST_SAFETY": {
-        "prompt": "Transfers SLA → Claims — pick the exact situation :",
+      "step_trf_CLAIMS_ROUTE": {
+        "prompt": "Claims — is this normal Claim SLA handling or Claims Fraud Flags?",
         "options": [
+          {
+            "text": "Normal Claim SLA handling (then time-sensitive → Tier → Buyer Protection)",
+            "next": "step_trf_CLAIMS_TIME_SENSITIVE"
+          },
           {
             "text": "Claims Fraud Flags",
             "next": "TRF_FLOW_TRF_34_1"
+          }
+        ]
+      },
+      "step_trf_CLAIMS_TIME_SENSITIVE": {
+        "prompt": "Is the order TIME-SENSITIVE? (KB: flight/hotel ≥30 min stuck Approved; consumable ≥3 hours; otherwise not time-sensitive / 72h rules)",
+        "options": [
+          {
+            "text": "Yes — Flight / hotel / bookings (≥30 min threshold)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          },
+          {
+            "text": "Yes — Consumable food / medicine (≥3 hours threshold)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          },
+          {
+            "text": "No — not time-sensitive (72h / app-claim rules as applicable)",
+            "next": "step_trf_CLAIMS_SLA_TIER"
+          }
+        ]
+      },
+      "step_trf_CLAIMS_TRUST_SAFETY": {
+        "prompt": "Claims — choose handling type:",
+        "options": [
+          {
+            "text": "Continue → normal vs fraud routing",
+            "next": "step_trf_CLAIMS_ROUTE"
           }
         ]
       },
@@ -17059,7 +17159,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "20261124180822";
+  var CURRENT_HUB_REVISION = "1796122686630";
 
 
   /* ==========================================================
@@ -17712,9 +17812,30 @@ function initData() {
 
   function isClaimsSlaMatrixItem(item) {
     if (!item) return false;
-    if (item.requiresTierBp) return true;
-    var blob = ((item.category || '') + ' ' + (item.situation || '') + ' ' + (item.issueFull || '') + ' ' + (item.team || '')).toLowerCase();
-    return /claim|dispute|buyer protect|fraud flags|refund blocked by merchant/.test(blob);
+    if (item.requiresTierBp === true) return true;
+    if (item.requiresTierBp === false) return false;
+    var sit = String(item.situation || '').toLowerCase();
+    var issue = String(item.issueFull || '').toLowerCase();
+    if (/fraud\s*flags/.test(sit) || /fraud\s*flags/.test(issue)) return false;
+    if (/claim\s*sla|tier\s*\+\s*buyer|buyer protect/.test(sit + ' ' + issue)) return true;
+    return item.id === 'TRF_CLAIMS_TIER_BP';
+  }
+
+  function isClaimsFraudItem(item) {
+    if (!item) return false;
+    var blob = ((item.situation || '') + ' ' + (item.issueFull || '') + ' ' + (item.id || '')).toLowerCase();
+    return /fraud\s*flags|trf_34_1/.test(blob);
+  }
+
+  function getTimeSensitiveLabel() {
+    var sel = document.getElementById('trf-time-sensitive-select');
+    if (!sel || !sel.value) return '';
+    var map = {
+      flight_hotel: 'Yes — Flight/hotel/bookings (≥30 min)',
+      consumable: 'Yes — Consumable food/medicine (≥3 hours)',
+      no: 'No — not time-sensitive (72h rules)'
+    };
+    return map[sel.value] || sel.value;
   }
 
   function lookupClaimsTierBpSla(tier, bp) {
@@ -17804,16 +17925,89 @@ function initData() {
   function onTransfersCategoryChange() {
     var catSel = document.getElementById('trf-category-select');
     var sitSel = document.getElementById('trf-situation-select');
+    var routeWrap = document.getElementById('trf-claim-route-wrap');
+    var routeSel = document.getElementById('trf-claim-route-select');
+    var tsNav = document.getElementById('trf-time-sensitive-nav');
+    var tsSel = document.getElementById('trf-time-sensitive-select');
     if (!catSel || !sitSel) return;
     var cat = catSel.value;
+    var isClaims = /^claims$/i.test(cat);
+    if (routeWrap) routeWrap.style.display = isClaims ? 'block' : 'none';
+    if (!isClaims) {
+      if (routeSel) routeSel.value = '';
+      if (tsSel) tsSel.value = '';
+      if (tsNav) tsNav.style.display = 'none';
+    } else if (routeSel && !routeSel.value) {
+      if (tsSel) tsSel.value = '';
+      if (tsNav) tsNav.style.display = 'none';
+    }
+    populateTransfersSituationOptions();
+  }
+
+  function onTransfersClaimRouteChange() {
+    var routeSel = document.getElementById('trf-claim-route-select');
+    var tsNav = document.getElementById('trf-time-sensitive-nav');
+    var tsSel = document.getElementById('trf-time-sensitive-select');
+    var route = routeSel ? routeSel.value : '';
+    if (route !== 'normal') {
+      if (tsSel) tsSel.value = '';
+      if (tsNav) tsNav.style.display = 'none';
+    }
+    populateTransfersSituationOptions();
+  }
+
+  function onTransfersTimeSensitiveChange() {
+    var sitSel = document.getElementById('trf-situation-select');
+    var item = sitSel ? getTransfersCatalog().find(function(x) { return x.id === sitSel.value; }) : null;
+    renderTransfersSlaResult(item);
+  }
+
+  function populateTransfersSituationOptions() {
+    var catSel = document.getElementById('trf-category-select');
+    var sitSel = document.getElementById('trf-situation-select');
+    var routeSel = document.getElementById('trf-claim-route-select');
+    if (!catSel || !sitSel) return;
+    var cat = catSel.value;
+    var isClaims = /^claims$/i.test(cat);
+    var route = routeSel ? routeSel.value : '';
     var items = getTransfersCatalog().filter(function(x) { return x.category === cat; });
+    if (isClaims) {
+      if (route === 'fraud') {
+        items = items.filter(isClaimsFraudItem);
+      } else if (route === 'normal') {
+        items = items.filter(function(x) { return isClaimsSlaMatrixItem(x) || (!isClaimsFraudItem(x) && x.requiresTierBp); });
+        if (!items.length) {
+          items = getTransfersCatalog().filter(function(x) { return x.category === cat && isClaimsSlaMatrixItem(x); });
+        }
+      } else {
+        items = [];
+      }
+    }
+    var prev = sitSel.value;
     sitSel.innerHTML = '';
+    if (isClaims && !route) {
+      var wait = document.createElement('option');
+      wait.value = '';
+      wait.textContent = 'Select claim handling type first…';
+      sitSel.appendChild(wait);
+      onTransfersSituationChange();
+      return;
+    }
+    if (!items.length) {
+      var empty = document.createElement('option');
+      empty.value = '';
+      empty.textContent = 'No situations for this selection';
+      sitSel.appendChild(empty);
+      onTransfersSituationChange();
+      return;
+    }
     items.forEach(function(item) {
       var opt = document.createElement('option');
       opt.value = item.id;
       opt.textContent = item.situation.length > 110 ? (item.situation.slice(0, 107) + '…') : item.situation;
       sitSel.appendChild(opt);
     });
+    if (prev && items.some(function(x) { return x.id === prev; })) sitSel.value = prev;
     onTransfersSituationChange();
   }
 
@@ -17822,9 +18016,13 @@ function initData() {
     var tierNav = document.getElementById('trf-tier-bp-nav');
     var tierSel = document.getElementById('trf-tier-select');
     var bpSel = document.getElementById('trf-bp-select');
+    var tsNav = document.getElementById('trf-time-sensitive-nav');
+    var tsSel = document.getElementById('trf-time-sensitive-select');
     if (!sitSel) return;
     var item = getTransfersCatalog().find(function(x) { return x.id === sitSel.value; });
     var needsMatrix = isClaimsSlaMatrixItem(item);
+    if (tsNav) tsNav.style.display = needsMatrix ? 'block' : 'none';
+    if (!needsMatrix && tsSel) tsSel.value = '';
     if (tierNav) tierNav.style.display = needsMatrix ? 'block' : 'none';
     if (!needsMatrix) {
       if (tierSel) tierSel.value = '';
@@ -17863,13 +18061,39 @@ function initData() {
     }
     var tier = tierSel ? tierSel.value : '';
     var bp = bpSel ? bpSel.value : '';
+    var tsSel = document.getElementById('trf-time-sensitive-select');
+    var tsValue = tsSel ? tsSel.value : '';
+    var tsLabel = getTimeSensitiveLabel();
     var needsMatrix = isClaimsSlaMatrixItem(item);
-    var matrix = needsMatrix ? lookupClaimsTierBpSla(tier, bp) : null;
+    var matrix = needsMatrix && tsValue ? lookupClaimsTierBpSla(tier, bp) : null;
 
     if (teamEl) teamEl.innerText = item.team || '-';
     if (statusEl) statusEl.innerText = item.status || 'Working';
     if (lobEl) lobEl.innerText = item.lob || 'Customer Care';
     if (issueEl) issueEl.innerText = item.issueFull || item.situation || '-';
+
+    if (needsMatrix && !tsValue) {
+      if (slaEl) slaEl.innerText = 'Select time-sensitive status…';
+      if (actionEl) actionEl.innerText = 'Select time-sensitive status…';
+      if (tierBpEl) tierBpEl.innerText = 'Time-sensitive?';
+      if (tplEl) {
+        tplEl.innerText = stripEscalationSourceLine(
+          ['CLAIMS SLA FLOW',
+           '1) Situation: ' + (item.situation || '-'),
+           '2) Is the order TIME-SENSITIVE?',
+           '   • Flight / hotel / bookings → act if Approved unchanged ≥30 min',
+           '   • Consumable food / medicine → act if Approved unchanged ≥3 hours',
+           '   • Not time-sensitive → 72h / app-claim rules as applicable',
+           '3) Select Merchant Tier (T0 / T1 / T2 / T3)',
+           '4) Select Buyer Protection eligibility (Yes / No)',
+           '5) Atlas will show Comms SLA (customer-facing) + Action SLA (internal only).',
+           '',
+           'Sheet team for escalation path: ' + (item.team || '-')
+          ].join(String.fromCharCode(10))
+        );
+      }
+      return;
+    }
 
     if (needsMatrix && !matrix) {
       if (slaEl) slaEl.innerText = 'Select Tier + Buyer Protection…';
@@ -17879,9 +18103,10 @@ function initData() {
         tplEl.innerText = stripEscalationSourceLine(
           ['CLAIMS SLA FLOW',
            '1) Situation: ' + (item.situation || '-'),
-           '2) Select Merchant Tier (T0 / T1 / T2 / T3)',
-           '3) Select Buyer Protection eligibility (Yes / No)',
-           '4) Atlas will show Comms SLA (customer-facing) + Action SLA (internal only).',
+           '2) Time-sensitive: ' + (tsLabel || '-'),
+           '3) Select Merchant Tier (T0 / T1 / T2 / T3)',
+           '4) Select Buyer Protection eligibility (Yes / No)',
+           '5) Atlas will show Comms SLA (customer-facing) + Action SLA (internal only).',
            '',
            'Sheet team for escalation path: ' + (item.team || '-'),
            'Base Transfers row SLA (if no matrix yet): ' + (item.sla || '-')
@@ -17901,6 +18126,7 @@ function initData() {
       if (isPending) tpl = '';
       var matrixBlock = [
         'CLAIMS SLA RESULT',
+        'Time-sensitive: ' + (tsLabel || '-'),
         'Merchant Tier: ' + tier + ' (matrix bucket ' + matrix.bucket + ')',
         'Buyer Protection: ' + bpLabel,
         'Comms SLA (customer-facing): ' + matrix.comms,
@@ -22100,7 +22326,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.pullRemoteCloudUpdates = pullRemoteCloudUpdates;
   window.syncSlaSourcesFromLinks = syncSlaSourcesFromLinks;
   window.onTransfersCategoryChange = onTransfersCategoryChange;
+  window.onTransfersClaimRouteChange = onTransfersClaimRouteChange;
+  window.onTransfersTimeSensitiveChange = onTransfersTimeSensitiveChange;
   window.onTransfersSituationChange = onTransfersSituationChange;
+  window.onTransfersTierBpChange = onTransfersTierBpChange;
   window.copyTransfersEscalationTemplate = copyTransfersEscalationTemplate;
   window.copyBeforeEscalatingTemplate = copyBeforeEscalatingTemplate;
   window.renderPolicyPanel = renderPolicyPanel;
