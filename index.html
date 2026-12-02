@@ -2606,7 +2606,7 @@
     "due_date": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Due Date Change / Postponement: Tamara does NOT manually postpone or modify installment due dates.\n• Step 2 — Zero Extra or Late Fees: Inform the customer that there are NO extra or late fees applied; the effect on their account eligibility/limit simply remains until the balance is settled or until Due Date Preference is announced.",
     "tamara_health": "STRICT NON-DISCLOSURE: Never disclose internal approval scoring, risk algorithms, or qualification formulas. Coach only on the 3 pillars.",
     "change_email": "VERIFICATION REQUIREMENT: Update only after validating mandatory security questions. Ensure no active account collisions exist with the new email.",
-    "change_phone": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — Check 6-Month Order History in CS Panel: Check whether the customer has placed any order within the last 6 months.\n• Step 2A — Order Placed in Last 6 Months: Ask the 3 Order Verification Questions: (1) Merchant Name, (2) Total Order Amount OR Amount of 1 Installment, and (3) Date of Purchase.\n   – If the customer is UNABLE to answer -> We are unable to proceed with the manual phone number change.\n   – If the customer answers ALL 3 correctly -> Proceed via the customer's registered Email to manually change the phone number.\n• Step 2B — No Orders in Last 6 Months: Validate ownership proof (Telecom contract + National ID copy) or route recycled numbers to Phone Number Archiving (Topic 40).",
+    "change_phone": "CHANGE PHONE NUMBER — MANDATORY FLOW\nA) Change Phone Number Request\n1) Confirm if customer has an order in the last 6 months OR any payment trial.\n   • YES → Confirm order/payment info → send OTP and change the number.\n     If OTP/confirm fails → advise number cannot be changed, OR confirm the info over email (required because there is order/payment activity in the last 6 months).\n   • NO → Ask Postpaid vs Prepaid for the new number.\n     – Postpaid: email asking for ID photo + exact signed telecom contract under customer name (exact contract — NOT a paid-bill app screenshot). Macro: Phone No. archiving - Ask for evidence.\n     – Prepaid: email asking for ID photo + telecom-app screenshot showing new number + name (no contract required). Macro: Phone No. archiving - Ask for evidence.\nB) Recycled mobile line → keep Phone Archiving path (do not use standard change flow).\n",
     "delete_account": "PREREQUISITE AUDIT: Zero pending dues, zero active orders, zero open claim disputes, and wallet balance cleared before deletion can proceed.",
     "reactivate_account": "RISK CLEARANCE: Confirm all overdue balances are 100% settled. Review account suspension reason flags in CS Hub before lifting locks.",
     "contact_merchant": "OPERATIONAL BOUNDARY: Consumer front-line agents must NOT resolve portal, settlement, or store integration issues for merchants directly. Merchants calling Customer Care must be guided to contact Partner Care via email (Partner.care@tamara.co) or directly through their Tamara Partner Portal / Partner App in-app support chat.",
@@ -2722,8 +2722,8 @@
     {
       "id": "change_phone",
       "tag": "Topic 04",
-      "name": "Change Phone Number (SOP & CS Panel)",
-      "desc": "Dual workflow: Manual verification/escalation SOP + systematic technical update on CS Panel (Postpaid vs Prepaid).",
+      "name": "Change Phone Number",
+      "desc": "Change Phone Number Request (6-month order/payment trial → OTP, or Postpaid/Prepaid evidence) + recycled mobile line routing to Phone Archiving.",
       "relatedTopics": [
         "phone_archiving",
         "unregistered_dues"
@@ -3452,97 +3452,67 @@
     },
     "change_phone": {
       "step1": {
-        "prompt": "Step 1: What operational action are you performing?",
+        "prompt": "Step 1: What is the customer requesting?",
         "options": [
           {
-            "text": "A. Manual Verification & Escalation Flow (Customer Policy / Eligibility)",
-            "next": "step_phn_policy_orders"
+            "text": "A. Change Phone Number Request",
+            "next": "step_phn_req_activity"
           },
           {
-            "text": "B. How to change customer’s phone number: (CS Panel) Systematic Execution",
-            "next": "step_phn_cspanel_type"
-          },
-          {
-            "text": "C. Customer is using a recycled mobile line previously registered to another user",
+            "text": "B. Customer is using a recycled mobile line previously registered to another user",
             "next": "PHN_ARCH_REDIRECT"
           }
         ]
       },
-      "step_phn_policy_orders": {
-        "prompt": "Step 2 (Policy): Check CS Panel — Has the customer placed any order within the last 6 months?",
+      "step_phn_req_activity": {
+        "prompt": "Step 2 (Change Phone Number Request): Confirm in CS Hub — Does the customer have an order in the last 6 months OR any payment trial?",
         "options": [
           {
-            "text": "YES: Customer has an order placed in the last 6 months",
-            "next": "step_phn_recent_orders"
+            "text": "YES — Order in last 6 months and/or payment trial exists",
+            "next": "step_phn_req_verify_otp"
           },
           {
-            "text": "NO: Zero orders placed in the last 6 months (or brand new account)",
-            "next": "step_phn_no_orders"
+            "text": "NO — No order in last 6 months and no payment trial",
+            "next": "step_phn_req_line_type"
           }
         ]
       },
-      "step_phn_recent_orders": {
-        "prompt": "Step 3 (Order Verification Questions — Last 6 Months): Ask the customer to verify ALL 3 details for their order from the last 6 months:\n1. Merchant Name\n2. Total Order Amount OR Amount of 1 Installment\n3. Date of Purchase\n\nDid the customer answer all 3 order verification questions correctly?",
+      "step_phn_req_verify_otp": {
+        "prompt": "Step 3 (Activity found): Confirm the order / payment trial details with the customer, then send the OTP and change the phone number.\n\nWhat was the result?",
         "options": [
           {
-            "text": "YES — Customer answered all 3 order details (Merchant, Total/1st Installment Amount & Purchase Date) -> Proceed with Email to manually change phone number",
-            "next": "step_phn_channel"
+            "text": "Details confirmed + OTP successful → phone number changed",
+            "next": "PHN_REQ_OTP_SUCCESS"
           },
           {
-            "text": "NO — Customer is unable to answer one or more of the 3 order verification questions -> Unable to proceed",
+            "text": "Customer failed OTP / could not confirm details",
+            "next": "step_phn_req_fail_path"
+          }
+        ]
+      },
+      "step_phn_req_fail_path": {
+        "prompt": "Step 4 (Failed confirmation/OTP): Because there is an order or payment trial in the last 6 months, the customer MUST confirm. Choose next action:",
+        "options": [
+          {
+            "text": "Advise that the number cannot be changed (security — verification failed)",
             "next": "PHN_AUTH_FAILED"
+          },
+          {
+            "text": "Confirm the information over the registered email (required due to last-6-month activity)",
+            "next": "PHN_REQ_EMAIL_CONFIRM"
           }
         ]
       },
-      "step_phn_no_orders": {
-        "prompt": "Step 3 (Proof Gate): No recent orders found. Has customer provided proof of ownership (Telecom contract + National ID copy)?",
+      "step_phn_req_line_type": {
+        "prompt": "Step 3 (No order / payment trial in last 6 months): Does the customer need the number changed to a Postpaid or Prepaid line?",
         "options": [
           {
-            "text": "YES: Provided valid telecom contract & National ID matching profile",
-            "next": "step_phn_channel"
+            "text": "Postpaid — requires ID photo + exact signed contract under customer name",
+            "next": "PHN_REQ_POSTPAID_EVIDENCE"
           },
           {
-            "text": "NO: Documents not yet provided or ownership unverifiable",
-            "next": "PHN_DOCS_REQUIRED"
-          }
-        ]
-      },
-      "step_phn_channel": {
-        "prompt": "Step 4 (Execution Channel — Proceed via Registered Email / Region): Select the customer's region / execution flow:",
-        "options": [
-          {
-            "text": "A. Proceed with Registered Email — Manual Phone Number Change (UAE / CS Hub Execution)",
-            "next": "PHN_UAE_MANUAL"
-          },
-          {
-            "text": "B. KSA Account — Guide customer to Absher / In-App Account Recovery Flow",
-            "next": "PHN_KSA_ABSHER"
-          }
-        ]
-      },
-      "step_phn_cspanel_type": {
-        "prompt": "CS Panel Step 1: What is the type of the mobile line verified from the customer?",
-        "options": [
-          {
-            "text": "Postpaid line (Contract / Bill details registered under Customer Name)",
-            "next": "step_phn_cspanel_active"
-          },
-          {
-            "text": "Prepaid line (Validated via Absher / Tawakkalna / Telecom App Screenshot)",
-            "next": "step_phn_cspanel_active"
-          }
-        ]
-      },
-      "step_phn_cspanel_active": {
-        "prompt": "CS Panel Step 2: What is the status of the account on the CS Panel?",
-        "options": [
-          {
-            "text": "Account is Active (Zero administrative/fraud blocks)",
-            "next": "PHN_CSPANEL_ACTIVE_EXEC"
-          },
-          {
-            "text": "Account is Inactive / Deleted by Customer / Suspended",
-            "next": "PHN_CSPANEL_INACTIVE_BLOCK"
+            "text": "Prepaid — requires ID photo + telecom-app screenshot (number + name)",
+            "next": "PHN_REQ_PREPAID_EVIDENCE"
           }
         ]
       }
@@ -6397,12 +6367,12 @@
       "_sla_match_score": 0.574
     },
     "PHN_AUTH_FAILED": {
-      "headline": "Phone Number Change — Unable to Proceed (Order Verification Failed)",
-      "agent_expl": "Step 1: Customer has an order within the last 6 months, so the agent asked the 3 mandatory order verification questions:\n   • Merchant Name\n   • Total Order Amount OR Amount of 1 Installment\n   • Date of Purchase\nStep 2: The customer was unable to answer one or more of these questions.\nStep 3: For account security, we are unable to proceed with changing the phone number. Do NOT modify the mobile number or disclose account details.",
-      "cust_msg": "For your account security, we are unable to proceed with updating your registered phone number because the order verification details provided did not match our records. Please review your recent order details and contact us again once verified.",
-      "system_action": "1. Do NOT proceed with the manual phone number change in CS Hub.\n2. Do NOT disclose any registered email, phone, or order details.\n3. Apply Macro: 'Security Verification Failed' and submit the case as Closed.",
-      "comment_template": "Action: Manual Phone Number Change — Unable to Proceed\n6-Month Order History: YES\nVerification Questions Asked: Merchant Name, Total/1st Installment Amount, Date of Purchase\nResult: Customer unable to answer — Unable to proceed with phone update.\nMacro Applied: Security Verification Failed\nNext Step: Closed",
-      "team": "Customer Care (Self-Resolved)",
+      "headline": "Change Phone Number Request — Cannot Change (Verification Failed)",
+      "agent_expl": "Change Phone Number Request — customer has order/payment trial in last 6 months.\n1) Attempted to confirm order/payment info and/or OTP.\n2) Customer failed confirmation/OTP.\n3) Advise that the phone number cannot be changed for security.\n4) Do NOT change the number and do NOT disclose account details.",
+      "cust_msg": "For your account security, we are unable to change your phone number because the verification (order/payment details or OTP) was not completed successfully. Please review your details and contact us again.",
+      "system_action": "1. Do NOT change the phone number in CS Hub.\n2. Do NOT disclose registered email/phone/order details.\n3. Submit as Closed with verification-failed comment.",
+      "comment_template": "Action: Change Phone Number Request — Unable to proceed\nLast 6 months activity: YES\nResult: Verification/OTP failed — number not changed\nStatus: Closed",
+      "team": "None (Resolved on First Contact)",
       "sla": "Immediate",
       "sf_status": "Closed",
       "macro": "Wrap up _ failed authentication",
@@ -6411,10 +6381,8 @@
       "issue_sub_category": "Update Account",
       "issueType": "Account > Update Account > Change phone number",
       "issue_type_leaf": "Change phone number",
-      "macro_id": "MAC_235",
-      "macro_lob": "General",
-      "macro_channel": "Internal",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging"
     },
     "PHN_DOCS_REQUIRED": {
       "headline": "Phone Number Change - Proof of Ownership Required",
@@ -13875,6 +13843,80 @@
       "issue_sub_category": "Payment Transaction",
       "issueType": "Payment > Payment Transaction > Reason Code",
       "issue_type_leaf": "Reason Code"
+    },
+    "PHN_REQ_OTP_SUCCESS": {
+      "headline": "Change Phone Number Request — OTP Successful",
+      "agent_expl": "Change Phone Number Request — activity in last 6 months.\n1) Confirmed order and/or payment trial details with the customer.\n2) Sent OTP and completed the phone number change in CS Hub.\n3) Confirm green success toast / updated number on profile.\n4) Submit as Closed.",
+      "cust_msg": "Thank you for confirming your details. Your Tamara phone number has been updated successfully after OTP verification.",
+      "system_action": "1. Confirm order/payment trial details matched CS Hub.\n2. CS Hub > Customer Details > Edit Phone > Send OTP > Save.\n3. Verify number updated successfully.\n4. Submit case as Closed.",
+      "comment_template": "Action: Change Phone Number Request\nLast 6 months activity: YES (order and/or payment trial)\nVerification: Details confirmed + OTP successful\nResult: Phone number changed\nStatus: Closed",
+      "team": "None (Resolved on First Contact)",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "macro": "Phone no. updated (Account Reactivated)",
+      "interaction_type": "Request",
+      "issue_category": "Account",
+      "issue_sub_category": "Update Account",
+      "issueType": "Account > Update Account > Change phone number",
+      "issue_type_leaf": "Change phone number",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging"
+    },
+    "PHN_REQ_EMAIL_CONFIRM": {
+      "headline": "Change Phone Number Request — Confirm Info Over Email (Last 6 Months Activity)",
+      "agent_expl": "Change Phone Number Request — OTP/live confirmation failed, but customer has order/payment trial in the last 6 months, so confirmation is mandatory.\n1) Advise customer that confirmation over the registered email is required.\n2) Send/continue verification via registered email to confirm identity + order/payment details.\n3) Only after successful email confirmation, proceed to change the phone number with OTP in CS Hub.\n4) If email confirmation also fails → number cannot be changed.",
+      "cust_msg": "Because there is an order or payment activity on your account in the last 6 months, we must confirm your details over your registered email before changing the phone number. Please check your email and complete the confirmation.",
+      "system_action": "1. Use the customer's registered email for confirmation (required due to last-6-month activity).\n2. After successful confirmation, complete phone change via OTP in CS Hub.\n3. If confirmation fails → do not change number; close as verification failed.\n4. Set Pending Customer while awaiting email confirmation if needed.",
+      "comment_template": "Action: Change Phone Number Request — Email confirmation required\nLast 6 months activity: YES (order and/or payment trial)\nLive OTP/confirm: Failed\nNext: Confirm info over registered email before phone change\nStatus: Working / Pending Customer",
+      "team": "None (Resolved on First Contact)",
+      "sla": "Immediate",
+      "sf_status": "Working",
+      "macro": "Change Phone Number - Outbound Consent (Module 1)",
+      "interaction_type": "Request",
+      "issue_category": "Account",
+      "issue_sub_category": "Update Account",
+      "issueType": "Account > Update Account > Change phone number",
+      "issue_type_leaf": "Change phone number",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging"
+    },
+    "PHN_REQ_POSTPAID_EVIDENCE": {
+      "headline": "Change Phone Number Request — Postpaid Evidence Email",
+      "agent_expl": "Change Phone Number Request — NO order in last 6 months and NO payment trial.\nLine type: POSTPAID.\n\nSend an email asking the customer to provide:\n1) Clear National ID photo\n2) Exact signed telecom contract for the NEW number\n   • Contract must be under the customer's name\n   • Must be the exact signed contract — NOT a screenshot from the telecom app of a paid bill\n\nApply Macro: Phone No. archiving - Ask for evidence\nSet case to Pending Customer / Working until documents arrive.",
+      "cust_msg": "To update your phone number to a postpaid line, please reply to our email with: (1) a clear photo of your National ID, and (2) the exact signed telecom contract for the new number under your name. A paid-bill screenshot from the app is not accepted.",
+      "system_action": "1. Confirm CS Hub: no order in last 6 months and no payment trial.\n2. Confirm line type = Postpaid.\n3. Send evidence request email (ID + exact signed contract under customer name).\n4. Apply Macro: Phone No. archiving - Ask for evidence.\n5. Status: Working / Pending Customer.",
+      "comment_template": "Action: Change Phone Number Request — Postpaid evidence requested\nLast 6 months activity: NO\nLine type: Postpaid\nRequested: ID photo + exact signed contract (under customer name; no bill screenshot)\nMacro: Phone No. archiving - Ask for evidence\nStatus: Working / Pending Customer",
+      "team": "None (Resolved on First Contact)",
+      "sla": "Immediate",
+      "sf_status": "Working",
+      "macro": "Phone No. archiving - Ask for evidence",
+      "macro_id": "MAC_695",
+      "interaction_type": "Request",
+      "issue_category": "Account",
+      "issue_sub_category": "Update Account",
+      "issueType": "Account > Update Account > Change phone number",
+      "issue_type_leaf": "Change phone number",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging"
+    },
+    "PHN_REQ_PREPAID_EVIDENCE": {
+      "headline": "Change Phone Number Request — Prepaid Evidence Email",
+      "agent_expl": "Change Phone Number Request — NO order in last 6 months and NO payment trial.\nLine type: PREPAID.\n\nSend an email asking the customer to provide:\n1) Clear National ID photo\n2) Screenshot from the telecommunication app showing the NEW number and the customer name\n   • Prepaid has no signed contract — app screenshot is accepted\n\nApply Macro: Phone No. archiving - Ask for evidence\nSet case to Pending Customer / Working until documents arrive.",
+      "cust_msg": "To update your phone number to a prepaid line, please reply to our email with: (1) a clear photo of your National ID, and (2) a screenshot from your telecom app showing the new number and your name.",
+      "system_action": "1. Confirm CS Hub: no order in last 6 months and no payment trial.\n2. Confirm line type = Prepaid.\n3. Send evidence request email (ID + telecom-app screenshot with number + name).\n4. Apply Macro: Phone No. archiving - Ask for evidence.\n5. Status: Working / Pending Customer.",
+      "comment_template": "Action: Change Phone Number Request — Prepaid evidence requested\nLast 6 months activity: NO\nLine type: Prepaid\nRequested: ID photo + telecom-app screenshot (new number + name)\nMacro: Phone No. archiving - Ask for evidence\nStatus: Working / Pending Customer",
+      "team": "None (Resolved on First Contact)",
+      "sla": "Immediate",
+      "sf_status": "Working",
+      "macro": "Phone No. archiving - Ask for evidence",
+      "macro_id": "MAC_695",
+      "interaction_type": "Request",
+      "issue_category": "Account",
+      "issue_sub_category": "Update Account",
+      "issueType": "Account > Update Account > Change phone number",
+      "issue_type_leaf": "Change phone number",
+      "macro_lob": "Customer Care",
+      "macro_channel": "Email;Phone;Messaging"
     }
   },
   "officialIssueTypes": [
@@ -15174,13 +15216,9 @@
   ],
   "beforeEscalatingTemplates": {
     "change_phone": {
-      "label": "Manual Phone Number Change",
-      "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "source": "Before Escalating: Manual Phone Number Change",
-      "origin": "kb_explicit",
-      "updated_at": "2026-11-24T08:18:55.368041+00:00",
-      "verified_10_pass": true
+      "label": "Change Phone Number Request",
+      "team": "Customer Care / Trust & Safety (recycled only)",
+      "template": "BEFORE PROCEEDING — Change Phone Number\n\nA) Change Phone Number Request\n1) Check CS Hub: order in last 6 months OR any payment trial?\n   YES → Confirm order/payment info → send OTP → change number.\n        If failed → advise cannot change OR confirm over registered email (mandatory due to activity).\n   NO → Ask Postpaid vs Prepaid.\n        Postpaid → email: ID photo + exact signed contract under customer name (NOT bill screenshot).\n        Prepaid → email: ID photo + telecom-app screenshot (new number + name).\n        Macro for evidence email: Phone No. archiving - Ask for evidence\n\nB) Recycled mobile line → Phone Archiving path (do not use standard change flow).\nIssue Type: Account > Update Account > Change phone number\n"
     },
     "unrecognized_charge": {
       "label": "Unrecognized Charges",
@@ -22100,7 +22138,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1796223228973";
+  var CURRENT_HUB_REVISION = "1796227327938";
 
 
   /* ==========================================================
