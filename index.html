@@ -2606,7 +2606,7 @@
     "due_date": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Due Date Change / Postponement: Tamara does NOT manually postpone or modify installment due dates.\n• Step 2 — Zero Extra or Late Fees: Inform the customer that there are NO extra or late fees applied; the effect on their account eligibility/limit simply remains until the balance is settled or until Due Date Preference is announced.",
     "tamara_health": "STRICT NON-DISCLOSURE: Never disclose internal approval scoring, risk algorithms, or qualification formulas. Coach only on the 3 pillars.",
     "change_email": "VERIFICATION REQUIREMENT: Update only after validating mandatory security questions. Ensure no active account collisions exist with the new email.",
-    "change_phone": "CHANGE PHONE NUMBER — MANDATORY FLOW\nA) Change Phone Number Request\n1) Confirm if customer has an order in the last 6 months OR any payment trial.\n   • YES → Confirm order/payment info → send OTP and change the number.\n     If OTP/confirm fails → advise number cannot be changed, OR confirm the info over email (required because there is order/payment activity in the last 6 months).\n   • NO → Ask Postpaid vs Prepaid for the new number.\n     – Postpaid: email asking for ID photo + exact signed telecom contract under customer name (exact contract — NOT a paid-bill app screenshot). Macro: Phone No. archiving - Ask for evidence.\n     – Prepaid: email asking for ID photo + telecom-app screenshot showing new number + name (no contract required). Macro: Phone No. archiving - Ask for evidence.\nB) Recycled mobile line → keep Phone Archiving path (do not use standard change flow).\n",
+    "change_phone": "CHANGE PHONE NUMBER — MANDATORY FLOW\nA) Change Phone Number Request\n1) Confirm if customer has an order in the last 6 months OR any payment trial.\n   • YES → Confirm order/payment info → send OTP and change the number.\n     If OTP/confirm fails → advise number cannot be changed, OR confirm the info over email (required because there is order/payment activity in the last 6 months).\n   • NO → Ask Postpaid vs Prepaid for the new number.\n     – Postpaid: email asking for ID photo + exact signed telecom contract under customer name (exact contract — NOT a paid-bill app screenshot). Macro: Phone No. archiving - Ask for evidence.\n     – Prepaid: email asking for ID photo + telecom-app screenshot showing new number + name (no contract required). Macro: Phone No. archiving - Ask for evidence.\nB) Recycled mobile line → keep Phone Archiving path (do not use standard change flow).\n\nBefore any evidence/confirmation email resolution: confirm if response is right away or needs a call back. Right away (and call back for now): after confirmation/evidence → OTP → screenshot to Salesforce → change number from Change tab on CS Panel.",
     "delete_account": "PREREQUISITE AUDIT: Zero pending dues, zero active orders, zero open claim disputes, and wallet balance cleared before deletion can proceed.",
     "reactivate_account": "RISK CLEARANCE: Confirm all overdue balances are 100% settled. Review account suspension reason flags in CS Hub before lifting locks.",
     "contact_merchant": "OPERATIONAL BOUNDARY: Consumer front-line agents must NOT resolve portal, settlement, or store integration issues for merchants directly. Merchants calling Customer Care must be guided to contact Partner Care via email (Partner.care@tamara.co) or directly through their Tamara Partner Portal / Partner App in-app support chat.",
@@ -3499,7 +3499,7 @@
           },
           {
             "text": "Confirm the information over the registered email (required due to last-6-month activity)",
-            "next": "PHN_REQ_EMAIL_CONFIRM"
+            "next": "step_phn_email_timing"
           }
         ]
       },
@@ -3508,10 +3508,49 @@
         "options": [
           {
             "text": "Postpaid — requires ID photo + exact signed contract under customer name",
-            "next": "PHN_REQ_POSTPAID_EVIDENCE"
+            "next": "step_phn_postpaid_timing"
           },
           {
             "text": "Prepaid — requires ID photo + telecom-app screenshot (number + name)",
+            "next": "step_phn_prepaid_timing"
+          }
+        ]
+      },
+      "step_phn_email_timing": {
+        "prompt": "Step 5 (Email confirmation path): Before sending the email: will the agent receive the customer response / confirmation right away on this contact, or does it require a call back?",
+        "options": [
+          {
+            "text": "Right away — customer will respond/confirm during this contact",
+            "next": "PHN_REQ_EMAIL_CONFIRM"
+          },
+          {
+            "text": "Requires a call back — schedule follow-up (same resolution for now)",
+            "next": "PHN_REQ_EMAIL_CONFIRM"
+          }
+        ]
+      },
+      "step_phn_postpaid_timing": {
+        "prompt": "Step 4 (Postpaid evidence email): Before sending the email: will the agent receive the customer response / confirmation right away on this contact, or does it require a call back?",
+        "options": [
+          {
+            "text": "Right away — customer will respond/confirm during this contact",
+            "next": "PHN_REQ_POSTPAID_EVIDENCE"
+          },
+          {
+            "text": "Requires a call back — schedule follow-up (same resolution for now)",
+            "next": "PHN_REQ_POSTPAID_EVIDENCE"
+          }
+        ]
+      },
+      "step_phn_prepaid_timing": {
+        "prompt": "Step 4 (Prepaid evidence email): Before sending the email: will the agent receive the customer response / confirmation right away on this contact, or does it require a call back?",
+        "options": [
+          {
+            "text": "Right away — customer will respond/confirm during this contact",
+            "next": "PHN_REQ_PREPAID_EVIDENCE"
+          },
+          {
+            "text": "Requires a call back — schedule follow-up (same resolution for now)",
             "next": "PHN_REQ_PREPAID_EVIDENCE"
           }
         ]
@@ -13863,11 +13902,11 @@
       "macro_channel": "Email;Phone;Messaging"
     },
     "PHN_REQ_EMAIL_CONFIRM": {
-      "headline": "Change Phone Number Request — Confirm Info Over Email (Last 6 Months Activity)",
-      "agent_expl": "Change Phone Number Request — OTP/live confirmation failed, but customer has order/payment trial in the last 6 months, so confirmation is mandatory.\n1) Advise customer that confirmation over the registered email is required.\n2) Send/continue verification via registered email to confirm identity + order/payment details.\n3) Only after successful email confirmation, proceed to change the phone number with OTP in CS Hub.\n4) If email confirmation also fails → number cannot be changed.",
+      "headline": "Change Phone Number Request — Email Confirmation + OTP / CS Panel Change",
+      "agent_expl": "Change Phone Number Request — last 6 months activity; live OTP/confirm failed.\nConfirm information over the registered email (mandatory).\n\nTiming: Right away OR call back (same resolution for now).\n\nAfter evidence/confirmation is available during this contact:\n1) Send the OTP to the new number from CS Panel.\n2) Confirm the OTP with the customer.\n3) Take a screenshot of the OTP/code confirmation and attach it to the Salesforce case.\n4) Change the phone number from the Change tab on CS Panel.\n5) Confirm the number updated successfully.\n\nIf email confirmation fails → do not change the number.",
       "cust_msg": "Because there is an order or payment activity on your account in the last 6 months, we must confirm your details over your registered email before changing the phone number. Please check your email and complete the confirmation.",
-      "system_action": "1. Use the customer's registered email for confirmation (required due to last-6-month activity).\n2. After successful confirmation, complete phone change via OTP in CS Hub.\n3. If confirmation fails → do not change number; close as verification failed.\n4. Set Pending Customer while awaiting email confirmation if needed.",
-      "comment_template": "Action: Change Phone Number Request — Email confirmation required\nLast 6 months activity: YES (order and/or payment trial)\nLive OTP/confirm: Failed\nNext: Confirm info over registered email before phone change\nStatus: Working / Pending Customer",
+      "system_action": "1. Confirm details over registered email (required due to last-6-month activity).\n2. If right away / when confirmed: Send OTP from CS Panel → confirm OTP → screenshot code → attach to Salesforce → change number from Change tab on CS Panel.\n3. If call back: use the same steps on the follow-up contact.\n4. If confirmation fails → number cannot be changed.",
+      "comment_template": "Action: Change Phone Number Request — Email confirmation + OTP/CS Panel change\nLast 6 months activity: YES\nTiming: Right away / Call back\nSteps: Email confirm → OTP → screenshot to Salesforce → Change tab on CS Panel\nStatus: Working / Pending Customer / Closed when done",
       "team": "None (Resolved on First Contact)",
       "sla": "Immediate",
       "sf_status": "Working",
@@ -13881,42 +13920,42 @@
       "macro_channel": "Email;Phone;Messaging"
     },
     "PHN_REQ_POSTPAID_EVIDENCE": {
-      "headline": "Change Phone Number Request — Postpaid Evidence Email",
-      "agent_expl": "Change Phone Number Request — NO order in last 6 months and NO payment trial.\nLine type: POSTPAID.\n\nSend an email asking the customer to provide:\n1) Clear National ID photo\n2) Exact signed telecom contract for the NEW number\n   • Contract must be under the customer's name\n   • Must be the exact signed contract — NOT a screenshot from the telecom app of a paid bill\n\nApply Macro: Phone No. archiving - Ask for evidence\nSet case to Pending Customer / Working until documents arrive.",
-      "cust_msg": "To update your phone number to a postpaid line, please reply to our email with: (1) a clear photo of your National ID, and (2) the exact signed telecom contract for the new number under your name. A paid-bill screenshot from the app is not accepted.",
-      "system_action": "1. Confirm CS Hub: no order in last 6 months and no payment trial.\n2. Confirm line type = Postpaid.\n3. Send evidence request email (ID + exact signed contract under customer name).\n4. Apply Macro: Phone No. archiving - Ask for evidence.\n5. Status: Working / Pending Customer.",
-      "comment_template": "Action: Change Phone Number Request — Postpaid evidence requested\nLast 6 months activity: NO\nLine type: Postpaid\nRequested: ID photo + exact signed contract (under customer name; no bill screenshot)\nMacro: Phone No. archiving - Ask for evidence\nStatus: Working / Pending Customer",
+      "headline": "Change Phone Number Request — Postpaid Evidence Email + OTP / CS Panel Change",
+      "agent_expl": "Change Phone Number Request — NO order/payment trial in last 6 months.\nLine type: POSTPAID.\n\n1) Send email asking for:\n   • Clear National ID photo\n   • Exact signed telecom contract for the NEW number under the customer's name\n   • Exact contract only — NOT a paid-bill screenshot from the telecom app\n2) Apply Macro: Phone No. archiving - Ask for evidence\n\nTiming: Right away OR call back (same resolution for now).\n\nAfter evidence/confirmation is available during this contact:\n1) Send the OTP to the new number from CS Panel.\n2) Confirm the OTP with the customer.\n3) Take a screenshot of the OTP/code confirmation and attach it to the Salesforce case.\n4) Change the phone number from the Change tab on CS Panel.\n5) Confirm the number updated successfully.",
+      "cust_msg": "To update your phone number to a postpaid line, please reply with: (1) a clear National ID photo, and (2) the exact signed telecom contract for the new number under your name. A paid-bill app screenshot is not accepted. After verification we will complete the update with an OTP.",
+      "system_action": "1. Confirm no order/payment trial in last 6 months; line = Postpaid.\n2. Send evidence email (ID + exact signed contract). Macro: Phone No. archiving - Ask for evidence.\n3. Right away or on call back (same steps): after evidence received → Send OTP → confirm → screenshot code → attach to Salesforce → change number from Change tab on CS Panel.\n4. Status: Working / Pending Customer until complete.",
+      "comment_template": "Action: Change Phone Number Request — Postpaid evidence + OTP/CS Panel\nLast 6 months activity: NO\nLine type: Postpaid\nTiming: Right away / Call back\nEvidence: ID + exact signed contract (no bill screenshot)\nMacro: Phone No. archiving - Ask for evidence\nExecution: OTP → screenshot to Salesforce → Change tab on CS Panel\nStatus: Working / Pending Customer",
       "team": "None (Resolved on First Contact)",
       "sla": "Immediate",
       "sf_status": "Working",
       "macro": "Phone No. archiving - Ask for evidence",
-      "macro_id": "MAC_695",
       "interaction_type": "Request",
       "issue_category": "Account",
       "issue_sub_category": "Update Account",
       "issueType": "Account > Update Account > Change phone number",
       "issue_type_leaf": "Change phone number",
       "macro_lob": "Customer Care",
-      "macro_channel": "Email;Phone;Messaging"
+      "macro_channel": "Email;Phone;Messaging",
+      "macro_id": "MAC_695"
     },
     "PHN_REQ_PREPAID_EVIDENCE": {
-      "headline": "Change Phone Number Request — Prepaid Evidence Email",
-      "agent_expl": "Change Phone Number Request — NO order in last 6 months and NO payment trial.\nLine type: PREPAID.\n\nSend an email asking the customer to provide:\n1) Clear National ID photo\n2) Screenshot from the telecommunication app showing the NEW number and the customer name\n   • Prepaid has no signed contract — app screenshot is accepted\n\nApply Macro: Phone No. archiving - Ask for evidence\nSet case to Pending Customer / Working until documents arrive.",
-      "cust_msg": "To update your phone number to a prepaid line, please reply to our email with: (1) a clear photo of your National ID, and (2) a screenshot from your telecom app showing the new number and your name.",
-      "system_action": "1. Confirm CS Hub: no order in last 6 months and no payment trial.\n2. Confirm line type = Prepaid.\n3. Send evidence request email (ID + telecom-app screenshot with number + name).\n4. Apply Macro: Phone No. archiving - Ask for evidence.\n5. Status: Working / Pending Customer.",
-      "comment_template": "Action: Change Phone Number Request — Prepaid evidence requested\nLast 6 months activity: NO\nLine type: Prepaid\nRequested: ID photo + telecom-app screenshot (new number + name)\nMacro: Phone No. archiving - Ask for evidence\nStatus: Working / Pending Customer",
+      "headline": "Change Phone Number Request — Prepaid Evidence Email + OTP / CS Panel Change",
+      "agent_expl": "Change Phone Number Request — NO order/payment trial in last 6 months.\nLine type: PREPAID.\n\n1) Send email asking for:\n   • Clear National ID photo\n   • Telecom-app screenshot showing the NEW number and the customer name (prepaid has no signed contract)\n2) Apply Macro: Phone No. archiving - Ask for evidence\n\nTiming: Right away OR call back (same resolution for now).\n\nAfter evidence/confirmation is available during this contact:\n1) Send the OTP to the new number from CS Panel.\n2) Confirm the OTP with the customer.\n3) Take a screenshot of the OTP/code confirmation and attach it to the Salesforce case.\n4) Change the phone number from the Change tab on CS Panel.\n5) Confirm the number updated successfully.",
+      "cust_msg": "To update your phone number to a prepaid line, please reply with: (1) a clear National ID photo, and (2) a screenshot from your telecom app showing the new number and your name. After verification we will complete the update with an OTP.",
+      "system_action": "1. Confirm no order/payment trial in last 6 months; line = Prepaid.\n2. Send evidence email (ID + telecom-app screenshot). Macro: Phone No. archiving - Ask for evidence.\n3. Right away or on call back (same steps): after evidence received → Send OTP → confirm → screenshot code → attach to Salesforce → change number from Change tab on CS Panel.\n4. Status: Working / Pending Customer until complete.",
+      "comment_template": "Action: Change Phone Number Request — Prepaid evidence + OTP/CS Panel\nLast 6 months activity: NO\nLine type: Prepaid\nTiming: Right away / Call back\nEvidence: ID + telecom-app screenshot (number + name)\nMacro: Phone No. archiving - Ask for evidence\nExecution: OTP → screenshot to Salesforce → Change tab on CS Panel\nStatus: Working / Pending Customer",
       "team": "None (Resolved on First Contact)",
       "sla": "Immediate",
       "sf_status": "Working",
       "macro": "Phone No. archiving - Ask for evidence",
-      "macro_id": "MAC_695",
       "interaction_type": "Request",
       "issue_category": "Account",
       "issue_sub_category": "Update Account",
       "issueType": "Account > Update Account > Change phone number",
       "issue_type_leaf": "Change phone number",
       "macro_lob": "Customer Care",
-      "macro_channel": "Email;Phone;Messaging"
+      "macro_channel": "Email;Phone;Messaging",
+      "macro_id": "MAC_695"
     }
   },
   "officialIssueTypes": [
@@ -22138,7 +22177,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1796227327938";
+  var CURRENT_HUB_REVISION = "1796227881821";
 
 
   /* ==========================================================
