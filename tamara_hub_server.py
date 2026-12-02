@@ -20,6 +20,10 @@ KB_ASHRY_PATH = os.environ.get(
     "KB_ASHRY_PATH",
     r"C:\Users\gasser.elashry\Downloads\KB Ashry.docx",
 ).strip()
+MACROS_XLSX_PATH = os.environ.get(
+    "MACROS_XLSX_PATH",
+    r"C:\Users\gasser.elashry\Downloads\Macros .xlsx",
+).strip()
 
 # Optional GitHub persistence so free-tier hosts keep data across restarts
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -237,6 +241,26 @@ class TamaraHubHandler(http.server.SimpleHTTPRequestHandler):
                 },
             )
             return
+        if path == "/api/sync-macros-xlsx":
+            try:
+                from pathlib import Path
+                from _sync_macros_from_xlsx import sync as sync_macros_xlsx
+
+                result = sync_macros_xlsx(Path(MACROS_XLSX_PATH))
+                if not result.get("ok"):
+                    json_response(self, 404, result)
+                    return
+                # Reload store + refresh embedded snapshot so local Atlas picks up macros
+                cms_data, macros_data = load_store()
+                rev = write_embedded_data(cms_data, macros_data)
+                result["revision"] = rev
+                result["macros_total"] = len(macros_data)
+                print(f"[MACROS SYNC] Synced from {MACROS_XLSX_PATH} -> {result.get('macros_total')} macros (rev {rev})")
+                json_response(self, 200, result)
+            except Exception as e:
+                json_response(self, 500, {"ok": False, "error": str(e)})
+            return
+
         if path == "/api/kb-ashry":
             try:
                 from _kb_ashry_backend import read_kb_ashry
@@ -319,6 +343,63 @@ class TamaraHubHandler(http.server.SimpleHTTPRequestHandler):
                 rev = write_embedded_data(body["cmsData"], body.get("masterMacros") or [])
                 print(f"[LIVE SYNC] Saved update ({body.get('reason', 'Update')}) -> Revision {rev}")
                 json_response(self, 200, {"ok": True, "revision": rev})
+            except Exception as e:
+                json_response(self, 500, {"ok": False, "error": str(e)})
+            return
+
+        if path == "/api/import-macros-xlsx":
+            try:
+                import tempfile
+                from pathlib import Path
+                from _sync_macros_from_xlsx import sync as sync_macros_xlsx
+
+                ctype = self.headers.get("Content-Type", "")
+                length = int(self.headers.get("Content-Length") or "0")
+                raw = self.rfile.read(length) if length > 0 else b""
+                file_bytes = None
+                filename = "macros.xlsx"
+                if "multipart/form-data" in ctype and "boundary=" in ctype:
+                    boundary = ctype.split("boundary=", 1)[1].strip().strip('"').encode("utf-8")
+                    parts = raw.split(b"--" + boundary)
+                    for part in parts:
+                        if b"Content-Disposition:" not in part or b'name="file"' not in part:
+                            continue
+                        header, _, body = part.partition(b"\r\n\r\n")
+                        if not body:
+                            header, _, body = part.partition(b"\n\n")
+                        body = body.rstrip(b"\r\n")
+                        if body.endswith(b"--"):
+                            body = body[:-2].rstrip(b"\r\n")
+                        m = re.search(br'filename="([^"]+)"', header)
+                        if m:
+                            filename = m.group(1).decode("utf-8", errors="replace")
+                        file_bytes = body
+                        break
+                else:
+                    file_bytes = raw
+                if not file_bytes:
+                    json_response(self, 400, {"ok": False, "error": "file field required"})
+                    return
+                suffix = Path(filename).suffix or ".xlsx"
+                with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                    tmp.write(file_bytes)
+                    tmp_path = tmp.name
+                try:
+                    result = sync_macros_xlsx(Path(tmp_path))
+                finally:
+                    try:
+                        os.remove(tmp_path)
+                    except OSError:
+                        pass
+                if not result.get("ok"):
+                    json_response(self, 400, result)
+                    return
+                cms_data, macros_data = load_store()
+                rev = write_embedded_data(cms_data, macros_data)
+                result["revision"] = rev
+                result["macros_total"] = len(macros_data)
+                print(f"[MACROS IMPORT] Uploaded sheet synced -> {result.get('macros_total')} macros (rev {rev})")
+                json_response(self, 200, result)
             except Exception as e:
                 json_response(self, 500, {"ok": False, "error": str(e)})
             return
