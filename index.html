@@ -453,11 +453,14 @@
     }
     html[data-theme="light"] .sf-case-comment-box {
       background: #efe6d7 !important;
-      border-color: #b8a48a !important;
+      border-left: 3px solid #6415C2 !important;
+      border-top: none !important;
+      border-right: none !important;
+      border-bottom: none !important;
       color: #111111 !important;
     }
     html[data-theme="light"] .sf-case-comment-box .sf-case-comment-label {
-      color: #b45309 !important;
+      color: #111111 !important;
     }
     html[data-theme="light"] .gold-metallic,
     html[data-theme="light"] [style*="color:var(--gold-metallic)"] {
@@ -1442,29 +1445,29 @@
     .section-header.green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
     .section-body { padding: 14px 16px; font-size: 12.5px; line-height: 1.6; color: var(--text-bright); }
 
-    /* Salesforce case comment — match section panel (never solid black) */
+    /* Salesforce case comment — same callout style as Part B customer script */
     .sf-case-comment-box {
-      background: var(--card-subtle);
-      padding: 12px;
-      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid var(--accent-amber);
+      padding: 10px 14px;
+      border-radius: 4px;
       margin-top: 10px;
-      border: 1px solid var(--border-soft);
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
       color: var(--text-bright);
     }
-    html[data-theme="dark"] .sf-case-comment-box {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(212, 175, 55, 0.35);
-    }
     .sf-case-comment-box .sf-case-comment-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--gold-metallic);
+      color: var(--text-bright);
     }
     #out-case-comment-content {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       white-space: pre-wrap;
-      color: var(--text-bright);
+      color: #e2e8f0;
+      margin-top: 3px;
     }
 
     .salesforce-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
