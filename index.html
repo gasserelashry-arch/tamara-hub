@@ -1195,7 +1195,8 @@
       background: url('assets/greek-meander-gate-edge.svg') repeat-x center / auto 11px;
       opacity: 0.92;
     }
-    #gate-screen.gate-card::before { top: 6px; transform: scaleX(-1); }
+    /* Top meander mirrored to face opposite side — match bottom edge */
+    #gate-screen.gate-card::before { top: 6px; transform: scaleX(-1) scaleY(-1); }
     #gate-screen.gate-card::after { bottom: 6px; }
     #gate-screen .gate-greek-side {
       position: absolute;
