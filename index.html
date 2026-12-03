@@ -2641,7 +2641,7 @@
     "tamara_card": "CARD DISPUTES: Virtual/physical card declines require POS gateway log inspection by Tamara Card Ops.",
     "lavender_membership": "VIP TIER: Exclusive priority handling for top-tier loyalty members; tag cases with priority routing.",
     "revoke_id": "DATA RECALIBRATION: Compare customer ID snippet against CS Hub for OCR/spelling typos or legal name changes. Escalate to Tech Support.",
-    "phone_archiving": "OWNERSHIP PROOF GATE: Customer on recycled number must provide NID, Telecom contract, and Tawakkalna/Absher verification. Cross-linked to Unregistered Dues and Phone Number Change.",
+    "phone_archiving": "PHONE NUMBER ARCHIVING — OWNERSHIP PROOF GATE\nInvestigation path (not info-only):\n1) If proofs are missing/incomplete → ask for evidence (macro: Phone No. archiving - Ask for evidence).\n2) If proofs are complete and telecom first-service date is AFTER account creation → escalate (Ticket Escalated).\nRequired proofs:\n• UAE: National ID + telecom service/purchase contract (first-service date AFTER account creation).\n• KSA: National ID + telecom contract + Tawakkalna/Absher screenshot linking the number to the National ID.\nDo NOT escalate until the country-required proofs are received and validated.",
     "unregistered_dues": "PROBE LOCATION FIRST: Determine if unauthorized dues reside under customer's National ID (National ID Fraud) or are linked to a recycled mobile number (Phone Number Archiving). If account is recognized, enforce full 4-point verification before disclosing details.",
     "dispute": "CLAIMS NAVIGATION (guided)\nA) Raise claim: 72h gate → Order STATUS → ISSUE → Merchant TIER → Buyer Protection → CS Hub Raise Claim\nB) SLA inquiry: Tier → BP → Comms/Action SLA (never tell Action SLA to customer)\nC) Resolution outcomes\nD) Cancel claim\nE) Stuck Approved/Authorized: Status → Issue (72h+ OR merchant cannot locate) → Exception List → Time-sensitive (flight/hotel 30m, consumable 3h, else 72h) → Evidence → cancel only if validated\n\nSTUCK APPROVED (KB)\n• Issue if Approved >72h OR merchant cannot locate (any date)\n• Exception List merchants auto-expire — do NOT cancel manually\n• Evidence: merchant chat screenshot required before cancel\n• Validate evidence + SLA + fraud flags before cancel/refund\n\nCASE STATUS: claim raised / Tier+BP guidance → Closed; handoff to Dispute/Tech/T&S → Working\nROUTING: order claims/BP/SLA → Dispute; tech ops → Tech; security fraud → T&S\nMacros: External Dispute - First Interaction; Stuck Approved Order; Dispute Rejected - No Refund",
     "open_banking": "OPEN BANKING UAE: Seamless direct debit setup via Central Bank-regulated Open Banking. Guides users to link their bank accounts for automated repayments. Do not collect bank credentials over the phone.",
@@ -2733,7 +2733,7 @@
       "id": "phone_archiving",
       "tag": "Topic 40",
       "name": "Phone Number Archiving",
-      "desc": "Recycled phone numbers requiring telecom contract and Tawakkalna/Absher ownership verification.",
+      "desc": "Recycled phone numbers: investigate ownership proofs, then ask for evidence or escalate. UAE = ID + telecom contract. KSA = ID + telecom + Tawakkalna/Absher.",
       "relatedTopics": [
         "change_phone",
         "unregistered_dues"
@@ -3337,17 +3337,23 @@
         ]
       },
       "step_unreg_phone_archiving": {
-        "prompt": "Step 2 (Recycled Line Path): Has the customer provided all 3 proofs (NID, Telecom contract with start date after account creation, Tawakkalna/Absher verification)?",
+        "prompt": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?",
         "options": [
           {
-            "text": "YES: Valid ownership proofs provided -> Route to Phone Number Archiving protocol",
-            "next": "UNREG_DUES_PHONE_ARCHIVE"
+            "text": "YES — all 3 proofs provided (incl. Tawakkalna/Absher) and telecom first-service date is AFTER account creation (escalate)",
+            "next": "UNREG_DUES_PHONE_ARCHIVE",
+            "text_uae": "YES — National ID + telecom contract provided; first-service date AFTER account creation (escalate)",
+            "text_ksa": "YES — all 3 proofs provided (incl. Tawakkalna/Absher) and telecom first-service date is AFTER account creation (escalate)"
           },
           {
-            "text": "NO: Incomplete telecom contract or proof of ownership missing",
-            "next": "UNREG_DUES_ARCHIVE_EVIDENCE"
+            "text": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)",
+            "next": "UNREG_DUES_ARCHIVE_EVIDENCE",
+            "text_uae": "NO — National ID and/or telecom contract missing/incomplete OR contract predates account creation (ask for evidence)",
+            "text_ksa": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)"
           }
-        ]
+        ],
+        "prompt_uae": "Step — Investigation (UAE): Has the customer already provided National ID + telecom contract (first-service date AFTER account creation), ready to escalate? (Do NOT require Tawakkalna/Absher for UAE.)",
+        "prompt_ksa": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
       },
       "step_unreg_recognized_account": {
         "prompt": "Step 3 (Recognized Account): Did the customer correctly answer all 4 primary verification questions (Full Name, Phone, Email, DOB & Last 4 of ID)?",
@@ -3558,17 +3564,23 @@
     },
     "phone_archiving": {
       "step1": {
-        "prompt": "Step 1 — Investigation: Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?",
+        "prompt": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?",
         "options": [
           {
-            "text": "YES — all 3 proofs provided and telecom first-service date is AFTER account creation (escalate to Trust & Safety)",
-            "next": "PHN_ARCH_ESCALATE"
+            "text": "YES — all 3 proofs provided (incl. Tawakkalna/Absher) and telecom first-service date is AFTER account creation (escalate)",
+            "next": "PHN_ARCH_ESCALATE",
+            "text_uae": "YES — National ID + telecom contract provided; first-service date AFTER account creation (escalate)",
+            "text_ksa": "YES — all 3 proofs provided (incl. Tawakkalna/Absher) and telecom first-service date is AFTER account creation (escalate)"
           },
           {
-            "text": "NO — documents missing/incomplete OR telecom contract predates account creation (ask for evidence first)",
-            "next": "PHN_ARCH_EVIDENCE"
+            "text": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)",
+            "next": "PHN_ARCH_EVIDENCE",
+            "text_uae": "NO — National ID and/or telecom contract missing/incomplete OR contract predates account creation (ask for evidence)",
+            "text_ksa": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)"
           }
-        ]
+        ],
+        "prompt_uae": "Step — Investigation (UAE): Has the customer already provided National ID + telecom contract (first-service date AFTER account creation), ready to escalate? (Do NOT require Tawakkalna/Absher for UAE.)",
+        "prompt_ksa": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
       }
     },
     "due_date": {
@@ -6029,10 +6041,10 @@
     },
     "UNREG_DUES_PHONE_ARCHIVE": {
       "headline": "Dues on Recycled Mobile Number -> Route to Phone Archiving",
-      "agent_expl": "Recycled Number Resolution: The pending dues are not linked to the customer's National ID, but exist under an old account previously tied to their recycled mobile number. The customer has submitted valid proof of line ownership (Telecom contract starting after account registration date + National ID). Route to Trust & Safety to unlink the historical account.",
-      "cust_msg": "Thank you for providing your telecom service contract. We have validated that you are the new owner of this mobile number. Our Trust & Safety team is unlinking the previous user's account so you will no longer receive payment notices.",
-      "system_action": "INVESTIGATION — escalate path (evidence already provided):\n1) Confirm all 3 proofs are attached and telecom contract first-service date is AFTER CS Hub account creation date.\n2) Attach NID + telecom contract + Tawakkalna/Absher to Salesforce comments.\n3) Apply macro: Ticket Escalated.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Escalate to Trust & Safety. Status: Working.",
-      "comment_template": "Action: Phone Number Archiving (Recycled Line Dues)\nCustomer ID: [CUST_ID]\nTelecom Contract Date: [DATE] (Postdates original account creation)\nVerified via Tawakkalna. Escalated to Trust & Safety for unlinking.",
+      "agent_expl": "KSA escalate path: customer provided National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher verification. Attach all 3 proofs and escalate to Trust & Safety.",
+      "cust_msg": "Your National ID, telecom contract, and Tawakkalna/Absher verification have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "system_action": "INVESTIGATION — KSA escalate path:\n1) Confirm National ID + telecom contract + Tawakkalna/Absher attached; first-service date AFTER account creation.\n2) Macro: Ticket Escalated.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Escalate to Trust & Safety. Status: Working.",
+      "comment_template": "Action: Phone Number Archiving — Escalated (KSA)\nProofs: National ID + Telecom contract + Tawakkalna/Absher\nEscalated to Trust & Safety",
       "team": "Trust & Safety",
       "sla": "5 calendar days",
       "sf_status": "Working",
@@ -6047,14 +6059,22 @@
       "macro_channel": "All",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "agent_expl_uae": "UAE escalate path: customer provided National ID + telecom contract with first-service date AFTER account creation. Attach both proofs and escalate to Trust & Safety. KSA national-app verification is not required for UAE.",
+      "agent_expl_ksa": "KSA escalate path: customer provided National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher verification. Attach all 3 proofs and escalate to Trust & Safety.",
+      "cust_msg_uae": "Your National ID and telecom contract have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "cust_msg_ksa": "Your National ID, telecom contract, and Tawakkalna/Absher verification have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "system_action_uae": "INVESTIGATION — UAE escalate path:\n1) Confirm National ID + telecom contract attached; first-service date AFTER account creation.\n2) Do NOT require KSA national-app verification for UAE.\n3) Macro: Ticket Escalated.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Escalate to Trust & Safety. Status: Working.",
+      "system_action_ksa": "INVESTIGATION — KSA escalate path:\n1) Confirm National ID + telecom contract + Tawakkalna/Absher attached; first-service date AFTER account creation.\n2) Macro: Ticket Escalated.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Escalate to Trust & Safety. Status: Working.",
+      "comment_template_uae": "Action: Phone Number Archiving — Escalated (UAE)\nProofs: National ID + Telecom contract\nKSA national-app verification: N/A (UAE)\nEscalated to Trust & Safety",
+      "comment_template_ksa": "Action: Phone Number Archiving — Escalated (KSA)\nProofs: National ID + Telecom contract + Tawakkalna/Absher\nEscalated to Trust & Safety"
     },
     "UNREG_DUES_ARCHIVE_EVIDENCE": {
       "headline": "Recycled Line Dues - Proof of Ownership Required",
-      "agent_expl": "Customer is receiving reminders for an old user's balance on their mobile number. To unlink the previous owner's account, the customer must submit 3 mandatory proofs: (1) Valid National ID copy, (2) Telecom service/purchase contract showing new ownership, and (3) Tawakkalna/Absher verification screenshot.",
-      "cust_msg": "To clear these notifications and unlink the previous owner's account from your mobile line, please provide a copy of your National ID, your telecom service contract, and a Tawakkalna verification screenshot.",
-      "system_action": "INVESTIGATION — evidence gate:\n1) Request the 3 mandatory proofs (National ID, telecom contract with first-service date AFTER original account creation, Tawakkalna/Absher screenshot).\n2) Apply macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Do NOT escalate until all proofs are received and validated.\n5) When proofs arrive and telecom start date is AFTER account creation → take the escalate path.",
-      "comment_template": "Action: Recycled Line Dues\nStatus: Pending Evidence\nRequested National ID copy, Telecom purchase contract, and Tawakkalna screenshot.",
+      "agent_expl": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer",
       "team": "Trust & Safety",
       "sla": "5 calendar days",
       "sf_status": "Working",
@@ -6069,7 +6089,15 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "agent_expl_uae": "Recycled / contested mobile line. UAE evidence gate: request (1) valid National ID and (2) telecom service/purchase contract with first-service date AFTER original account creation. Do NOT request KSA national-app verification. Do NOT escalate until both proofs are validated.",
+      "agent_expl_ksa": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg_uae": "To archive the previous owner's account and link this number to your profile, please provide a copy of your National ID and your telecom service contract (first activation date must be after the original account creation date).",
+      "cust_msg_ksa": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action_uae": "INVESTIGATION — UAE evidence gate:\n1) Request 2 proofs: National ID + telecom contract (first-service AFTER account creation).\n2) Do NOT request KSA national-app verification.\n3) Macro: Phone No. archiving - Ask for evidence.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Status: Pending Customer. Escalate only after both proofs are validated.",
+      "system_action_ksa": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template_uae": "Action: Phone Number Archiving — Evidence requested (UAE)\nRequested: National ID + Telecom contract\nKSA national-app verification: NOT required (UAE)\nStatus: Pending Customer",
+      "comment_template_ksa": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer"
     },
     "UNREG_DUES_RECOGNIZED_PASS": {
       "headline": "Dues on Customer's Own Account (Authenticated)",
@@ -6353,10 +6381,10 @@
     },
     "PHN_ARCH_REDIRECT": {
       "headline": "Recycled Line Detected -> Redirect to Phone Archiving",
-      "agent_expl": "Customer is attempting to change/register a phone number that is already linked to another historical account. Do NOT perform a standard phone change. Direct customer to provide line ownership proof (Telecom contract + National ID) to execute Phone Number Archiving.",
-      "cust_msg": "Because this mobile number is currently linked to an older profile, we must verify legal ownership before unlinking it. Please share your telecom service contract and National ID copy.",
-      "system_action": "INVESTIGATION — evidence gate:\n1) Request the 3 mandatory proofs (National ID, telecom contract with first-service date AFTER original account creation, Tawakkalna/Absher screenshot).\n2) Apply macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Do NOT escalate until all proofs are received and validated.\n5) When proofs arrive and telecom start date is AFTER account creation → take the escalate path.",
-      "comment_template": "Action: Phone Change (Recycled Line Conflict)\nRedirected to Phone Number Archiving protocol. Requested telecom ownership contract.",
+      "agent_expl": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer",
       "team": "Trust & Safety",
       "sla": "5 calendar days",
       "sf_status": "Working",
@@ -6371,7 +6399,15 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "agent_expl_uae": "Recycled / contested mobile line. UAE evidence gate: request (1) valid National ID and (2) telecom service/purchase contract with first-service date AFTER original account creation. Do NOT request KSA national-app verification. Do NOT escalate until both proofs are validated.",
+      "agent_expl_ksa": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg_uae": "To archive the previous owner's account and link this number to your profile, please provide a copy of your National ID and your telecom service contract (first activation date must be after the original account creation date).",
+      "cust_msg_ksa": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action_uae": "INVESTIGATION — UAE evidence gate:\n1) Request 2 proofs: National ID + telecom contract (first-service AFTER account creation).\n2) Do NOT request KSA national-app verification.\n3) Macro: Phone No. archiving - Ask for evidence.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Status: Pending Customer. Escalate only after both proofs are validated.",
+      "system_action_ksa": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template_uae": "Action: Phone Number Archiving — Evidence requested (UAE)\nRequested: National ID + Telecom contract\nKSA national-app verification: NOT required (UAE)\nStatus: Pending Customer",
+      "comment_template_ksa": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer"
     },
     "PHN_CSPANEL_ACTIVE_EXEC": {
       "headline": "How to change customer’s phone number: (CS Panel Execution)",
@@ -6497,10 +6533,10 @@
     },
     "PHN_ARCH_EVIDENCE": {
       "headline": "Phone Archiving - Awaiting Mandatory Evidence",
-      "agent_expl": "Customer is using a recycled mobile line. Proof of ownership is required: (1) Valid National ID, (2) Telecom purchase contract, and (3) Tawakkalna/Absher verification screenshot.",
-      "cust_msg": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract, and a Tawakkalna verification screenshot.",
-      "system_action": "INVESTIGATION — evidence gate:\n1) Request the 3 mandatory proofs (National ID, telecom contract with first-service date AFTER original account creation, Tawakkalna/Absher screenshot).\n2) Apply macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Do NOT escalate until all proofs are received and validated.\n5) When proofs arrive and telecom start date is AFTER account creation → take the escalate path.",
-      "comment_template": "Action: Phone Number Archiving\nStatus: Pending Evidence\nRequested National ID, Telecom Contract, and Tawakkalna screenshot.",
+      "agent_expl": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer",
       "team": "Trust & Safety",
       "sla": "5 calendar days",
       "sf_status": "Working",
@@ -6515,14 +6551,22 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "agent_expl_uae": "Recycled / contested mobile line. UAE evidence gate: request (1) valid National ID and (2) telecom service/purchase contract with first-service date AFTER original account creation. Do NOT request KSA national-app verification. Do NOT escalate until both proofs are validated.",
+      "agent_expl_ksa": "Recycled / contested mobile line. KSA evidence gate: request (1) valid National ID, (2) telecom service/purchase contract with first-service date AFTER original account creation, and (3) Tawakkalna/Absher screenshot showing the number is verified under their National ID. Do NOT escalate until all 3 proofs are validated.",
+      "cust_msg_uae": "To archive the previous owner's account and link this number to your profile, please provide a copy of your National ID and your telecom service contract (first activation date must be after the original account creation date).",
+      "cust_msg_ksa": "To archive the previous owner's account and link this number to your profile, please provide your National ID copy, your telecom service contract (first activation date must be after the original account creation date), and a Tawakkalna/Absher screenshot confirming the number is linked to your National ID.",
+      "system_action_uae": "INVESTIGATION — UAE evidence gate:\n1) Request 2 proofs: National ID + telecom contract (first-service AFTER account creation).\n2) Do NOT request KSA national-app verification.\n3) Macro: Phone No. archiving - Ask for evidence.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Status: Pending Customer. Escalate only after both proofs are validated.",
+      "system_action_ksa": "INVESTIGATION — KSA evidence gate:\n1) Request 3 proofs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher screenshot.\n2) Macro: Phone No. archiving - Ask for evidence.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Status: Pending Customer. Escalate only after all 3 proofs are validated.",
+      "comment_template_uae": "Action: Phone Number Archiving — Evidence requested (UAE)\nRequested: National ID + Telecom contract\nKSA national-app verification: NOT required (UAE)\nStatus: Pending Customer",
+      "comment_template_ksa": "Action: Phone Number Archiving — Evidence requested (KSA)\nRequested: National ID + Telecom contract + Tawakkalna/Absher\nStatus: Pending Customer"
     },
     "PHN_ARCH_ESCALATE": {
       "headline": "Phone Archiving - Confirmed Line Transfer",
-      "agent_expl": "Customer provided valid telecom contract dated after the account registration date. Prior user record must be unlinked.",
-      "cust_msg": "Your telecom ownership documents have been validated. Our Trust & Safety team is unlinking the historical profile to allow new registration under your identity.",
-      "system_action": "INVESTIGATION — escalate path (evidence already provided):\n1) Confirm all 3 proofs are attached and telecom contract first-service date is AFTER CS Hub account creation date.\n2) Attach NID + telecom contract + Tawakkalna/Absher to Salesforce comments.\n3) Apply macro: Ticket Escalated.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Escalate to Trust & Safety. Status: Working.",
-      "comment_template": "Action: Phone Number Archiving Transfer\nCustomer ID: [CUST_ID]\nTelecom Contract Date: [DATE] (Postdates original account creation)\nVerified via Tawakkalna. Escalated to Trust & Safety.",
+      "agent_expl": "KSA escalate path: customer provided National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher verification. Attach all 3 proofs and escalate to Trust & Safety.",
+      "cust_msg": "Your National ID, telecom contract, and Tawakkalna/Absher verification have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "system_action": "INVESTIGATION — KSA escalate path:\n1) Confirm National ID + telecom contract + Tawakkalna/Absher attached; first-service date AFTER account creation.\n2) Macro: Ticket Escalated.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Escalate to Trust & Safety. Status: Working.",
+      "comment_template": "Action: Phone Number Archiving — Escalated (KSA)\nProofs: National ID + Telecom contract + Tawakkalna/Absher\nEscalated to Trust & Safety",
       "team": "Trust & Safety",
       "sla": "5 calendar days",
       "sf_status": "Working",
@@ -6537,7 +6581,15 @@
       "macro_channel": "All",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "agent_expl_uae": "UAE escalate path: customer provided National ID + telecom contract with first-service date AFTER account creation. Attach both proofs and escalate to Trust & Safety. KSA national-app verification is not required for UAE.",
+      "agent_expl_ksa": "KSA escalate path: customer provided National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher verification. Attach all 3 proofs and escalate to Trust & Safety.",
+      "cust_msg_uae": "Your National ID and telecom contract have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "cust_msg_ksa": "Your National ID, telecom contract, and Tawakkalna/Absher verification have been validated. Our Trust & Safety team is unlinking the historical profile so this number can be registered under your identity.",
+      "system_action_uae": "INVESTIGATION — UAE escalate path:\n1) Confirm National ID + telecom contract attached; first-service date AFTER account creation.\n2) Do NOT require KSA national-app verification for UAE.\n3) Macro: Ticket Escalated.\n4) Issue type: Account > Registration & Login > Phone number already in use.\n5) Escalate to Trust & Safety. Status: Working.",
+      "system_action_ksa": "INVESTIGATION — KSA escalate path:\n1) Confirm National ID + telecom contract + Tawakkalna/Absher attached; first-service date AFTER account creation.\n2) Macro: Ticket Escalated.\n3) Issue type: Account > Registration & Login > Phone number already in use.\n4) Escalate to Trust & Safety. Status: Working.",
+      "comment_template_uae": "Action: Phone Number Archiving — Escalated (UAE)\nProofs: National ID + Telecom contract\nKSA national-app verification: N/A (UAE)\nEscalated to Trust & Safety",
+      "comment_template_ksa": "Action: Phone Number Archiving — Escalated (KSA)\nProofs: National ID + Telecom contract + Tawakkalna/Absher\nEscalated to Trust & Safety"
     },
     "DUE_STANDARD": {
       "headline": "Installment Due Date Standard Policy",
@@ -22154,6 +22206,41 @@ function initData() {
     if (activeTopic) selectTopic(activeTopic);
   }
 
+  /** Prefer field_ksa / field_uae when present; else base field. */
+  function pickCountryField(obj, key) {
+    if (!obj) return '';
+    var c = String(currentCountry || 'KSA').toUpperCase();
+    var specific = obj[key + '_' + c.toLowerCase()] || obj[key + '_' + c];
+    if (specific != null && String(specific).length) return specific;
+    return obj[key] != null ? obj[key] : '';
+  }
+
+  /** UAE must not request Tawakkalna/Absher (KSA-only). */
+  function adaptTextForCountry(text) {
+    var raw = String(text || '');
+    if (String(currentCountry || 'KSA').toUpperCase() !== 'UAE') return raw;
+    var lines = raw.split(/\r?\n/);
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var mentionsAbsher = /tawakkalna|absher|توك.?ل|أبشر|ابشر/i.test(line);
+      var negatesAbsher = /not\s+require|do\s+not\s+(ask|request|require)|n\/a\s*\(|not\s+required|ksa-only/i.test(line);
+      // Drop lines that request Absher/Tawakkalna; keep explicit "not required" notes but scrub the names.
+      if (mentionsAbsher && !negatesAbsher) continue;
+      if (mentionsAbsher && negatesAbsher) {
+        line = line.replace(/tawakkalna\s*\/\s*absher/gi, 'KSA national-app verification');
+        line = line.replace(/tawakkalna|absher/gi, 'KSA national-app verification');
+        line = line.replace(/توك.?لنا\s*\/\s*أبشر|أبشر|ابشر|توك.?لنا/gi, 'تحقق تطبيق الهوية (السعودية فقط)');
+      }
+      line = line.replace(/\s*\(?\s*Tawakkalna\s*\/\s*Absher\s*\)?/gi, '');
+      line = line.replace(/\b3\s+mandatory\s+proofs\b/gi, '2 mandatory proofs');
+      line = line.replace(/\ball\s+3\s+proofs\b/gi, 'both ownership proofs');
+      line = line.replace(/\b3\s+proofs\b/gi, '2 proofs');
+      out.push(line);
+    }
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
 
   /* ==========================================================
      AI UPDATE HUB PASSWORD GATE & SAVE CONFIRMATION GUARD
@@ -23257,6 +23344,7 @@ function initData() {
       if (be && be.template && pol.indexOf('BEFORE ESCALATING —') !== -1) {
         pol = pol.split('BEFORE ESCALATING —')[0].trim() || pol;
       }
+      pol = adaptTextForCountry(pol);
       policyText.innerText = pol;
       if (pill) {
         var firstLine = (pol.split('\n').find(function(l) { return l.trim(); }) || '').trim();
@@ -23470,7 +23558,7 @@ function initData() {
     var crumbEl = document.getElementById('step-path-crumb');
     if (counterEl) counterEl.innerText = 'Investigation Step ' + stepNum;
     if (crumbEl) crumbEl.innerText = currentStepPath.join(' > ');
-    if (promptElem) promptElem.innerText = stepObj.prompt;
+    if (promptElem) promptElem.innerText = adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
 
     if (optionsBox) {
       optionsBox.innerHTML = '';
@@ -23478,10 +23566,12 @@ function initData() {
         renderPaymentReasonCodeInput(stepObj, stepNum, optionsBox);
         return;
       }
-      (stepObj.options || []).forEach(function(opt) {
+      var stepOpts = pickCountryField(stepObj, 'options');
+      if (!Array.isArray(stepOpts) || !stepOpts.length) stepOpts = stepObj.options || [];
+      (stepOpts || []).forEach(function(opt) {
         var btn = document.createElement('button');
         btn.className = 'opt-card';
-        btn.innerText = opt.text;
+        btn.innerText = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
         btn.onclick = function() {
           currentStepPath.push('Step ' + stepNum);
           if (cmsData.nodes[opt.next]) {
@@ -23517,10 +23607,10 @@ function initData() {
         return '<div style="margin-bottom:6px;">' + line + '</div>';
       }).join('');
     }
-    if (explEl) explEl.innerHTML = formatStepLinesHtml(node.agent_expl);
-    if (custMsgEl) custMsgEl.innerText = '"' + node.cust_msg + '"';
-    if (sysActionEl) sysActionEl.innerHTML = formatStepLinesHtml(node.system_action);
-    if (commentEl) commentEl.innerText = node.comment_template;
+    if (explEl) explEl.innerHTML = formatStepLinesHtml(adaptTextForCountry(pickCountryField(node, 'agent_expl')));
+    if (custMsgEl) custMsgEl.innerText = '"' + adaptTextForCountry(pickCountryField(node, 'cust_msg')) + '"';
+    if (sysActionEl) sysActionEl.innerHTML = formatStepLinesHtml(adaptTextForCountry(pickCountryField(node, 'system_action')));
+    if (commentEl) commentEl.innerText = adaptTextForCountry(pickCountryField(node, 'comment_template'));
 
     var teamEl = document.getElementById('out-team');
     var slaEl = document.getElementById('out-sla');
@@ -26984,11 +27074,15 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (lang === 'Arabic') {
       prevBox.setAttribute('dir', 'rtl');
       prevBox.style.textAlign = 'right';
-      prevBox.innerText = (found.ar && found.ar.trim()) ? found.ar : '⚠️ Arabic version not available for this macro.';
+      prevBox.innerText = (found.ar && found.ar.trim())
+        ? adaptTextForCountry(found.ar)
+        : '⚠️ Arabic version not available for this macro.';
     } else {
       prevBox.setAttribute('dir', 'ltr');
       prevBox.style.textAlign = 'left';
-      prevBox.innerText = (found.en && found.en.trim()) ? found.en : '⚠️ English version not available for this macro.';
+      prevBox.innerText = (found.en && found.en.trim())
+        ? adaptTextForCountry(found.en)
+        : '⚠️ English version not available for this macro.';
     }
   }
 
