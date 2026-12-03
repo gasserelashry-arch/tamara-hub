@@ -94,6 +94,95 @@ def save_store_local(cms_data, macros_data, revision):
     os.replace(tmp, STORE_FILE)
 
 
+def _macro_ts(m):
+    try:
+        return int((m or {}).get("_updatedAt") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def merge_master_macros(existing, incoming):
+    """
+    Merge macros by id then name.
+    Never drop an existing tool-saved / newer macro just because a stale browser
+    tab posted an older full masterMacros list.
+    """
+    by_id = {}
+    by_name = {}
+
+    def ingest(lst, prefer_incoming_equal=False):
+        for m in lst or []:
+            if not isinstance(m, dict):
+                continue
+            if not m.get("id") and not m.get("name"):
+                continue
+            prev = None
+            if m.get("id") and m["id"] in by_id:
+                prev = by_id[m["id"]]
+            elif m.get("name") and m["name"] in by_name:
+                prev = by_name[m["name"]]
+            if not prev:
+                merged = dict(m)
+            else:
+                # Keep newer _updatedAt; if equal/missing, keep tool-saved / non-empty fields
+                prefer_new = _macro_ts(m) > _macro_ts(prev) or (
+                    _macro_ts(m) == _macro_ts(prev)
+                    and bool(m.get("_toolSaved"))
+                    and not bool(prev.get("_toolSaved"))
+                )
+                if prefer_incoming_equal and _macro_ts(m) == _macro_ts(prev) and not prefer_new:
+                    # same timestamp: still fill blanks from incoming, but do not delete
+                    prefer_new = False
+                a, b = (prev, m) if prefer_new else (m, prev)
+                merged = {
+                    "id": b.get("id") or a.get("id"),
+                    "name": b.get("name") or a.get("name"),
+                    "topic": b.get("topic") or a.get("topic"),
+                    "lob": b.get("lob") or a.get("lob"),
+                    "channel": b.get("channel") or a.get("channel"),
+                    "en": b.get("en") if str(b.get("en") or "").strip() else (a.get("en") or ""),
+                    "ar": b.get("ar") if str(b.get("ar") or "").strip() else (a.get("ar") or ""),
+                    "issueType": b.get("issueType") or a.get("issueType") or "",
+                }
+                if b.get("issueTypes") or a.get("issueTypes"):
+                    merged["issueTypes"] = b.get("issueTypes") or a.get("issueTypes")
+                ts = max(_macro_ts(a), _macro_ts(b))
+                if ts:
+                    merged["_updatedAt"] = ts
+                if a.get("_toolSaved") or b.get("_toolSaved"):
+                    merged["_toolSaved"] = True
+            if merged.get("id"):
+                by_id[merged["id"]] = merged
+            if merged.get("name"):
+                by_name[merged["name"]] = merged
+
+    ingest(existing)
+    ingest(incoming, prefer_incoming_equal=True)
+
+    # Also keep any existing tool-saved macros that incoming omitted entirely
+    for m in existing or []:
+        if not isinstance(m, dict):
+            continue
+        name = m.get("name")
+        mid = m.get("id")
+        if mid and mid in by_id:
+            continue
+        if name and name in by_name:
+            continue
+        if m.get("_toolSaved") or _macro_ts(m) > 0:
+            ingest([m])
+
+    seen = set()
+    out = []
+    for m in list(by_id.values()) + list(by_name.values()):
+        key = m.get("id") or m.get("name")
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        out.append(m)
+    return out
+
+
 def write_embedded_data(cms_data, macros_data):
     global REVISION
     with open(INDEX_FILE, "r", encoding="utf-8") as f:
@@ -340,9 +429,33 @@ class TamaraHubHandler(http.server.SimpleHTTPRequestHandler):
                 if "cmsData" not in body:
                     json_response(self, 400, {"ok": False, "error": "cmsData required"})
                     return
-                rev = write_embedded_data(body["cmsData"], body.get("masterMacros") or [])
-                print(f"[LIVE SYNC] Saved update ({body.get('reason', 'Update')}) -> Revision {rev}")
-                json_response(self, 200, {"ok": True, "revision": rev})
+                # CRITICAL: merge macros with current store so a stale browser tab
+                # cannot wipe macros that were just added from another session/tool save.
+                # Opt-out: body.replaceMacros=true (used by intentional Reset Macros).
+                current_cms, current_macros = load_store()
+                incoming_macros = body.get("masterMacros") or []
+                if body.get("replaceMacros") is True:
+                    merged_macros = incoming_macros
+                    merged_flag = False
+                else:
+                    merged_macros = merge_master_macros(current_macros, incoming_macros)
+                    merged_flag = True
+                rev = write_embedded_data(body["cmsData"], merged_macros)
+                print(
+                    f"[LIVE SYNC] Saved update ({body.get('reason', 'Update')}) -> Revision {rev} "
+                    f"(macros {len(current_macros)} + {len(incoming_macros)} => {len(merged_macros)}; "
+                    f"merge={merged_flag})"
+                )
+                json_response(
+                    self,
+                    200,
+                    {
+                        "ok": True,
+                        "revision": rev,
+                        "macrosCount": len(merged_macros),
+                        "macrosMerged": merged_flag,
+                    },
+                )
             except Exception as e:
                 json_response(self, 500, {"ok": False, "error": str(e)})
             return
