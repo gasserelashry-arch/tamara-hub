@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="12" viewBox="0 0 48 12">
+  <!-- Transparent tile: classic Greek key for card edge -->
+  <g fill="none" stroke="#C9A84A" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M2 2 H18 V10 H10 V6 H15 V5 H8 V11 H22 V2 H12"/>
+    <path d="M26 2 H42 V10 H34 V6 H39 V5 H32 V11 H46 V2 H36"/>
+  </g>
+</svg>

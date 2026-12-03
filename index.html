@@ -909,8 +909,6 @@
     /* Light verification — white card like photo 1; white framed steps */
     html[data-theme="light"] #gate-screen.gate-card {
       background: #ffffff !important;
-      border: 2px solid #2a1a4a !important;
-      box-shadow: 0 16px 40px rgba(20, 10, 40, 0.18) !important;
       color: #1a120b !important;
       position: relative;
       z-index: 2;
@@ -949,11 +947,9 @@
       color: #1a120b !important;
     }
 
-    /* Dark verification — match photo 2 dark card + purple glow edge */
+    /* Dark verification — dark card; Greek gold edge handled above */
     html[data-theme="dark"] #gate-screen.gate-card {
       background: linear-gradient(165deg, #1a1a22 0%, #121218 100%) !important;
-      border: 2px solid #6d28d9 !important;
-      box-shadow: 0 0 24px rgba(109, 40, 217, 0.35), 0 16px 40px rgba(0,0,0,0.55) !important;
       color: #f3f6fb !important;
       z-index: 2;
     }
@@ -1175,6 +1171,58 @@
     .gate-card {
       background: var(--card-bg); border: 2px solid var(--gold-metallic); border-radius: var(--radius-lg);
       padding: 30px; box-shadow: var(--shadow-card); max-width: 820px; margin: 20px auto;
+    }
+    /* Greek key edge frame — verification card border only */
+    #gate-screen.gate-card {
+      position: relative;
+      border: 2px solid rgba(201, 168, 74, 0.85);
+      border-radius: 14px;
+      box-shadow:
+        0 0 0 1px rgba(201, 168, 74, 0.35),
+        0 0 18px rgba(150, 0, 241, 0.18),
+        var(--shadow-card);
+      overflow: hidden;
+    }
+    #gate-screen.gate-card::before,
+    #gate-screen.gate-card::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 3;
+      background: url('assets/greek-meander-gate-edge.svg') repeat-x center / auto 11px;
+      opacity: 0.92;
+    }
+    #gate-screen.gate-card::before { top: 6px; }
+    #gate-screen.gate-card::after { bottom: 6px; }
+    #gate-screen .gate-greek-side {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      width: 11px;
+      pointer-events: none;
+      z-index: 3;
+      background: url('assets/greek-meander-gate-edge-v.svg') repeat-y center / 11px auto;
+      opacity: 0.92;
+    }
+    #gate-screen .gate-greek-side-l { left: 6px; }
+    #gate-screen .gate-greek-side-r { right: 6px; transform: scaleX(-1); }
+    html[data-theme="light"] #gate-screen.gate-card {
+      border-color: rgba(139, 105, 20, 0.75) !important;
+      box-shadow:
+        0 0 0 1px rgba(139, 105, 20, 0.28),
+        0 16px 40px rgba(20, 10, 40, 0.16) !important;
+    }
+    html[data-theme="light"] #gate-screen.gate-card::before,
+    html[data-theme="light"] #gate-screen.gate-card::after {
+      background-image: url('assets/greek-meander-gate-edge-light.svg');
+      opacity: 0.8;
+    }
+    html[data-theme="light"] #gate-screen .gate-greek-side {
+      background-image: url('assets/greek-meander-gate-edge-v-light.svg');
+      opacity: 0.8;
     }
     .checklist-stack { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
     .check-item {
@@ -1577,6 +1625,8 @@
   <!-- TAB 1: WORK FLOW -->
   <main id="tab-workflow" class="view-content active">
     <div id="gate-screen" class="gate-card">
+      <span class="gate-greek-side gate-greek-side-l" aria-hidden="true"></span>
+      <span class="gate-greek-side gate-greek-side-r" aria-hidden="true"></span>
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
       <h1 style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
       <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Validate customer identity before accessing profiles or advice.</p>
