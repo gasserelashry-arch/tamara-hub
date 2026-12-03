@@ -448,9 +448,16 @@
         grid-template-columns: 1fr !important;
       }
     }
-    html[data-theme="light"] #out-case-comment-content,
-    html[data-theme="light"] div[style*="background:#000"] {
-      color: #f8fafc !important;
+    html[data-theme="light"] #out-case-comment-content {
+      color: #111111 !important;
+    }
+    html[data-theme="light"] .sf-case-comment-box {
+      background: #efe6d7 !important;
+      border-color: #b8a48a !important;
+      color: #111111 !important;
+    }
+    html[data-theme="light"] .sf-case-comment-box .sf-case-comment-label {
+      color: #b45309 !important;
     }
     html[data-theme="light"] .gold-metallic,
     html[data-theme="light"] [style*="color:var(--gold-metallic)"] {
@@ -631,16 +638,18 @@
       border-color: #b8a48a !important;
     }
 
-    /* Keep true black comment boxes readable with light text */
-    html[data-theme="light"] [style*="background:#000"],
-    html[data-theme="light"] [style*="background: #000"],
-    html[data-theme="light"] #out-case-comment-content,
-    html[data-theme="light"] #out-case-comment-content * {
-      color: #f8fafc !important;
+    /* Outcome / staging comment boxes — sand panel, never solid black */
+    html[data-theme="light"] .outcome-panel [style*="background:#000"],
+    html[data-theme="light"] .outcome-panel [style*="background: #000"],
+    html[data-theme="light"] #agent-staging-diff pre[style*="background:#000"],
+    html[data-theme="light"] #agent-staging-diff pre[style*="background: #000"] {
+      background: #efe6d7 !important;
+      color: #111111 !important;
+      border: 1px solid #b8a48a !important;
     }
-    html[data-theme="light"] [style*="background:#000"] [style*="color:var(--gold-metallic)"],
-    html[data-theme="light"] [style*="background:#000"] .btn-copy {
-      color: #f5d061 !important;
+    html[data-theme="light"] .outcome-panel [style*="background:#000"] [style*="color:var(--gold-metallic)"],
+    html[data-theme="light"] .outcome-panel [style*="background:#000"] .btn-copy {
+      color: #b45309 !important;
     }
 
     /* Accent labels on sand */
@@ -1433,6 +1442,31 @@
     .section-header.green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
     .section-body { padding: 14px 16px; font-size: 12.5px; line-height: 1.6; color: var(--text-bright); }
 
+    /* Salesforce case comment — match section panel (never solid black) */
+    .sf-case-comment-box {
+      background: var(--card-subtle);
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      border: 1px solid var(--border-soft);
+      color: var(--text-bright);
+    }
+    html[data-theme="dark"] .sf-case-comment-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .sf-case-comment-box .sf-case-comment-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-metallic);
+    }
+    #out-case-comment-content {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      white-space: pre-wrap;
+      color: var(--text-bright);
+    }
+
     .salesforce-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .meta-box { background: rgba(0,0,0,0.3); border: 1px solid var(--border-soft); padding: 8px 12px; border-radius: var(--radius-sm); }
     .meta-box span { font-size: 10px; font-weight: 800; color: var(--gold-metallic); text-transform: uppercase; display: block; margin-bottom: 2px; }
@@ -1755,7 +1789,7 @@
         </div>
         <div id="outcome-container" class="outcome-panel" style="display:none;">
           <div class="section-card"><div class="section-header blue">📌 1. Resolution &amp; Explanation</div><div class="section-body"><div style="margin-bottom:8px;"><strong style="color:var(--accent-blue); font-size:11px;">Part A: Agent Explanation</strong><p id="out-agent-expl" style="margin-top:3px; white-space:pre-line;"></p></div><div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--accent-blue); padding:10px 14px; border-radius:4px;"><strong style="font-size:11px;">Part B: What to Inform Customer</strong><p id="out-cust-msg" style="margin-top:3px; font-style:italic; color:#e2e8f0;"></p></div></div></div>
-          <div class="section-card"><div class="section-header amber">🛠 2. System Action (CS Panel &amp; Salesforce)</div><div class="section-body"><div id="out-system-action" style="white-space:pre-line;"></div><div style="background:#000; padding:12px; border-radius:8px; margin-top:10px; border:1px solid var(--gold-border);"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span style="font-size:10.5px; font-weight:800; color:var(--gold-metallic);">Salesforce Case Comment</span><button class="btn-copy" style="padding:3px 8px; font-size:9.5px;" onclick="copyCaseComment()">Copy Comment</button></div><div id="out-case-comment-content" style="font-family:'JetBrains Mono',monospace; font-size:11px; white-space:pre-wrap; color:#e2e8f0;"></div></div></div></div>
+          <div class="section-card"><div class="section-header amber">🛠 2. System Action (CS Panel &amp; Salesforce)</div><div class="section-body"><div id="out-system-action" style="white-space:pre-line;"></div><div class="sf-case-comment-box"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span class="sf-case-comment-label">Salesforce Case Comment</span><button class="btn-copy" style="padding:3px 8px; font-size:9.5px;" onclick="copyCaseComment()">Copy Comment</button></div><div id="out-case-comment-content"></div></div></div></div>
           <div class="section-card"><div class="section-header purple">🚀 3. Escalation &amp; SLA</div><div class="section-body"><div class="salesforce-meta-grid"><div class="meta-box"><span>Team</span><strong id="out-team">-</strong></div><div class="meta-box"><span>SLA</span><strong id="out-sla">-</strong></div><div class="meta-box"><span>Status</span><strong id="out-sf-status">-</strong></div></div></div></div>
           <div class="section-card"><div class="section-header green">🏷 4. Macro &amp; Salesforce Classification</div><div class="section-body"><div style="background:rgba(16,185,129,0.08); border:1.5px solid var(--accent-green); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
@@ -26361,7 +26395,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       html += '<div style="margin-bottom:8px; background:rgba(245,158,11,0.08); padding:8px 10px; border-radius:6px; border-left:3px solid var(--accent-amber);">';
       html += '<strong style="font-size:10.5px; color:var(--accent-amber); display:block;">🛠️ 2. SYSTEM ACTION &amp; CASE COMMENT</strong>';
       html += '<div style="font-size:11px; color:#fff; margin-bottom:4px;">' + (actionText || '-') + '</div>';
-      html += '<pre style="font-size:10px; background:#000; padding:6px; border-radius:4px; color:#cbd5e1; white-space:pre-wrap;">' + (commentTpl || '-') + '</pre></div>';
+      html += '<pre class="sf-case-comment-box" style="font-size:10px; padding:6px; margin-top:6px; white-space:pre-wrap; color:var(--text-bright);">' + (commentTpl || '-') + '</pre></div>';
     }
 
     if (isNewScope || nodeId === '__NEW_BRANCH__' || selectedField === 'all' || selectedField === 'escalation' || selectedField === 'sla') {
