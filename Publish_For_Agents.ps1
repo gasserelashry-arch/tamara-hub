@@ -14,6 +14,9 @@ Write-Host '  3) Open Pages URL with ?cb=<commit> and confirm Transfers SLA load
 Write-Host '  4) If agents see old content: Reload published hub (clear cache) or Ctrl+F5' -ForegroundColor Cyan
 Write-Host ''
 
+if (Test-Path .\macros_pending.json) {
+  Write-Host 'Found macros_pending.json — will merge tool-saved macros into hub_store during embed.' -ForegroundColor Cyan
+}
 Write-Host 'Embedding latest hub_store into index.html...' -ForegroundColor Yellow
 python .\_embed_store.py
 if (Test-Path .\_patch_ops_ui.py) {

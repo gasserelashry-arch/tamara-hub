@@ -2450,6 +2450,9 @@
               ↺ Reset Macros
             </button>
           </div>
+          <div id="macros-persist-status" style="margin-top:8px; font-size:11px; line-height:1.45; color:var(--text-muted);">
+            Saves must sync to the local Atlas server (<code>/api/save-hub</code>). If sync fails, a backup JSON downloads automatically — drop it in the package folder as <code>macros_pending.json</code> before Publish.
+          </div>
         </div>
 
         <!-- MODE 1.5: KB ASHRY AUTO-SYNC ARCHITECT -->
@@ -22643,12 +22646,41 @@ function initData() {
       });
   }
 
+  function setMacroPersistStatus(html, isError) {
+    var el = document.getElementById('macros-persist-status');
+    if (!el) return;
+    el.style.color = isError ? '#f87171' : 'var(--text-muted)';
+    el.innerHTML = html;
+    var st = document.getElementById('macros-sync-status-text');
+    if (st) st.innerHTML = html;
+  }
+
+  function downloadMacrosPendingBackup(reasonLabel) {
+    try {
+      var payload = {
+        savedAt: new Date().toISOString(),
+        reason: reasonLabel || 'Macro Library Update',
+        masterMacros: masterMacros || []
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'macros_pending.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (e) {
+      console.warn('Could not download macros_pending.json backup', e);
+    }
+  }
+
   function pushLiveUpdateToServer(reasonLabel) {
-    if (!cmsData) return;
+    if (!cmsData) {
+      return Promise.resolve({ ok: false, error: 'cmsData missing' });
+    }
     if (!masterMacros) initMacrosData();
     if (!sessionAdminPass) {
       console.warn('Admin session password missing; unlock again before saving.');
-      return;
+      return Promise.resolve({ ok: false, error: 'Admin password missing — unlock Update Hub again.' });
     }
     var payload = {
       password: sessionAdminPass,
@@ -22656,23 +22688,33 @@ function initData() {
       cmsData: cmsData,
       masterMacros: masterMacros
     };
-    fetch('/api/save-hub', {
+    return fetch('/api/save-hub', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     })
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(res) {
-        if (res && res.ok) {
-          CURRENT_HUB_REVISION = String(res.revision || Date.now());
+      .then(function(r) {
+        return r.json().then(function(res) {
+          return { httpOk: r.ok, status: r.status, res: res || {} };
+        }).catch(function() {
+          return { httpOk: r.ok, status: r.status, res: {} };
+        });
+      })
+      .then(function(pack) {
+        if (pack.httpOk && pack.res && pack.res.ok) {
+          CURRENT_HUB_REVISION = String(pack.res.revision || Date.now());
           var badge = document.getElementById('live-server-sync-badge');
           if (badge) {
             badge.innerText = '✅ Synced to Server (Rev ' + CURRENT_HUB_REVISION + ') — All agents receive this automatically on the same link!';
           }
+          return { ok: true, revision: CURRENT_HUB_REVISION };
         }
+        var err = (pack.res && pack.res.error) ? pack.res.error : ('HTTP ' + pack.status);
+        return { ok: false, error: err };
       })
       .catch(function() {
-        // Running via file:// or static host without Python server: localStorage still saved!
+        // file:// or static host without Python server
+        return { ok: false, error: 'Local Atlas server not reachable (/api/save-hub). Start tamara_hub_server.py / local package server.' };
       });
   }
 
@@ -26999,6 +27041,29 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
   }
 
+  function mergeMacroRecord(prev, next) {
+    if (!prev) return next;
+    if (!next) return prev;
+    var prevTs = Number(prev._updatedAt || 0);
+    var nextTs = Number(next._updatedAt || 0);
+    var preferNext = nextTs > prevTs || (nextTs === prevTs && !!next._toolSaved && !prev._toolSaved);
+    var a = preferNext ? prev : next;
+    var b = preferNext ? next : prev;
+    return {
+      id: b.id || a.id,
+      name: b.name || a.name,
+      topic: b.topic || a.topic,
+      lob: b.lob || a.lob,
+      channel: b.channel || a.channel,
+      en: (b.en && String(b.en).trim()) ? b.en : (a.en || ''),
+      ar: (b.ar && String(b.ar).trim()) ? b.ar : (a.ar || ''),
+      issueType: b.issueType || a.issueType || '',
+      issueTypes: b.issueTypes || a.issueTypes || undefined,
+      _updatedAt: Math.max(prevTs, nextTs) || undefined,
+      _toolSaved: !!(b._toolSaved || a._toolSaved)
+    };
+  }
+
   function initMacrosData() {
     try {
       var embedded = [];
@@ -27007,20 +27072,43 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         embedded = JSON.parse(mElem.textContent);
       }
       if (!Array.isArray(embedded)) embedded = [];
-      // v65+: start from embedded publish, then add any local-only macros (never let stale cache wipe new gap-fills)
+
+      // Merge embedded publish + local tool saves by id AND name.
+      // Newer _updatedAt / _toolSaved local edits win so topic/text changes are not lost on refresh.
+      var byId = {};
       var byName = {};
-      embedded.forEach(function(m) { if (m && m.name) byName[m.name] = m; });
+      function ingest(list) {
+        (list || []).forEach(function(m) {
+          if (!m || (!m.id && !m.name)) return;
+          var prevById = m.id ? byId[m.id] : null;
+          var prevByName = m.name ? byName[m.name] : null;
+          var merged = mergeMacroRecord(mergeMacroRecord(prevById, prevByName), m);
+          if (merged.id) byId[merged.id] = merged;
+          if (merged.name) byName[merged.name] = merged;
+        });
+      }
+      ingest(embedded);
       var savedMacros = localStorage.getItem('tamara_live_macros_v65') || localStorage.getItem('tamara_live_macros_v63');
       if (savedMacros) {
         var parsed = JSON.parse(savedMacros);
-        if (Array.isArray(parsed)) {
-          parsed.forEach(function(m) {
-            if (!m || !m.name) return;
-            if (!byName[m.name]) byName[m.name] = m;
-          });
-        }
+        if (Array.isArray(parsed)) ingest(parsed);
       }
-      masterMacros = Object.keys(byName).map(function(k) { return byName[k]; });
+      var seen = {};
+      masterMacros = [];
+      Object.keys(byId).forEach(function(id) {
+        var m = byId[id];
+        var key = m.id || m.name;
+        if (seen[key]) return;
+        seen[key] = true;
+        masterMacros.push(m);
+      });
+      Object.keys(byName).forEach(function(name) {
+        var m = byName[name];
+        var key = m.id || m.name;
+        if (seen[key]) return;
+        seen[key] = true;
+        masterMacros.push(m);
+      });
       try {
         // Keep live macros in localStorage so tool-added macros survive reload
         // until they are published into the embedded hub_store / index.
@@ -27482,6 +27570,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
 
+    var nowTs = Date.now();
     if (isNew) {
       var newId = nextMacroId();
       masterMacros.unshift({
@@ -27491,7 +27580,9 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         lob: mLob,
         channel: mChan,
         en: mEn,
-        ar: mAr
+        ar: mAr,
+        _updatedAt: nowTs,
+        _toolSaved: true
       });
     } else {
       var updSel = document.getElementById('macro-upd-select');
@@ -27514,13 +27605,30 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       existing.channel = mChan;
       existing.en = mEn;
       existing.ar = mAr;
+      existing._updatedAt = nowTs;
+      existing._toolSaved = true;
     }
 
     commitMacrosLive(
       'Macro Library Update: ' + mName,
-      '✅ <strong>Live:</strong> Macro "' + mName + '" saved and available in Granular Editor / Work Flow'
-    );
-    alert('✅ Macro "' + mName + '" saved live.\n\nIt now appears in Granular Editor → Macro dropdown. Select it on your topic/node and Confirm & Apply so Work Flow uses it.');
+      '⏳ Saving macro "' + mName + '" and syncing to hub_store…'
+    ).then(function(sync) {
+      if (sync && sync.ok) {
+        alert(
+          '✅ Macro "' + mName + '" saved AND synced to hub_store (rev ' + (sync.revision || '?') + ').\n\n' +
+          'It is in the Macros Library under topic: ' + mTopic + '.\n' +
+          'To show it on a Work Flow resolution, open Granular Editor → select that topic/node → choose this macro → Confirm & Apply → Publish_For_Agents.'
+        );
+      } else {
+        var why = (sync && sync.error) ? sync.error : 'unknown sync failure';
+        alert(
+          '⚠️ Macro "' + mName + '" is saved in this browser, but SERVER SYNC FAILED.\n\n' +
+          'Reason: ' + why + '\n\n' +
+          'A file macros_pending.json was downloaded. Put it in your Tamara_Hub_Local_Server_Package folder, then run Publish_For_Agents so it is merged into hub_store.\n\n' +
+          'Also keep the local Atlas server running and unlocked when saving macros.'
+        );
+      }
+    });
   }
 
   function resetMacrosToDefault(passwordConfirmed) {
@@ -27606,15 +27714,32 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function commitMacrosLive(reasonLabel, statusHtml) {
     ensureSystemMacros();
     try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
-    pushLiveUpdateToServer(reasonLabel || 'Macro Library Sync');
     populateMacroUpdaterDropdowns();
     populateAgentDropdowns();
     initMacrosLibrary();
     enhanceAllDropdownsWithSearch();
     refreshMacroDropdownCaches();
     if (typeof renderOutcomeMacroPreview === 'function') renderOutcomeMacroPreview();
-    var st = document.getElementById('macros-sync-status-text');
-    if (st && statusHtml) st.innerHTML = statusHtml;
+    if (statusHtml) setMacroPersistStatus(statusHtml, false);
+    return pushLiveUpdateToServer(reasonLabel || 'Macro Library Sync').then(function(sync) {
+      if (sync && sync.ok) {
+        setMacroPersistStatus(
+          '✅ <strong>Synced:</strong> ' + (reasonLabel || 'Macro Library Sync') +
+          ' → hub_store rev ' + (sync.revision || CURRENT_HUB_REVISION || '') +
+          '. Run Publish_For_Agents after Work Flow mapping if agents use the public link.',
+          false
+        );
+        return sync;
+      }
+      downloadMacrosPendingBackup(reasonLabel || 'Macro Library Sync');
+      setMacroPersistStatus(
+        '⚠️ <strong>Not synced to hub_store.</strong> ' +
+        ((sync && sync.error) ? sync.error : 'Server unreachable') +
+        ' — macros_pending.json downloaded. Place it in the package folder before Publish.',
+        true
+      );
+      return sync || { ok: false, error: 'sync failed' };
+    });
   }
 
   function applyImportedCsvString(csvText, sourceLabel) {
