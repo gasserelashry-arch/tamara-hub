@@ -1183,21 +1183,30 @@
         var(--shadow-card);
       overflow: hidden;
     }
-    #gate-screen.gate-card::before,
+    /* Bottom edge meander */
     #gate-screen.gate-card::after {
       content: '';
       position: absolute;
       left: 10px;
       right: 10px;
+      bottom: 6px;
       height: 11px;
       pointer-events: none;
       z-index: 3;
       background: url('assets/greek-meander-gate-edge.svg') repeat-x center / auto 11px;
       opacity: 0.92;
     }
-    /* Top meander mirrored to face opposite side — match bottom edge */
-    #gate-screen.gate-card::before { top: 6px; transform: scaleX(-1) scaleY(-1); }
-    #gate-screen.gate-card::after { bottom: 6px; }
+    /* Top Greek strip — first thing on verification page (same facing as bottom) */
+    #gate-screen .gate-greek-top {
+      display: block;
+      width: calc(100% + 60px);
+      margin: -18px -30px 14px;
+      height: 16px;
+      background: url('assets/greek-meander-gate-edge.svg') repeat-x center / auto 14px;
+      opacity: 0.95;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
     #gate-screen .gate-greek-side {
       position: absolute;
       top: 18px;
@@ -1216,10 +1225,10 @@
         0 0 0 1px rgba(139, 105, 20, 0.28),
         0 16px 40px rgba(20, 10, 40, 0.16) !important;
     }
-    html[data-theme="light"] #gate-screen.gate-card::before,
-    html[data-theme="light"] #gate-screen.gate-card::after {
+    html[data-theme="light"] #gate-screen.gate-card::after,
+    html[data-theme="light"] #gate-screen .gate-greek-top {
       background-image: url('assets/greek-meander-gate-edge-light.svg');
-      opacity: 0.8;
+      opacity: 0.85;
     }
     html[data-theme="light"] #gate-screen .gate-greek-side {
       background-image: url('assets/greek-meander-gate-edge-v-light.svg');
@@ -1626,6 +1635,7 @@
   <!-- TAB 1: WORK FLOW -->
   <main id="tab-workflow" class="view-content active">
     <div id="gate-screen" class="gate-card">
+      <div class="gate-greek-top" aria-hidden="true"></div>
       <span class="gate-greek-side gate-greek-side-l" aria-hidden="true"></span>
       <span class="gate-greek-side gate-greek-side-r" aria-hidden="true"></span>
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
