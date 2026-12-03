@@ -1185,8 +1185,8 @@
       position: relative;
       z-index: 2;
       /* keep copy clear of left/right galaxy gutters */
-      padding-left: 18px;
-      padding-right: 18px;
+      padding-left: 52px;
+      padding-right: 52px;
     }
     #gate-screen .gate-body > span,
     #gate-screen .gate-body > h1,
@@ -1212,58 +1212,51 @@
     #gate-screen .gate-vein-art {
       position: absolute;
       pointer-events: none;
-      z-index: 0;
-      background-repeat: no-repeat;
-      background-size: contain;
-      filter: drop-shadow(0 0 5px rgba(255, 175, 50, 0.45)) drop-shadow(0 0 12px rgba(150, 90, 200, 0.22));
-      opacity: 0.78;
+      z-index: 1;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(255, 185, 55, 0.7)) drop-shadow(0 0 16px rgba(160, 80, 220, 0.4));
+      opacity: 1;
+      mix-blend-mode: screen;
     }
-    /* top-right empty corner only */
+    /* top-right empty corner */
     #gate-screen .gate-vein-1 {
-      top: 4px;
-      right: 6px;
-      width: min(28%, 210px);
-      height: 72px;
-      background-image: url('assets/gate-vein-1.png');
-      background-position: right top;
+      top: 0;
+      right: 0;
+      width: min(38%, 300px);
+      height: 110px;
+      object-position: right top;
     }
-    /* left padding gutter only */
+    /* left empty margin */
     #gate-screen .gate-vein-2 {
       left: 0;
-      top: 96px;
-      bottom: 80px;
-      width: 28px;
-      max-width: 4.5%;
+      top: 70px;
+      bottom: 60px;
+      width: 72px;
       height: auto;
-      background-image: url('assets/gate-vein-2.png');
-      background-position: left center;
-      background-size: cover;
+      max-width: 10%;
+      object-fit: cover;
+      object-position: center;
     }
-    /* right padding gutter only */
+    /* right empty margin */
     #gate-screen .gate-vein-3 {
       right: 0;
-      top: 96px;
-      bottom: 80px;
-      width: 28px;
-      max-width: 4.5%;
+      top: 70px;
+      bottom: 60px;
+      width: 72px;
       height: auto;
-      background-image: url('assets/gate-vein-3.png');
-      background-position: right center;
-      background-size: cover;
+      max-width: 10%;
+      object-fit: cover;
+      object-position: center;
     }
     html[data-theme="light"] #gate-screen .gate-vein-art {
-      opacity: 0.55;
-      filter: drop-shadow(0 0 4px rgba(180, 140, 220, 0.35)) drop-shadow(0 0 10px rgba(220, 180, 90, 0.22));
+      opacity: 0.9;
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 0 6px rgba(180, 130, 220, 0.45)) drop-shadow(0 0 12px rgba(220, 170, 80, 0.35));
     }
-    html[data-theme="light"] #gate-screen .gate-vein-1 {
-      background-image: url('assets/gate-vein-1-light.png');
-    }
-    html[data-theme="light"] #gate-screen .gate-vein-2 {
-      background-image: url('assets/gate-vein-2-light.png');
-    }
-    html[data-theme="light"] #gate-screen .gate-vein-3 {
-      background-image: url('assets/gate-vein-3-light.png');
-    }
+    #gate-screen .gate-vein-art.vein-light { display: none; }
+    html[data-theme="light"] #gate-screen .gate-vein-art.vein-dark { display: none; }
+    html[data-theme="light"] #gate-screen .gate-vein-art.vein-light { display: block; }
     .checklist-stack { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
     /* Opaque checklist so veins never show through words */
     #gate-screen .check-item {
@@ -1678,9 +1671,12 @@
   <!-- TAB 1: WORK FLOW -->
   <main id="tab-workflow" class="view-content active">
     <div id="gate-screen" class="gate-card">
-      <div class="gate-vein-art gate-vein-1" aria-hidden="true"></div>
-      <div class="gate-vein-art gate-vein-2" aria-hidden="true"></div>
-      <div class="gate-vein-art gate-vein-3" aria-hidden="true"></div>
+      <img class="gate-vein-art gate-vein-1 vein-dark" src="assets/gate-vein-1.png" alt="" aria-hidden="true">
+      <img class="gate-vein-art gate-vein-2 vein-dark" src="assets/gate-vein-2.png" alt="" aria-hidden="true">
+      <img class="gate-vein-art gate-vein-3 vein-dark" src="assets/gate-vein-3.png" alt="" aria-hidden="true">
+      <img class="gate-vein-art gate-vein-1 vein-light" src="assets/gate-vein-1-light.png" alt="" aria-hidden="true">
+      <img class="gate-vein-art gate-vein-2 vein-light" src="assets/gate-vein-2-light.png" alt="" aria-hidden="true">
+      <img class="gate-vein-art gate-vein-3 vein-light" src="assets/gate-vein-3-light.png" alt="" aria-hidden="true">
       <div class="gate-body">
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
       <h1 style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
