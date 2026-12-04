@@ -1301,10 +1301,17 @@
       background: linear-gradient(90deg, rgba(83,0,186,0.5), rgba(150,0,241,0.25));
       border-color: var(--gold-metallic); color: var(--gold-metallic); font-weight: 800;
     }
-    /* Transfers SLA — pinned above search, distinct purple/gold */
-    .transfers-sla-pin {
+    /* Transfers pinned tabs (SLA + quick browser) — above search, purple/gold starred */
+    .transfers-pin-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       flex-shrink: 0;
       margin-bottom: 10px;
+    }
+    .transfers-sla-pin {
+      flex-shrink: 0;
+      margin-bottom: 0;
       background: #4a0082 !important;
       border: 1.5px solid #e8a017 !important;
       color: #f0b429 !important;
@@ -1313,7 +1320,7 @@
     }
     .transfers-sla-pin span { color: #f0b429 !important; }
     .transfers-sla-pin .transfers-sla-top {
-      font-size: 10px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; margin-left: 6px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0; white-space: nowrap; margin-left: 6px;
       color: #f0b429 !important;
     }
     .transfers-sla-pin:hover,
@@ -1659,12 +1666,14 @@
 
     <div id="workflow-screen" style="display:none;" class="workflow-layout">
       <aside class="topics-sidebar">
-        <button type="button" id="transfers-sla-pin" class="topic-menu-btn transfers-sla-pin" onclick="selectTopic('transfers_sla')">
-          <span>Transfers SLA</span><span class="transfers-sla-top">★ TOP</span>
-        </button>
-        <button type="button" class="topic-menu-btn" style="font-size:11px; opacity:0.9;" onclick="window.showTransfersQuickBrowser()" title="Optional dropdown browser">
-          <span>Transfers quick browser</span>
-        </button>
+        <div class="transfers-pin-stack">
+          <button type="button" id="transfers-sla-pin" class="topic-menu-btn transfers-sla-pin" onclick="selectTopic('transfers_sla')">
+            <span>Transfers SLA</span><span class="transfers-sla-top">★</span>
+          </button>
+          <button type="button" id="transfers-quick-pin" class="topic-menu-btn transfers-sla-pin" onclick="window.showTransfersQuickBrowser()" title="Transfers quick browser">
+            <span>Transfers quick browser</span><span class="transfers-sla-top">★</span>
+          </button>
+        </div>
         <div class="topic-search-shell">
           <label id="sidebar-filter-label" for="sidebar-filter">Search topics</label>
           <input type="text" class="sidebar-search topic-search-input" id="sidebar-filter" placeholder="Type topic name to filter the list..." oninput="renderSidebarTopics()" autocomplete="off">
@@ -23437,11 +23446,13 @@ function initData() {
     var list = document.getElementById('sidebar-topics-render');
     if (!list || !cmsData) return;
     list.innerHTML = '';
-    var pin = document.getElementById('transfers-sla-pin');
-    if (pin) {
-      if (activeTopic === 'transfers_sla') pin.classList.add('active');
+    var pinActive = activeTopic === 'transfers_sla';
+    ['transfers-sla-pin', 'transfers-quick-pin'].forEach(function(pid) {
+      var pin = document.getElementById(pid);
+      if (!pin) return;
+      if (pinActive) pin.classList.add('active');
       else pin.classList.remove('active');
-    }
+    });
     var searchInput = document.getElementById('sidebar-filter');
     var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
     var topics = (cmsData.topics || []).slice().filter(function(t) {
