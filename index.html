@@ -2683,7 +2683,7 @@
     "cant_see_split_pif": "DYNAMIC RISK EVALUATION: Real-time credit limits assess risk per transaction. Probe order status: if Active/Checkout, split limits are exhausted; if Overdue balances exist, settle them first to restore split availability.",
     "cant_see_tamara": "MERCHANT GATEWAY CHECK: Verify store integration status and whether cart total falls within permitted min/max thresholds.",
     "expired_order": "NO FINANCIAL OBLIGATION: Expired orders carry zero customer liability. Confirm status in CS Hub histories to reassure caller.",
-    "stuck_order": "GATEWAY RECONCILIATION: Check if bank held authorization while order remained uncaptured. Route to Tech Support if payment captured.",
+    "stuck_order": "STUCK ORDER / STUCK APPROVED (KB ASHRY)\nA) Payment captured at bank but order never Approved/Authorized → Tech Support (gateway reconciliation).\nB) Stuck Approved / Authorized path:\n1) Issue only if Approved >72h OR merchant cannot locate the order (any date).\n2) Exception List merchants auto-expire — do NOT cancel manually.\n3) Time-sensitive: flight/hotel ≥30 min; consumable ≥3h; else use 72h rule.\n4) Required evidence before cancel: merchant chat screenshot.\n5) Validate evidence + SLA + fraud flags before cancel/refund.\nMacros: Stuck Approved Order; Approved less than 72 hours / Time-sensitive; Ticket Escalated (gateway capture path).",
     "wrong_plan": "POST-CHECKOUT LOCK: Installment tenures cannot be changed post-approval. Order must be cancelled with merchant and re-placed.",
     "declined_order": "CKO RESPONSE CODES & RISK FLAGS: Inspect CS Hub to identify exact decline reason. Soft declines (bank limits, 3DS error, card balance) require card/bank unblocking. Hard declines (risk engine, overdue block, youth limit) require dynamic account enhancement without disclosing internal risk formulas.",
     "no_order_otp": "TELECOM FILTERING: Investigate cellular carrier SMS short-code blocks and Absher verification delivery delays.",
@@ -3957,11 +3957,131 @@
     },
     "stuck_order": {
       "step1": {
-        "prompt": "What is the status of the stuck order in CS Hub?",
+        "prompt": "Stuck order — Step 1: What do you see in CS Hub?",
         "options": [
           {
-            "text": "Payment was captured by bank, but order status remains stuck/unapproved",
+            "text": "A. Payment captured by bank, but order never reached Approved/Authorized (gateway sync issue)",
             "next": "ORD_STUCK_ESC"
+          },
+          {
+            "text": "B. Order status is Approved or Authorized (Stuck Approved Order path)",
+            "next": "step_stuck_issue_gate"
+          },
+          {
+            "text": "C. Customer cannot see the order / status unclear — need to confirm status first",
+            "next": "step_stuck_confirm_status"
+          }
+        ]
+      },
+      "step_stuck_confirm_status": {
+        "prompt": "Stuck Approved — Gate 1: Is CS Hub status Order (Approved) or Authorized?",
+        "options": [
+          {
+            "text": "YES — Approved or Authorized (auth hold / not fulfilled)",
+            "next": "step_stuck_issue_gate"
+          },
+          {
+            "text": "NO — payment captured but order never reached Approved (Tech Support path)",
+            "next": "ORD_STUCK_ESC"
+          }
+        ]
+      },
+      "step_stuck_issue_gate": {
+        "prompt": "Stuck Approved — Gate 2 (KB): When is an Approved order considered an ISSUE?",
+        "options": [
+          {
+            "text": "YES — Approved on CS Hub for MORE than 72 hours",
+            "next": "step_stuck_exception"
+          },
+          {
+            "text": "YES — Merchant cannot locate the order (any date) — customer has/will provide chat proof",
+            "next": "step_stuck_exception"
+          },
+          {
+            "text": "NO — Approved less than 72h AND merchant still processing — NOT yet an issue",
+            "next": "CLAIM_STUCK_NOT_YET_ISSUE"
+          }
+        ]
+      },
+      "step_stuck_exception": {
+        "prompt": "Stuck Approved — Gate 3 (KB): Is the merchant on the Exception List (auto-expire approved orders)? Examples: Al Ahli, Flyadeal, Mrsool, Trip.com, GEIDEA, Mobily, Mazeed, Yaqoot, Saudia, Fitness First, Clarins, Lebara, Salam, Wasalt, Wingie, …",
+        "options": [
+          {
+            "text": "YES — on Exception List → do NOT cancel manually (auto-cancels)",
+            "next": "CLAIM_STUCK_EXCEPTION_NO_ACTION"
+          },
+          {
+            "text": "NO — not on Exception List → check time-sensitive rules",
+            "next": "step_stuck_timesensitive"
+          }
+        ]
+      },
+      "step_stuck_timesensitive": {
+        "prompt": "Stuck Approved — Gate 4 (KB): Is the order TIME-SENSITIVE?",
+        "options": [
+          {
+            "text": "YES — Flight tickets / hotel reservations / timed bookings",
+            "next": "step_stuck_ts_flight"
+          },
+          {
+            "text": "YES — Consumable (food, medicine, etc.)",
+            "next": "step_stuck_ts_consumable"
+          },
+          {
+            "text": "NO — not time-sensitive",
+            "next": "step_stuck_not_ts"
+          }
+        ]
+      },
+      "step_stuck_ts_flight": {
+        "prompt": "Time-sensitive (flight/hotel): has Approved status been unchanged for 30+ minutes?",
+        "options": [
+          {
+            "text": "YES ≥30 min → collect merchant-chat evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          },
+          {
+            "text": "NO <30 min → wait for threshold / merchant action",
+            "next": "CLAIM_STUCK_WAIT_THRESHOLD"
+          }
+        ]
+      },
+      "step_stuck_ts_consumable": {
+        "prompt": "Time-sensitive (consumable): has Approved status been unchanged for 3+ hours?",
+        "options": [
+          {
+            "text": "YES ≥3 hours → collect merchant-chat evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          },
+          {
+            "text": "NO <3 hours → wait for threshold / merchant action",
+            "next": "CLAIM_STUCK_WAIT_THRESHOLD"
+          }
+        ]
+      },
+      "step_stuck_not_ts": {
+        "prompt": "Not time-sensitive — how long since Approved?",
+        "options": [
+          {
+            "text": "Less than 72 hours → advise customer to raise claim via the app",
+            "next": "CLAIM_STUCK_ADVISE_APP_CLAIM"
+          },
+          {
+            "text": "72 hours or more → collect merchant-chat evidence, then cancel/refund (validate evidence + SLA + fraud flags)",
+            "next": "step_stuck_evidence"
+          }
+        ]
+      },
+      "step_stuck_evidence": {
+        "prompt": "Evidence gate (KB): screenshot of customer↔merchant chat confirming order not in system / unsuccessful / cannot process?",
+        "options": [
+          {
+            "text": "YES — evidence ready; also validate SLA + fraud flags → cancel / release auth",
+            "next": "CLAIM_STUCK_CANCEL_VALIDATED"
+          },
+          {
+            "text": "NO — request evidence before cancelling",
+            "next": "CLAIM_STUCK_NEED_EVIDENCE"
           }
         ]
       }
@@ -7411,20 +7531,20 @@
     },
     "ORD_STUCK_ESC": {
       "headline": "Stuck Order - Payment Captured but Unapproved",
-      "agent_expl": "Bank processed the transaction, but order is stuck in Tamara gateway without reaching approved state.",
+      "agent_expl": "KB / gateway path: bank captured payment but Tamara order never reached Approved/Authorized.\nCollect Customer ID, Order ID, payment timestamp, and escalate to Tech Support.\nDo NOT use the Stuck Approved cancel path unless status is Approved/Authorized.",
       "cust_msg": "We have identified that your authorization was held by the bank while the order was processing. We are synchronizing with our technical team to release the hold or complete approval.",
       "system_action": "Copy Customer ID, Order ID, and transaction timestamp. Escalate to Tech Support team.",
       "comment_template": "Action: Stuck Order Escalation\nCustomer ID: [CUST_ID] | Order ID: [ORDER_ID]\nCaptured at bank but stuck in Tamara gateway. Escalated to Tech.",
       "team": "Tech Support",
       "sla": "5 days",
       "sf_status": "Working",
-      "macro": "Approved less than 72 hours / Time-sensitive",
+      "macro": "Ticket Escalated",
       "interaction_type": "Request",
       "issue_category": "Order",
       "issue_sub_category": "Placing an Order",
       "issueType": "Order > Placing an Order > cannot see order (stuck order)",
       "issue_type_leaf": "cannot see order (stuck order)",
-      "macro_id": "MAC_021",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
@@ -22568,7 +22688,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1796319259579";
+  var CURRENT_HUB_REVISION = "1796319259579+be-macros";
 
 
   /* ==========================================================
