@@ -2673,7 +2673,7 @@
     "reactivate_account": "REACTIVATE ACCOUNT — KB ASHRY / MACRO ALIGNED\nIssue type: Account > Update Account > Reactivate account\nIdentify WHY the account is inactive before choosing a path:\n• Deleted by customer → cannot reactivate; customer may create a NEW account (same phone OK). History does not carry over. Macro: Deleted By User.\n• Suspended with pending dues → settle dues first; retry purchases after ~3 months. Macro: Suspended account - Pending dues.\n• Suspended for historic late repayments (dues cleared) → repayments allowed; new purchases after ~3 months. Macro: Suspended account - payment history.\n• Same National ID already on another ACTIVE Tamara account → cannot reactivate this one; use the other account. Macro: Blacklisted - ID used on 2 accounts.\n• Security / fraud hold needing investigation → escalate Trust & Safety (SLA 5 calendar days). Macro: Ticket Escalated.\nDo NOT use Due Date Preference SLA or any external document links on this topic.",
     "contact_merchant": "OPERATIONAL BOUNDARY: Consumer front-line agents must NOT resolve portal, settlement, or store integration issues for merchants directly. Merchants calling Customer Care must be guided to contact Partner Care via email (Partner.care@tamara.co) or directly through their Tamara Partner Portal / Partner App in-app support chat.",
     "fraud_ads": "FRAUDULENT / MISLEADING ADS (KB ASHRY)\nContext: ads/comms giving false info not published via Tamara official channels.\nCommon types: Fake WhatsApp; Fraudulent loan scams; Spoofed job offers; Lookalike websites.\nSteps: (1) Collect Ad link/website, WhatsApp/phone, screenshots.\n(2) Acknowledge + advise official channels only.\n(3) Macro Fraud Ads - Acknowledgement; Issue Other > Fraudulent / Misleading Ads; Closed.\nEscalate to Trust & Safety when deeper review needed (Working).",
-    "merchant_fraud": "MERCHANT FRAUD (KB ASHRY)\nUse ONLY for intentional deception/scam:\n• Payment taken without fulfilling order\n• Dishonest / misleading operation\n• Merchant disappeared / unreachable after payment\nExtra Fees (Order > Merchant Fraud > Extra Fees): undisclosed fees, Tamara surcharge, higher in-store Tamara price, undisclosed minimum — claim EXTRA amount only; comment Merchant ID + Order ID + proof.\nNOT Merchant Fraud: wrong/damaged/counterfeit/missing from legitimate merchant → Claims (Item Not As Described / Not Delivered).\nEscalate intentional fraud to Trust & Safety (Working, ~5 days).",
+    "merchant_fraud": "MERCHANT FRAUD — NO TRUST & SAFETY ESCALATION\nFor ALL situations (non-fulfillment, misleading merchant, unreachable merchant, extra fees, or item/delivery issues): do NOT escalate to Trust & Safety.\nAdvise the claim process only:\n1) Customer contacts the merchant.\n2) Wait 72 hours after that contact.\n3) If still unresolved → raise a claim through the Tamara app.\nExtra Fees: claim the EXTRA amount only + attach receipt.\nMacros: Merchant fraud - Order related / Raise a claim via the app.\nStatus: Closed (FCR guidance).",
     "postpone_dues": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Postponement: Tamara does NOT manually postpone or reschedule installment due dates for customers.\n• Step 2 — Reassure on Fees: Inform the customer clearly that there are NO extra or late fees applied on overdue installments.\n• Step 3 — Impact & Due Date Preference Feature: Explain that keeping an unpaid balance affects their account eligibility/limit until settled, and direct them to use the in-app Due Date Preference feature (once announced/available on their profile) if they wish to customize future billing schedules.",
     "shariah": "COMPLIANCE PRINCIPLE: Tamara operates via Shariah-certified Murabaha (commodity sales) with fixed, transparent fee margins and no compounding interest.",
     "nid_fraud": "ANTI-PHISHING EMBARGO: Never reveal account holder names, phone numbers, or order info until the customer uploads a clear National ID snippet.",
@@ -3829,82 +3829,61 @@
     },
     "merchant_fraud": {
       "step1": {
-        "prompt": "Merchant Fraud — Step 1 (KB): What is the customer reporting?",
+        "prompt": "Merchant Fraud — Step 1: What is the customer reporting?",
         "options": [
           {
-            "text": "A. Merchant intentionally took payment without fulfilling the order",
-            "next": "step_mfr_evidence"
+            "text": "A. Merchant took payment without fulfilling the order",
+            "next": "step_mfr_claim_gate"
           },
           {
-            "text": "B. Merchant operating dishonestly / intentionally misleading customers",
-            "next": "step_mfr_evidence"
+            "text": "B. Merchant operating dishonestly / misleading customers",
+            "next": "step_mfr_claim_gate"
           },
           {
-            "text": "C. Merchant disappeared, shut down, or became unreachable after payment",
-            "next": "step_mfr_evidence"
+            "text": "C. Merchant disappeared / shut down / unreachable after payment",
+            "next": "step_mfr_claim_gate"
           },
           {
-            "text": "D. Extra / undisclosed fees, Tamara surcharge, or price higher than checkout",
+            "text": "D. Extra / undisclosed fees, Tamara surcharge, or higher Tamara price",
             "next": "step_mfr_extra_fees"
           },
           {
-            "text": "E. Wrong / damaged / counterfeit / missing items from a legitimate merchant → NOT Merchant Fraud",
-            "next": "MFR_REDIRECT_DISPUTE"
+            "text": "E. Wrong / damaged / counterfeit / missing items (legitimate merchant)",
+            "next": "step_mfr_claim_gate"
           }
         ]
       },
-      "step_mfr_evidence": {
-        "prompt": "Merchant Fraud — Step 2: Do you have order evidence for Trust & Safety (Order IDs, merchant name/URL, payment proof, chat/screenshots)?",
+      "step_mfr_claim_gate": {
+        "prompt": "Claim process (no Trust & Safety escalation): Has the customer contacted the merchant?",
         "options": [
           {
-            "text": "NO — request evidence first (Order IDs, merchant details, screenshots/chat)",
-            "next": "MFR_ASK_EVIDENCE"
+            "text": "NO — advise contact merchant first, then wait 72 hours",
+            "next": "MFR_ADVISE_CONTACT_72H"
           },
           {
-            "text": "YES — escalate Trust & Safety (Order > Merchant Fraud)",
-            "next": "MFR_ESCALATE"
+            "text": "YES — contacted merchant, but 72 hours not completed yet",
+            "next": "MFR_ADVISE_WAIT_72H"
+          },
+          {
+            "text": "YES — contacted merchant AND 72 hours passed with no resolution → raise claim in app",
+            "next": "MFR_ADVISE_RAISE_CLAIM"
           }
         ]
       },
       "step_mfr_extra_fees": {
-        "prompt": "Merchant Fraud > Extra Fees — what was charged?",
+        "prompt": "Extra Fees — still use the claim process (no T&S). What stage is the customer at?",
         "options": [
           {
-            "text": "Price different from website/checkout display",
-            "next": "step_mfr_extra_claim"
+            "text": "Has not contacted merchant yet → contact merchant + wait 72h",
+            "next": "MFR_ADVISE_CONTACT_72H"
           },
           {
-            "text": "Surcharge / handling fee specifically for using Tamara",
-            "next": "step_mfr_extra_claim"
+            "text": "Contacted merchant; still within 72 hours",
+            "next": "MFR_ADVISE_WAIT_72H"
           },
           {
-            "text": "In-store price higher with Tamara vs cash/card",
-            "next": "step_mfr_extra_claim"
-          },
-          {
-            "text": "Minimum purchase amount for Tamara not disclosed upfront",
-            "next": "step_mfr_extra_claim"
-          }
-        ]
-      },
-      "step_mfr_extra_claim": {
-        "prompt": "Extra Fees — claim amount gate (KB): Did the customer raise/claim the TOTAL order amount or only the EXTRA charge?",
-        "options": [
-          {
-            "text": "Claimed TOTAL order amount → advise cancel & re-raise for extra charge only",
-            "next": "MFR_EXTRA_RERAISE"
-          },
-          {
-            "text": "Claimed EXTRA charge only + receipt evidence ready → accept/review path",
-            "next": "MFR_EXTRA_PROCESS"
-          },
-          {
-            "text": "No claim yet / need evidence (receipt showing additional fees)",
-            "next": "MFR_EXTRA_NEED_EVIDENCE"
-          },
-          {
-            "text": "Intentional scam pattern (not just fees) → Trust & Safety Merchant Fraud",
-            "next": "MFR_ESCALATE"
+            "text": "72h passed / ready to claim — remind claim EXTRA fee amount only (+ receipt)",
+            "next": "MFR_EXTRA_RAISE_CLAIM"
           }
         ]
       }
@@ -7367,26 +7346,24 @@
       "_sla_match_score": 0.531
     },
     "MFR_ESCALATE": {
-      "headline": "Merchant Fraud — escalate Trust & Safety",
-      "agent_expl": "KB Order > Merchant Fraud: intentional deception / payment without fulfillment / dishonest operation / merchant disappeared after payment.\nEscalate Trust & Safety. Macro: Suspected fraudulent merchant / Ticket Escalated.\nIssue: Order > Merchant Fraud. Working. Freeze related collections if instructed by T&S process.",
-      "cust_msg": "We have placed this merchant under investigation. Our Trust & Safety team will review the store transactions and freeze related installment collections.",
-      "system_action": "1. Confirm evidence attached (Order IDs, merchant, screenshots).\n2. Macro: Suspected fraudulent merchant (or Ticket Escalated).\n3. Issue: Order > Merchant Fraud.\n4. Escalate Trust & Safety. Status: Working. SLA: 5 days.",
-      "comment_template": "Action: Merchant Fraud → Trust & Safety\nEvidence: Order IDs / merchant / screenshots attached\nMacro: Suspected fraudulent merchant\nIssue: Order > Merchant Fraud\nStatus: Working",
-      "team": "Trust & Safety",
-      "sla": "5 days",
-      "sf_status": "Working",
-      "macro": "Suspected fraudulent merchant",
-      "interaction_type": "Request",
+      "type": "outcome",
+      "headline": "Merchant Fraud — claim process (no T&S escalation)",
+      "agent_expl": "Merchant contacted + 72 hours completed with no resolution.\nDo NOT escalate to Trust & Safety. Guide customer to raise a claim in the Tamara app. Macro: Raise a claim via the app.",
+      "cust_msg": "As 72 hours have passed since you contacted the merchant with no resolution, please raise a claim through the Tamara app so we can continue through the claims process.",
+      "system_action": "Do NOT escalate to Trust & Safety. Macro: Raise a claim via the app. Issue: Order > Merchant Fraud. Guide in-app claim. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised raise claim via app after 72h\nNo T&S escalation\nMacro: Raise a claim via the app\nIssue: Order > Merchant Fraud",
+      "macro": "Raise a claim via the app",
+      "macro_id": "MAC_1012",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud",
       "issue_category": "Order",
       "issue_sub_category": "Merchant Fraud",
-      "issueType": "Order > Merchant Fraud",
       "issue_type_leaf": "Merchant Fraud",
-      "macro_id": "MAC_1020",
-      "macro_lob": "Customer Care",
-      "macro_channel": "All",
-      "_sla_authority": "Trust & Safety merchant-fraud pattern",
-      "_sla_catalog_id": "TRF_14_1",
-      "_sla_match_score": 0.55
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     },
     "PTP_REQUEST": {
       "headline": "Postpone Payment Request — No Manual Postponement (No Extra or Late Fees)",
@@ -15415,12 +15392,13 @@
     },
     "MFR_ASK_EVIDENCE": {
       "type": "outcome",
-      "headline": "Merchant Fraud — request evidence",
-      "agent_expl": "KB: Use Merchant Fraud only for intentional deception/scam behavior.\nCollect: Order ID(s), Merchant ID/name/URL, payment proof, customer↔merchant chat/screenshots, description of deception.",
-      "cust_msg": "Thank you for contacting Tamara. To investigate this merchant, please share the Order ID(s), merchant name/website, payment proof, and any chat or screenshots showing what happened.",
-      "system_action": "Request evidence. Issue: Order > Merchant Fraud. Do not escalate until evidence collected.",
-      "comment_template": "Resolution: Merchant Fraud — awaiting evidence\nRequested: Order IDs, merchant details, payment proof, chat/screenshots\nIssue: Order > Merchant Fraud",
-      "macro": "Suspected fraudulent merchant",
+      "headline": "Advise: contact merchant, then wait 72 hours",
+      "agent_expl": "NO Trust & Safety escalation for Merchant Fraud.\nAdvise customer to contact the merchant first. Under claim policy they must wait 72 hours after merchant contact before raising a claim in the Tamara app.",
+      "cust_msg": "Please contact the merchant about this issue first. After you contact them, wait 72 hours. If they do not resolve it within that time, raise a claim through the Tamara app.",
+      "system_action": "Do NOT escalate to Trust & Safety. Advise merchant contact + 72h wait. Macro: Merchant fraud - Order related / guidance. Issue: Order > Merchant Fraud. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised contact merchant + 72h claim policy\nNo T&S escalation\nIssue: Order > Merchant Fraud",
+      "macro": "Merchant fraud - Order related",
+      "macro_id": "MAC_602",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
@@ -15428,39 +15406,39 @@
       "issue_category": "Order",
       "issue_sub_category": "Merchant Fraud",
       "issue_type_leaf": "Merchant Fraud",
-      "interaction_type": "Complain",
-      "_kb_source": "KB Ashry / Due Date Preference SLA",
-      "macro_id": "MAC_1020",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     },
     "MFR_REDIRECT_DISPUTE": {
       "type": "outcome",
-      "headline": "Not Merchant Fraud — use Claims / Dispute path",
-      "agent_expl": "KB exclusions: Wrong, damaged, counterfeit, incorrect items → Item Not As Described.\nMissing/delayed/undelivered from a legitimate merchant → Item or Order Not Delivered.\nDo NOT use Merchant Fraud unless intentional scam/deception is suspected.",
-      "cust_msg": "For order quality or delivery issues with a legitimate merchant, we follow the claims process (contact the merchant and wait 72 hours before raising a claim in the app, unless a critical exception applies).",
-      "system_action": "Open Dispute & Claims Handling. Apply 72h merchant-contact gate before raising claim.",
-      "comment_template": "Resolution: Redirected from Merchant Fraud → Dispute/Claims\nReason: legitimate merchant item/delivery issue (not intentional fraud)",
-      "macro": "Ticket Escalated",
+      "headline": "Advise: contact merchant, then wait 72 hours",
+      "agent_expl": "NO Trust & Safety escalation for Merchant Fraud.\nAdvise customer to contact the merchant first. Under claim policy they must wait 72 hours after merchant contact before raising a claim in the Tamara app.",
+      "cust_msg": "Please contact the merchant about this issue first. After you contact them, wait 72 hours. If they do not resolve it within that time, raise a claim through the Tamara app.",
+      "system_action": "Do NOT escalate to Trust & Safety. Advise merchant contact + 72h wait. Macro: Merchant fraud - Order related / guidance. Issue: Order > Merchant Fraud. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised contact merchant + 72h claim policy\nNo T&S escalation\nIssue: Order > Merchant Fraud",
+      "macro": "Merchant fraud - Order related",
+      "macro_id": "MAC_602",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
-      "issueType": "Order > Dispute & Claims Handling",
+      "issueType": "Order > Merchant Fraud",
       "issue_category": "Order",
-      "issue_sub_category": "Dispute & Claims Handling",
-      "issue_type_leaf": "Dispute & Claims Handling",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Merchant Fraud",
       "interaction_type": "Inquiry",
-      "_kb_source": "KB Ashry / Due Date Preference SLA",
-      "macro_id": "MAC_855",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     },
     "MFR_EXTRA_RERAISE": {
       "type": "outcome",
-      "headline": "Extra Fees — re-raise claim for extra amount only",
-      "agent_expl": "KB Extra Fees claim gate: If customer raised claim with TOTAL order amount, advise cancel and raise a new claim reflecting ONLY the extra charge amount.",
-      "cust_msg": "Please cancel the claim that covers the full order amount and raise a new claim for the extra fee amount only, with a receipt or screenshot showing the additional charge.",
-      "system_action": "Advise cancel total-amount claim and re-raise for extra charge only. Issue: Order > Merchant Fraud > Extra Fees. Closed/Pending as appropriate.",
-      "comment_template": "Resolution: Extra Fees — advised re-raise for extra amount only\nIssue: Order > Merchant Fraud > Extra Fees",
-      "macro": "Merchant fraud - Order related",
+      "headline": "Extra Fees — raise claim for EXTRA amount only",
+      "agent_expl": "Same claim process (no T&S). When raising the claim, amount must be the EXTRA fee only (not the full order). Attach receipt/screenshot of the additional charge.\nIf they already claimed the full order amount → cancel and re-raise for extra only.",
+      "cust_msg": "Please raise a claim in the Tamara app for the extra fee amount only (not the full order), and attach a receipt or screenshot showing the additional charge. If you already opened a claim for the full order amount, cancel it and raise a new one for the extra fee only.",
+      "system_action": "Do NOT escalate to Trust & Safety. Macro: Raise a claim via the app. Issue: Order > Merchant Fraud > Extra Fees. Advise extra-amount-only claim + receipt. Closed.",
+      "comment_template": "Resolution: Extra Fees — advised raise claim (extra amount only) after 72h\nNo T&S escalation\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Raise a claim via the app",
+      "macro_id": "MAC_1012",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
@@ -15468,19 +15446,19 @@
       "issue_category": "Order",
       "issue_sub_category": "Merchant Fraud",
       "issue_type_leaf": "Extra Fees",
-      "interaction_type": "Complain",
-      "_kb_source": "KB Ashry / Due Date Preference SLA",
-      "macro_id": "MAC_602",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     },
     "MFR_EXTRA_NEED_EVIDENCE": {
       "type": "outcome",
-      "headline": "Extra Fees — request receipt evidence",
-      "agent_expl": "KB: Collect proof of additional fees (receipt/screenshots). Compare against CS Hub order amount. Merchant counter-evidence may include tax invoice, add-on items, or pre-checkout disclosure applying to all payment methods.",
-      "cust_msg": "Please share a receipt or screenshot that clearly shows the extra fee charged beyond the Tamara order amount.",
-      "system_action": "Request receipt/screenshots of extra fees. Issue: Order > Merchant Fraud > Extra Fees.",
-      "comment_template": "Resolution: Extra Fees — awaiting receipt evidence\nIssue: Order > Merchant Fraud > Extra Fees",
+      "headline": "Advise: contact merchant, then wait 72 hours",
+      "agent_expl": "NO Trust & Safety escalation for Merchant Fraud.\nAdvise customer to contact the merchant first. Under claim policy they must wait 72 hours after merchant contact before raising a claim in the Tamara app.",
+      "cust_msg": "Please contact the merchant about this issue first. After you contact them, wait 72 hours. If they do not resolve it within that time, raise a claim through the Tamara app.",
+      "system_action": "Do NOT escalate to Trust & Safety. Advise merchant contact + 72h wait. Macro: Merchant fraud - Order related / guidance. Issue: Order > Merchant Fraud. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised contact merchant + 72h claim policy\nNo T&S escalation\nIssue: Order > Merchant Fraud",
       "macro": "Merchant fraud - Order related",
+      "macro_id": "MAC_602",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
@@ -15488,19 +15466,19 @@
       "issue_category": "Order",
       "issue_sub_category": "Merchant Fraud",
       "issue_type_leaf": "Extra Fees",
-      "interaction_type": "Complain",
-      "_kb_source": "KB Ashry / Due Date Preference SLA",
-      "macro_id": "MAC_602",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     },
     "MFR_EXTRA_PROCESS": {
       "type": "outcome",
-      "headline": "Extra Fees — process with evidence",
-      "agent_expl": "KB Steps: Review claim vs customer & merchant evidence / BP criteria.\nIf extra-charge-only claim with valid proof → proceed to accept/review.\nCase comment MUST include: Merchant ID, Order ID (mandatory), Customer ID, proof screenshots.\nIssue type: Order > Merchant Fraud > Extra Fees.\nIf intentional scam (not fee dispute) → Trust & Safety Merchant Fraud path.",
-      "cust_msg": "Hi [Customer name],\nThank you for contacting Tamara.\n\nPlease let us know if you have any other questions.",
-      "system_action": "1. Validate receipt vs CS Hub order amount.\n2. Case comment: Merchant ID, Order ID, Customer ID, proof.\n3. Issue: Order > Merchant Fraud > Extra Fees.\n4. Accept/review per claims evidence rules; escalate T&S if scam pattern.",
-      "comment_template": "Action: Merchant Fraud > Extra Fees\nMerchant ID:\nOrder ID:\nCustomer ID:\nProof: receipt/screenshots attached\nIssue: Order > Merchant Fraud > Extra Fees",
-      "macro": "Merchant fraud - Order related",
+      "headline": "Extra Fees — raise claim for EXTRA amount only",
+      "agent_expl": "Same claim process (no T&S). When raising the claim, amount must be the EXTRA fee only (not the full order). Attach receipt/screenshot of the additional charge.\nIf they already claimed the full order amount → cancel and re-raise for extra only.",
+      "cust_msg": "Please raise a claim in the Tamara app for the extra fee amount only (not the full order), and attach a receipt or screenshot showing the additional charge. If you already opened a claim for the full order amount, cancel it and raise a new one for the extra fee only.",
+      "system_action": "Do NOT escalate to Trust & Safety. Macro: Raise a claim via the app. Issue: Order > Merchant Fraud > Extra Fees. Advise extra-amount-only claim + receipt. Closed.",
+      "comment_template": "Resolution: Extra Fees — advised raise claim (extra amount only) after 72h\nNo T&S escalation\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Raise a claim via the app",
+      "macro_id": "MAC_1012",
       "team": "Customer Care",
       "sla": "Immediate",
       "sf_status": "Closed",
@@ -15508,10 +15486,89 @@
       "issue_category": "Order",
       "issue_sub_category": "Merchant Fraud",
       "issue_type_leaf": "Extra Fees",
-      "interaction_type": "Complain",
-      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
+    },
+    "MFR_ADVISE_CONTACT_72H": {
+      "type": "outcome",
+      "headline": "Advise: contact merchant, then wait 72 hours",
+      "agent_expl": "NO Trust & Safety escalation for Merchant Fraud.\nAdvise customer to contact the merchant first. Under claim policy they must wait 72 hours after merchant contact before raising a claim in the Tamara app.",
+      "cust_msg": "Please contact the merchant about this issue first. After you contact them, wait 72 hours. If they do not resolve it within that time, raise a claim through the Tamara app.",
+      "system_action": "Do NOT escalate to Trust & Safety. Advise merchant contact + 72h wait. Macro: Merchant fraud - Order related / guidance. Issue: Order > Merchant Fraud. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised contact merchant + 72h claim policy\nNo T&S escalation\nIssue: Order > Merchant Fraud",
+      "macro": "Merchant fraud - Order related",
       "macro_id": "MAC_602",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Merchant Fraud",
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
+    },
+    "MFR_ADVISE_WAIT_72H": {
+      "type": "outcome",
+      "headline": "Advise: wait remaining 72 hours before claiming",
+      "agent_expl": "Customer already contacted the merchant but 72 hours not completed.\nDo NOT escalate to Trust & Safety. Do NOT raise a claim yet. Advise waiting until 72h pass.",
+      "cust_msg": "Since you already contacted the merchant, please wait until 72 hours have passed. If there is still no resolution after that, raise a claim through the Tamara app.",
+      "system_action": "Do NOT escalate to Trust & Safety. Do NOT raise claim yet. Advise wait until 72h after merchant contact. Closed.",
+      "comment_template": "Resolution: Merchant Fraud — waiting 72h after merchant contact\nNo T&S escalation\nIssue: Order > Merchant Fraud",
+      "macro": "Merchant fraud - Order related",
+      "macro_id": "MAC_602",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Merchant Fraud",
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
+    },
+    "MFR_ADVISE_RAISE_CLAIM": {
+      "type": "outcome",
+      "headline": "Advise: raise claim via the app",
+      "agent_expl": "Merchant contacted + 72 hours completed with no resolution.\nDo NOT escalate to Trust & Safety. Guide customer to raise a claim in the Tamara app. Macro: Raise a claim via the app.",
+      "cust_msg": "As 72 hours have passed since you contacted the merchant with no resolution, please raise a claim through the Tamara app so we can continue through the claims process.",
+      "system_action": "Do NOT escalate to Trust & Safety. Macro: Raise a claim via the app. Issue: Order > Merchant Fraud. Guide in-app claim. Submit Closed.",
+      "comment_template": "Resolution: Merchant Fraud — advised raise claim via app after 72h\nNo T&S escalation\nMacro: Raise a claim via the app\nIssue: Order > Merchant Fraud",
+      "macro": "Raise a claim via the app",
+      "macro_id": "MAC_1012",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Merchant Fraud",
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
+    },
+    "MFR_EXTRA_RAISE_CLAIM": {
+      "type": "outcome",
+      "headline": "Extra Fees — raise claim for EXTRA amount only",
+      "agent_expl": "Same claim process (no T&S). When raising the claim, amount must be the EXTRA fee only (not the full order). Attach receipt/screenshot of the additional charge.\nIf they already claimed the full order amount → cancel and re-raise for extra only.",
+      "cust_msg": "Please raise a claim in the Tamara app for the extra fee amount only (not the full order), and attach a receipt or screenshot showing the additional charge. If you already opened a claim for the full order amount, cancel it and raise a new one for the extra fee only.",
+      "system_action": "Do NOT escalate to Trust & Safety. Macro: Raise a claim via the app. Issue: Order > Merchant Fraud > Extra Fees. Advise extra-amount-only claim + receipt. Closed.",
+      "comment_template": "Resolution: Extra Fees — advised raise claim (extra amount only) after 72h\nNo T&S escalation\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Raise a claim via the app",
+      "macro_id": "MAC_1012",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud > Extra Fees",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Extra Fees",
+      "interaction_type": "Inquiry",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "_kb_source": "Merchant Fraud — claim process only (no T&S escalation)"
     }
   },
   "officialIssueTypes": [
@@ -17052,8 +17109,8 @@
       "verified_10_pass": true
     },
     "merchant_fraud": {
-      "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Merchant Fraud\nEscalate to: Trust & Safety\nMacro: Suspected fraudulent merchant / Ticket Escalated\nIssue: Order > Merchant Fraud (or Order > Merchant Fraud > Extra Fees)\nStatus: Working · SLA: 5 days\n\nRequired before escalating:\n• Customer ID\n• Order ID(s) (mandatory)\n• Merchant ID / name / URL\n• Evidence: payment proof, chat/screenshots, description of intentional deception\n• For Extra Fees: receipt showing additional fee; claim amount = extra only\n• Confirm this is NOT a standard Item Not As Described / Not Delivered case\n\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; paste checklist; Ticket Escalated."
+      "team": "None — no escalation (claim guidance only)",
+      "template": "BEFORE ESCALATING — Merchant Fraud\nDO NOT ESCALATE to Trust & Safety for any Merchant Fraud situation.\n\nResolution path (Closed / FCR):\n1) Advise the customer to contact the merchant.\n2) Wait 72 hours after merchant contact.\n3) If the merchant does not respond/resolve → customer raises a claim in the Tamara app.\n4) Extra Fees: claim EXTRA fee amount only + receipt/screenshot.\n\nIssue type: Order > Merchant Fraud (or Order > Merchant Fraud > Extra Fees)\nMacro: Raise a claim via the app (when 72h met) / Merchant fraud - Order related (guidance)\nStatus: Closed\n\nThere is no Working / T&S path on this topic."
     },
     "murabha_bnpl_plus": {
       "label": "Early settlement option not showing (no pending refunds)",
