@@ -2665,7 +2665,7 @@
   <script id="tamara-db-data" type="application/json">
 {
   "policies": {
-    "due_date": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Due Date Change / Postponement: Tamara does NOT manually postpone or modify installment due dates.\n• Step 2 — Zero Extra or Late Fees: Inform the customer that there are NO extra or late fees applied; the effect on their account eligibility/limit simply remains until the balance is settled or until Due Date Preference is announced.",
+    "due_date": "DUE DATE PREFERENCE (KB + SLA DOC)\nFCR: No manual due-date change/postponement; no extra/late fees; Due Date Preference in-app when available.\nTech escalate (Ticket Escalated → Tech Support) by scenario:\n• Banner not showing (eligible) → General inquiries · 5 Days\n• Preference not saved / Profile empty → Preference not saved · 4 Days\n• Wrong due date on new order / still applied after opt-out → Wrong due date on new order · 7 Days\n• Lock/opt-out issues → Opt-out or lock issue · 5 Days\n• Preference disappeared → Preference not saved · 4 Days\n• Duplicate conflicting states → Preference not saved · 5 Days\n• Missing email/SMS → Missing email or SMS · 4 Days\n• CS Hub/app mismatch → Preference not saved · 10 Days\nAlways attach app Profile + CS Hub preference screenshots before escalating.",
     "tamara_health": "STRICT NON-DISCLOSURE: Never disclose internal approval scoring, risk algorithms, or qualification formulas. Coach only on the 3 pillars.",
     "change_email": "VERIFICATION REQUIREMENT: Update only after validating mandatory security questions. Ensure no active account collisions exist with the new email.",
     "change_phone": "CHANGE PHONE NUMBER — MANDATORY FLOW\nA) Change Phone Number Request\n1) Confirm if customer has an order in the last 6 months OR any payment trial.\n   • YES → Confirm order/payment info → send OTP and change the number.\n     If OTP/confirm fails → advise number cannot be changed, OR confirm the info over email (required because there is order/payment activity in the last 6 months).\n   • NO → Ask Postpaid vs Prepaid for the new number.\n     – Postpaid (UAE): email asking for ID photo + exact signed telecom contract under customer name (exact contract — NOT a paid-bill app screenshot). Macro: Phone No. archiving - Ask for evidence.\n     – Postpaid (KSA): same as UAE PLUS Tawakkalna/Absher screenshot linking the new number to the National ID. Macro: Phone No. archiving - Ask for evidence.\n     – Prepaid (UAE): email asking for ID photo + telecom-app screenshot showing new number + name (no contract required). Macro: Phone No. archiving - Ask for evidence.\n     – Prepaid (KSA): same as UAE PLUS Tawakkalna/Absher screenshot linking the new number to the National ID. Macro: Phone No. archiving - Ask for evidence.\nB) Recycled mobile line → keep Phone Archiving path (do not use standard change flow).\n\nBefore any evidence/confirmation email resolution: confirm if response is right away or needs a call back. Right away (and call back for now): after confirmation/evidence → OTP → screenshot to Salesforce → change number from Change tab on CS Panel.\n\nSYSTEM ACTION — OTP ATTACHMENT (MANDATORY):\nWhenever an OTP is sent to complete a phone change, screenshot the OTP/code confirmation and attach it to the Salesforce case before changing the number. Required in BOTH cases:\n• Order / payment trial within the last 6 months (live OTP path), AND\n• Customer returned the evidence / confirmation email with the requested info (Postpaid / Prepaid / email-confirm paths).",
@@ -2673,7 +2673,7 @@
     "reactivate_account": "REACTIVATE ACCOUNT — KB ASHRY / MACRO ALIGNED\nIssue type: Account > Update Account > Reactivate account\nIdentify WHY the account is inactive before choosing a path:\n• Deleted by customer → cannot reactivate; customer may create a NEW account (same phone OK). History does not carry over. Macro: Deleted By User.\n• Suspended with pending dues → settle dues first; retry purchases after ~3 months. Macro: Suspended account - Pending dues.\n• Suspended for historic late repayments (dues cleared) → repayments allowed; new purchases after ~3 months. Macro: Suspended account - payment history.\n• Same National ID already on another ACTIVE Tamara account → cannot reactivate this one; use the other account. Macro: Blacklisted - ID used on 2 accounts.\n• Security / fraud hold needing investigation → escalate Trust & Safety (SLA 5 calendar days). Macro: Ticket Escalated.\nDo NOT use Due Date Preference SLA or any external document links on this topic.",
     "contact_merchant": "OPERATIONAL BOUNDARY: Consumer front-line agents must NOT resolve portal, settlement, or store integration issues for merchants directly. Merchants calling Customer Care must be guided to contact Partner Care via email (Partner.care@tamara.co) or directly through their Tamara Partner Portal / Partner App in-app support chat.",
     "fraud_ads": "FRAUDULENT / MISLEADING ADS (KB ASHRY)\nContext: ads/comms giving false info not published via Tamara official channels.\nCommon types: Fake WhatsApp; Fraudulent loan scams; Spoofed job offers; Lookalike websites.\nSteps: (1) Collect Ad link/website, WhatsApp/phone, screenshots.\n(2) Acknowledge + advise official channels only.\n(3) Macro Fraud Ads - Acknowledgement; Issue Other > Fraudulent / Misleading Ads; Closed.\nEscalate to Trust & Safety when deeper review needed (Working).",
-    "merchant_fraud": "IMMEDIATE ESCALATION: If merchant is unresponsive, phantom, or systematically capturing unfulfilled orders, immediately escalate to Trust & Safety.",
+    "merchant_fraud": "MERCHANT FRAUD (KB ASHRY)\nUse ONLY for intentional deception/scam:\n• Payment taken without fulfilling order\n• Dishonest / misleading operation\n• Merchant disappeared / unreachable after payment\nExtra Fees (Order > Merchant Fraud > Extra Fees): undisclosed fees, Tamara surcharge, higher in-store Tamara price, undisclosed minimum — claim EXTRA amount only; comment Merchant ID + Order ID + proof.\nNOT Merchant Fraud: wrong/damaged/counterfeit/missing from legitimate merchant → Claims (Item Not As Described / Not Delivered).\nEscalate intentional fraud to Trust & Safety (Working, ~5 days).",
     "postpone_dues": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Postponement: Tamara does NOT manually postpone or reschedule installment due dates for customers.\n• Step 2 — Reassure on Fees: Inform the customer clearly that there are NO extra or late fees applied on overdue installments.\n• Step 3 — Impact & Due Date Preference Feature: Explain that keeping an unpaid balance affects their account eligibility/limit until settled, and direct them to use the in-app Due Date Preference feature (once announced/available on their profile) if they wish to customize future billing schedules.",
     "shariah": "COMPLIANCE PRINCIPLE: Tamara operates via Shariah-certified Murabaha (commodity sales) with fixed, transparent fee margins and no compounding interest.",
     "nid_fraud": "ANTI-PHISHING EMBARGO: Never reveal account holder names, phone numbers, or order info until the customer uploads a clear National ID snippet.",
@@ -3653,11 +3653,60 @@
     },
     "due_date": {
       "step1": {
-        "prompt": "What is the customer requesting regarding their monthly installment schedule?",
+        "prompt": "Due Date Preference — Step 1: What is the customer contacting about?",
         "options": [
           {
-            "text": "Requesting to change installment due date from default 1st of the month",
+            "text": "A. General inquiry / wants Tamara to manually change or postpone a due date",
             "next": "DUE_STANDARD"
+          },
+          {
+            "text": "B. Technical / feature issue with Due Date Preference (banner, save, lock, SMS, mismatch…)",
+            "next": "step_ddp_tech"
+          }
+        ]
+      },
+      "step_ddp_tech": {
+        "prompt": "Due Date Preference — pick the exact technical scenario (from Due Date Preference SLA):",
+        "options": [
+          {
+            "text": "Eligible customer repeatedly cannot see banner (no Profile preference / no post-opt-out block) → General inquiries · SLA 5 Days",
+            "next": "DUE_ESC_BANNER_ELIGIBILITY"
+          },
+          {
+            "text": "Confirmed but preference not saved / Profile empty after UI success → Preference not saved · SLA 4 Days",
+            "next": "DUE_ESC_PREF_NOT_SAVED"
+          },
+          {
+            "text": "New order after Confirm still uses wrong/old due date → Wrong due date on new order · SLA 7 Days",
+            "next": "DUE_ESC_WRONG_DUE_NEW_ORDER"
+          },
+          {
+            "text": "After opt-out, new order still uses preferred due date → Wrong due date on new order · SLA 7 Days",
+            "next": "DUE_ESC_OPT_OUT_STILL_APPLIED"
+          },
+          {
+            "text": "Lock end date wrong, or blocked from re-select after lock ended → Opt-out or lock issue · SLA 5 Days",
+            "next": "DUE_ESC_LOCK_ISSUE"
+          },
+          {
+            "text": "Opt-out not available though preference active / lock rules allow it → Opt-out or lock issue · SLA 5 Days",
+            "next": "DUE_ESC_OPT_OUT_UNAVAILABLE"
+          },
+          {
+            "text": "Preference disappeared or changed without customer action → Preference not saved · SLA 4 Days",
+            "next": "DUE_ESC_PREF_DISAPPEARED"
+          },
+          {
+            "text": "Confirm/opt-out succeeded twice / duplicate conflicting states → Preference not saved · SLA 5 Days",
+            "next": "DUE_ESC_DUPLICATE_STATE"
+          },
+          {
+            "text": "Email/SMS never sent but Profile shows saved preference → Missing email or SMS · SLA 4 Days",
+            "next": "DUE_ESC_MISSING_COMMS"
+          },
+          {
+            "text": "CS Hub / app preference status mismatch → Preference not saved · SLA 10 Days",
+            "next": "DUE_ESC_STATUS_MISMATCH"
           }
         ]
       }
@@ -3780,10 +3829,81 @@
     },
     "merchant_fraud": {
       "step1": {
-        "prompt": "What indicators of merchant fraud are present?",
+        "prompt": "Merchant Fraud — Step 1 (KB): What is the customer reporting?",
         "options": [
           {
-            "text": "Store is fake, uncontactable, or orders marked captured without delivery",
+            "text": "A. Merchant intentionally took payment without fulfilling the order",
+            "next": "step_mfr_evidence"
+          },
+          {
+            "text": "B. Merchant operating dishonestly / intentionally misleading customers",
+            "next": "step_mfr_evidence"
+          },
+          {
+            "text": "C. Merchant disappeared, shut down, or became unreachable after payment",
+            "next": "step_mfr_evidence"
+          },
+          {
+            "text": "D. Extra / undisclosed fees, Tamara surcharge, or price higher than checkout",
+            "next": "step_mfr_extra_fees"
+          },
+          {
+            "text": "E. Wrong / damaged / counterfeit / missing items from a legitimate merchant → NOT Merchant Fraud",
+            "next": "MFR_REDIRECT_DISPUTE"
+          }
+        ]
+      },
+      "step_mfr_evidence": {
+        "prompt": "Merchant Fraud — Step 2: Do you have order evidence for Trust & Safety (Order IDs, merchant name/URL, payment proof, chat/screenshots)?",
+        "options": [
+          {
+            "text": "NO — request evidence first (Order IDs, merchant details, screenshots/chat)",
+            "next": "MFR_ASK_EVIDENCE"
+          },
+          {
+            "text": "YES — escalate Trust & Safety (Order > Merchant Fraud)",
+            "next": "MFR_ESCALATE"
+          }
+        ]
+      },
+      "step_mfr_extra_fees": {
+        "prompt": "Merchant Fraud > Extra Fees — what was charged?",
+        "options": [
+          {
+            "text": "Price different from website/checkout display",
+            "next": "step_mfr_extra_claim"
+          },
+          {
+            "text": "Surcharge / handling fee specifically for using Tamara",
+            "next": "step_mfr_extra_claim"
+          },
+          {
+            "text": "In-store price higher with Tamara vs cash/card",
+            "next": "step_mfr_extra_claim"
+          },
+          {
+            "text": "Minimum purchase amount for Tamara not disclosed upfront",
+            "next": "step_mfr_extra_claim"
+          }
+        ]
+      },
+      "step_mfr_extra_claim": {
+        "prompt": "Extra Fees — claim amount gate (KB): Did the customer raise/claim the TOTAL order amount or only the EXTRA charge?",
+        "options": [
+          {
+            "text": "Claimed TOTAL order amount → advise cancel & re-raise for extra charge only",
+            "next": "MFR_EXTRA_RERAISE"
+          },
+          {
+            "text": "Claimed EXTRA charge only + receipt evidence ready → accept/review path",
+            "next": "MFR_EXTRA_PROCESS"
+          },
+          {
+            "text": "No claim yet / need evidence (receipt showing additional fees)",
+            "next": "MFR_EXTRA_NEED_EVIDENCE"
+          },
+          {
+            "text": "Intentional scam pattern (not just fees) → Trust & Safety Merchant Fraud",
             "next": "MFR_ESCALATE"
           }
         ]
@@ -7002,7 +7122,7 @@
     },
     "DUE_STANDARD": {
       "headline": "Installment Due Date Standard Policy",
-      "agent_expl": "Step 1: Inform the customer that Tamara does NOT manually postpone or modify installment due dates.\nStep 2: Reassure the customer that there are NO extra or late fees charged.\nStep 3: Explain that the effect on their account remains until settled, and they can customize future dates via Due Date Preference once announced.\nStep 4: Apply Macro 'Due Date Modification / Policy' and submit as Closed.",
+      "agent_expl": "FCR policy (not a tech defect):\n1) Tamara does NOT manually postpone or modify installment due dates.\n2) There are NO extra or late fees.\n3) Unpaid balance affects eligibility/limit until settled.\n4) Guide customer to in-app Due Date Preference when available on Profile.\n5) Macro: Due Date Modification / Policy · Issue: Account > Due Date Preference · Closed.\nIf the issue is a feature defect (banner/save/lock/SMS/mismatch), use the technical scenario path.",
       "cust_msg": "We do not manually postpone or change installment due dates. Please rest assured that there are no extra or late fees applied—the effect on your account simply remains until the balance is settled, and you can use the Due Date Preference feature once announced.",
       "system_action": "Check CS Hub Payment schedule. Do not offer manual date change. Add case comment.",
       "comment_template": "Resolution: Due Date Policy Explained\nInformed customer of fixed 1st-of-month installment schedule.",
@@ -7013,8 +7133,8 @@
       "interaction_type": "Inquiry",
       "issue_category": "Account",
       "issue_sub_category": "Due Date Preference",
-      "issueType": "Account > Due Date Preference > N/A",
-      "issue_type_leaf": "N/A",
+      "issueType": "Account > Due Date Preference > General inquiries",
+      "issue_type_leaf": "General inquiries",
       "macro_id": "MAC_254",
       "macro_lob": "General",
       "macro_channel": "Messaging",
@@ -7247,24 +7367,24 @@
       "_sla_match_score": 0.531
     },
     "MFR_ESCALATE": {
-      "headline": "Merchant Fraud Investigation",
-      "agent_expl": "Merchant is phantom, uncontactable, or systematically capturing payments without dispatching goods.",
+      "headline": "Merchant Fraud — escalate Trust & Safety",
+      "agent_expl": "KB Order > Merchant Fraud: intentional deception / payment without fulfillment / dishonest operation / merchant disappeared after payment.\nEscalate Trust & Safety. Macro: Suspected fraudulent merchant / Ticket Escalated.\nIssue: Order > Merchant Fraud. Working. Freeze related collections if instructed by T&S process.",
       "cust_msg": "We have placed this merchant under investigation. Our Trust & Safety team will review the store transactions and freeze related installment collections.",
-      "system_action": "Freeze upcoming payment dates. Note order references and store URL in case comments. Escalate to Trust & Safety.",
-      "comment_template": "Action: Merchant Fraud Flag\nUnfulfilled captured orders / merchant uncontactable. Collections frozen. Escalated to T&S.",
+      "system_action": "1. Confirm evidence attached (Order IDs, merchant, screenshots).\n2. Macro: Suspected fraudulent merchant (or Ticket Escalated).\n3. Issue: Order > Merchant Fraud.\n4. Escalate Trust & Safety. Status: Working. SLA: 5 days.",
+      "comment_template": "Action: Merchant Fraud → Trust & Safety\nEvidence: Order IDs / merchant / screenshots attached\nMacro: Suspected fraudulent merchant\nIssue: Order > Merchant Fraud\nStatus: Working",
       "team": "Trust & Safety",
       "sla": "5 days",
       "sf_status": "Working",
-      "macro": "Ticket Escalated",
+      "macro": "Suspected fraudulent merchant",
       "interaction_type": "Request",
       "issue_category": "Order",
-      "issue_sub_category": "N/A",
-      "issueType": "Order > N/A > Merchant Fraud",
+      "issue_sub_category": "Merchant Fraud",
+      "issueType": "Order > Merchant Fraud",
       "issue_type_leaf": "Merchant Fraud",
-      "macro_id": "MAC_855",
+      "macro_id": "MAC_1020",
       "macro_lob": "Customer Care",
       "macro_channel": "All",
-      "_sla_authority": "Transfers SLA (no exact row — keep until sheet adds situation)",
+      "_sla_authority": "Trust & Safety merchant-fraud pattern",
       "_sla_catalog_id": "TRF_14_1",
       "_sla_match_score": 0.55
     },
@@ -9415,10 +9535,10 @@
       "headline": "Due Date Preference — Banner / Eligibility Escalation",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Eligible customer repeatedly cannot see banner with no Profile preference and no post-opt-out block\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > General inquiries.\n5) Set SLA to 5 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 5 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > General inquiries.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > General inquiries.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Eligible customer repeatedly cannot see banner with no Profile preference and no post-opt-out block\nIssue Type: Account > Due Date Preference > General inquiries\nSLA: 5 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "5 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9426,12 +9546,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > General inquiries",
       "issue_type_leaf": "General inquiries",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_1",
       "_sla_match_score": 0.99
     },
@@ -9439,10 +9559,10 @@
       "headline": "Due Date Preference — Preference Not Saved",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Customer confirmed but preference not saved / Profile empty after successful UI success\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Preference not saved.\n5) Set SLA to 4 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 4 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Customer confirmed but preference not saved / Profile empty after successful UI success\nIssue Type: Account > Due Date Preference > Preference not saved\nSLA: 4 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "4 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9450,12 +9570,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Preference not saved",
       "issue_type_leaf": "Preference not saved",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_2",
       "_sla_match_score": 0.99
     },
@@ -9463,10 +9583,10 @@
       "headline": "Due Date Preference — Wrong Due Date on New Order",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: New order placed after Confirm still uses wrong / old due date\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Wrong due date on new order.\n5) Set SLA to 7 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 7 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Wrong due date on new order.\n4. SLA: 7 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Wrong due date on new order.\n4. SLA: 7 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: New order placed after Confirm still uses wrong / old due date\nIssue Type: Account > Due Date Preference > Wrong due date on new order\nSLA: 7 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "7 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9474,12 +9594,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Wrong due date on new order",
       "issue_type_leaf": "Wrong due date on new order",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_5",
       "_sla_match_score": 0.991
     },
@@ -9487,10 +9607,10 @@
       "headline": "Due Date Preference — Opt-out Still Applied on New Order",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: After opt-out, new order still uses preferred due date\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Wrong due date on new order.\n5) Set SLA to 7 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 7 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Wrong due date on new order.\n4. SLA: 7 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Wrong due date on new order.\n4. SLA: 7 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: After opt-out, new order still uses preferred due date\nIssue Type: Account > Due Date Preference > Wrong due date on new order\nSLA: 7 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "7 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9498,11 +9618,11 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Wrong due date on new order",
       "issue_type_leaf": "Wrong due date on new order",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "_sla_source": "https://docs.google.com/spreadsheets/d/1uChI9CY4xi_vMw0P8mDYXeLkHNY2-R4OZ9gpNnbm87c/edit?gid=0#gid=0",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_sheet_row": 0,
       "_sla_updated_at": "2026-11-21T10:25:40.073471+00:00",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
@@ -9514,10 +9634,10 @@
       "headline": "Due Date Preference — Opt-out or Lock Issue",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Lock end date wrong, or customer blocked from re-select after lock ended\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n5) Set SLA to 5 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 5 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Lock end date wrong, or customer blocked from re-select after lock ended\nIssue Type: Account > Due Date Preference > Opt-out or lock issue\nSLA: 5 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "5 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9525,12 +9645,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Opt-out or lock issue",
       "issue_type_leaf": "Opt-out or lock issue",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_3",
       "_sla_match_score": 0.99
     },
@@ -9538,10 +9658,10 @@
       "headline": "Due Date Preference — Opt-out Unavailable",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Opt-out not available though preference is active / lock rules allow it\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n5) Set SLA to 5 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 5 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Opt-out or lock issue.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Opt-out not available though preference is active / lock rules allow it\nIssue Type: Account > Due Date Preference > Opt-out or lock issue\nSLA: 5 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "5 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9549,12 +9669,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Opt-out or lock issue",
       "issue_type_leaf": "Opt-out or lock issue",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_3",
       "_sla_match_score": 0.99
     },
@@ -9562,10 +9682,10 @@
       "headline": "Due Date Preference — Preference Disappeared / Changed",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Preference disappeared or changed without customer action\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Preference not saved.\n5) Set SLA to 4 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 4 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Preference disappeared or changed without customer action\nIssue Type: Account > Due Date Preference > Preference not saved\nSLA: 4 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "4 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9573,11 +9693,11 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Preference not saved",
       "issue_type_leaf": "Preference not saved",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "_sla_source": "https://docs.google.com/spreadsheets/d/1uChI9CY4xi_vMw0P8mDYXeLkHNY2-R4OZ9gpNnbm87c/edit?gid=0#gid=0",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_sheet_row": 0,
       "_sla_updated_at": "2026-11-21T10:25:40.073472+00:00",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
@@ -9589,10 +9709,10 @@
       "headline": "Due Date Preference — Duplicate / Conflicting States",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Confirm/opt-out succeeded twice / duplicate conflicting states\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Preference not saved.\n5) Set SLA to 5 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 5 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 5 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Confirm/opt-out succeeded twice / duplicate conflicting states\nIssue Type: Account > Due Date Preference > Preference not saved\nSLA: 5 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "5 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9600,11 +9720,11 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Preference not saved",
       "issue_type_leaf": "Preference not saved",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "_sla_source": "https://docs.google.com/spreadsheets/d/1uChI9CY4xi_vMw0P8mDYXeLkHNY2-R4OZ9gpNnbm87c/edit?gid=0#gid=0",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_sheet_row": 0,
       "_sla_updated_at": "2026-11-21T10:25:40.073474+00:00",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
@@ -9616,10 +9736,10 @@
       "headline": "Due Date Preference — Missing Email or SMS",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: Email/SMS never sent and Profile shows saved preference (comms failure)\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Missing email or SMS.\n5) Set SLA to 4 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 4 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Missing email or SMS.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Missing email or SMS.\n4. SLA: 4 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: Email/SMS never sent and Profile shows saved preference (comms failure)\nIssue Type: Account > Due Date Preference > Missing email or SMS\nSLA: 4 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "4 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9627,12 +9747,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Missing email or SMS",
       "issue_type_leaf": "Missing email or SMS",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_4",
       "_sla_match_score": 0.99
     },
@@ -9640,10 +9760,10 @@
       "headline": "Due Date Preference — CS Hub / App Status Mismatch",
       "agent_expl": "Due Date Preference technical escalation.\nScenario: CS Hub / app preference status mismatch\n1) Confirm customer eligibility and what appears in Profile / CS Hub.\n2) Capture screenshots of app preference + CS Hub preference status.\n3) Escalate to Tech Support using Macro: Ticket Escalated.\n4) Apply Issue Type: Account > Due Date Preference > Preference not saved.\n5) Set SLA to 10 Days per Due Date Preference SLA document.",
       "cust_msg": "Thank you for contacting Tamara. I have escalated your Due Date Preference case to our specialized technical team. They will review it within 10 Days.",
-      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 10 Days.\n5. Status: Working.\n6. Source:",
+      "system_action": "1. Escalate to Tech Support.\n2. Macro: Ticket Escalated.\n3. Issue Type: Account > Due Date Preference > Preference not saved.\n4. SLA: 10 Days.\n5. Status: Working.\n6. Attach app Profile + CS Hub preference screenshots.",
       "comment_template": "Action: Due Date Preference Escalation\nScenario: CS Hub / app preference status mismatch\nIssue Type: Account > Due Date Preference > Preference not saved\nSLA: 10 Days\nMacro: Ticket Escalated\nStatus: Working",
       "team": "Tech Support",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days",
+      "sla": "10 Days",
       "sf_status": "Working",
       "macro": "Ticket Escalated",
       "interaction_type": "Messaging;Phone;Email",
@@ -9651,12 +9771,12 @@
       "issue_sub_category": "Due Date Preference",
       "issueType": "Account > Due Date Preference > Preference not saved",
       "issue_type_leaf": "Preference not saved",
-      "macro_id": "",
+      "macro_id": "MAC_855",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
       "escalation_template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
       "_escalation_source": "Department template — Tech Support",
-      "_sla_authority": "Transfers SLA",
+      "_sla_authority": "Due Date Preference SLA + Transfers",
       "_sla_catalog_id": "TRF_9_2",
       "_sla_match_score": 0.99
     },
@@ -15292,6 +15412,106 @@
       "_sla_authority": "Transfers SLA",
       "macro_id": "MAC_855",
       "_sla_catalog_id": "TRF_30_1"
+    },
+    "MFR_ASK_EVIDENCE": {
+      "type": "outcome",
+      "headline": "Merchant Fraud — request evidence",
+      "agent_expl": "KB: Use Merchant Fraud only for intentional deception/scam behavior.\nCollect: Order ID(s), Merchant ID/name/URL, payment proof, customer↔merchant chat/screenshots, description of deception.",
+      "cust_msg": "Thank you for contacting Tamara. To investigate this merchant, please share the Order ID(s), merchant name/website, payment proof, and any chat or screenshots showing what happened.",
+      "system_action": "Request evidence. Issue: Order > Merchant Fraud. Do not escalate until evidence collected.",
+      "comment_template": "Resolution: Merchant Fraud — awaiting evidence\nRequested: Order IDs, merchant details, payment proof, chat/screenshots\nIssue: Order > Merchant Fraud",
+      "macro": "Suspected fraudulent merchant",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Merchant Fraud",
+      "interaction_type": "Complain",
+      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "macro_id": "MAC_1020",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "MFR_REDIRECT_DISPUTE": {
+      "type": "outcome",
+      "headline": "Not Merchant Fraud — use Claims / Dispute path",
+      "agent_expl": "KB exclusions: Wrong, damaged, counterfeit, incorrect items → Item Not As Described.\nMissing/delayed/undelivered from a legitimate merchant → Item or Order Not Delivered.\nDo NOT use Merchant Fraud unless intentional scam/deception is suspected.",
+      "cust_msg": "For order quality or delivery issues with a legitimate merchant, we follow the claims process (contact the merchant and wait 72 hours before raising a claim in the app, unless a critical exception applies).",
+      "system_action": "Open Dispute & Claims Handling. Apply 72h merchant-contact gate before raising claim.",
+      "comment_template": "Resolution: Redirected from Merchant Fraud → Dispute/Claims\nReason: legitimate merchant item/delivery issue (not intentional fraud)",
+      "macro": "Ticket Escalated",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Dispute & Claims Handling",
+      "issue_category": "Order",
+      "issue_sub_category": "Dispute & Claims Handling",
+      "issue_type_leaf": "Dispute & Claims Handling",
+      "interaction_type": "Inquiry",
+      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "macro_id": "MAC_855",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "MFR_EXTRA_RERAISE": {
+      "type": "outcome",
+      "headline": "Extra Fees — re-raise claim for extra amount only",
+      "agent_expl": "KB Extra Fees claim gate: If customer raised claim with TOTAL order amount, advise cancel and raise a new claim reflecting ONLY the extra charge amount.",
+      "cust_msg": "Please cancel the claim that covers the full order amount and raise a new claim for the extra fee amount only, with a receipt or screenshot showing the additional charge.",
+      "system_action": "Advise cancel total-amount claim and re-raise for extra charge only. Issue: Order > Merchant Fraud > Extra Fees. Closed/Pending as appropriate.",
+      "comment_template": "Resolution: Extra Fees — advised re-raise for extra amount only\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Merchant fraud - Order related",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud > Extra Fees",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Extra Fees",
+      "interaction_type": "Complain",
+      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "macro_id": "MAC_602",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "MFR_EXTRA_NEED_EVIDENCE": {
+      "type": "outcome",
+      "headline": "Extra Fees — request receipt evidence",
+      "agent_expl": "KB: Collect proof of additional fees (receipt/screenshots). Compare against CS Hub order amount. Merchant counter-evidence may include tax invoice, add-on items, or pre-checkout disclosure applying to all payment methods.",
+      "cust_msg": "Please share a receipt or screenshot that clearly shows the extra fee charged beyond the Tamara order amount.",
+      "system_action": "Request receipt/screenshots of extra fees. Issue: Order > Merchant Fraud > Extra Fees.",
+      "comment_template": "Resolution: Extra Fees — awaiting receipt evidence\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Merchant fraud - Order related",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud > Extra Fees",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Extra Fees",
+      "interaction_type": "Complain",
+      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "macro_id": "MAC_602",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+    },
+    "MFR_EXTRA_PROCESS": {
+      "type": "outcome",
+      "headline": "Extra Fees — process with evidence",
+      "agent_expl": "KB Steps: Review claim vs customer & merchant evidence / BP criteria.\nIf extra-charge-only claim with valid proof → proceed to accept/review.\nCase comment MUST include: Merchant ID, Order ID (mandatory), Customer ID, proof screenshots.\nIssue type: Order > Merchant Fraud > Extra Fees.\nIf intentional scam (not fee dispute) → Trust & Safety Merchant Fraud path.",
+      "cust_msg": "Hi [Customer name],\nThank you for contacting Tamara.\n\nPlease let us know if you have any other questions.",
+      "system_action": "1. Validate receipt vs CS Hub order amount.\n2. Case comment: Merchant ID, Order ID, Customer ID, proof.\n3. Issue: Order > Merchant Fraud > Extra Fees.\n4. Accept/review per claims evidence rules; escalate T&S if scam pattern.",
+      "comment_template": "Action: Merchant Fraud > Extra Fees\nMerchant ID:\nOrder ID:\nCustomer ID:\nProof: receipt/screenshots attached\nIssue: Order > Merchant Fraud > Extra Fees",
+      "macro": "Merchant fraud - Order related",
+      "team": "Customer Care",
+      "sla": "Immediate",
+      "sf_status": "Closed",
+      "issueType": "Order > Merchant Fraud > Extra Fees",
+      "issue_category": "Order",
+      "issue_sub_category": "Merchant Fraud",
+      "issue_type_leaf": "Extra Fees",
+      "interaction_type": "Complain",
+      "_kb_source": "KB Ashry / Due Date Preference SLA",
+      "macro_id": "MAC_602",
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
     }
   },
   "officialIssueTypes": [
@@ -16765,13 +16985,8 @@
       "updated_at": "2026-11-24T15:41:07.232753+00:00"
     },
     "due_date": {
-      "label": "Tech Support (department template)",
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: due_date",
-      "source": "Department template — Tech Support",
-      "origin": "department_default",
-      "updated_at": "2026-11-24T08:18:55.381481+00:00",
-      "verified_10_pass": true
+      "template": "BEFORE ESCALATING — Due Date Preference\nEscalate to: Tech Support · Macro: Ticket Escalated · Status: Working\n\nPick exact Issue Type + SLA from scenario:\n• General inquiries (banner) — 5 Days\n• Preference not saved — 4 Days (or 5 Days duplicate states / 10 Days CS Hub mismatch)\n• Wrong due date on new order — 7 Days\n• Opt-out or lock issue — 5 Days\n• Missing email or SMS — 4 Days\n\nRequired in case comment:\n• Customer ID\n• Eligibility check result (for banner cases)\n• Screenshots: app Profile preference + CS Hub preference status\n• Reproduction steps / timestamps\n• What was already tried\n\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; Ticket Escalated."
     },
     "expired_order": {
       "label": "Tech Support (department template)",
@@ -16837,13 +17052,8 @@
       "verified_10_pass": true
     },
     "merchant_fraud": {
-      "label": "Trust & Safety (department template)",
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Trust & Safety\n\nRequired steps / info to collect (case comment):\n• Complete Mandatory Fraud Questions (when fraud/ID risk applies)\n• Customer ID / National ID last-4 verification outcome\n• Order ID(s) / Payment evidence\n• Who the customer does/doesn’t recognize (account, order, shipping name)\n• OTP / Absher / phone-sharing answers (if asked)\n• Police report mention (if phone stolen / identity theft)\n• Screenshots / evidence provided\n• Resolution type / Issue Type (e.g. National ID Fraud / Suspected fraud)\n• Macro: Ticket Escalated\n• Submit as: Working\n• Do NOT resolve/close fraud cases before T&S review\n\nTopic mapping: merchant_fraud",
-      "source": "Department template — Trust & Safety",
-      "origin": "department_default",
-      "updated_at": "2026-11-24T08:18:55.391745+00:00",
-      "verified_10_pass": true
+      "template": "BEFORE ESCALATING — Merchant Fraud\nEscalate to: Trust & Safety\nMacro: Suspected fraudulent merchant / Ticket Escalated\nIssue: Order > Merchant Fraud (or Order > Merchant Fraud > Extra Fees)\nStatus: Working · SLA: 5 days\n\nRequired before escalating:\n• Customer ID\n• Order ID(s) (mandatory)\n• Merchant ID / name / URL\n• Evidence: payment proof, chat/screenshots, description of intentional deception\n• For Extra Fees: receipt showing additional fee; claim amount = extra only\n• Confirm this is NOT a standard Item Not As Described / Not Delivered case\n\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; paste checklist; Ticket Escalated."
     },
     "murabha_bnpl_plus": {
       "label": "Early settlement option not showing (no pending refunds)",
