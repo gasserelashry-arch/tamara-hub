@@ -1432,6 +1432,53 @@
     .policy-panel.open .before-escalating-toggle .be-chevron { transform: rotate(180deg); }
     .policy-panel.open .policy-body { display: block; }
     .policy-body { display: none; }
+    .atlas-section-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px;
+    }
+    .atlas-section-chip {
+      border: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.18);
+      color: var(--text-muted);
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em;
+      text-transform: uppercase; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .atlas-section-chip.active {
+      color: var(--gold-metallic);
+      border-color: var(--gold-metallic);
+      background: rgba(212, 175, 55, 0.14);
+    }
+    .atlas-section-block {
+      border-left: 3px solid var(--gold-metallic);
+      padding: 8px 10px 8px 12px;
+      margin: 0 0 10px;
+      background: rgba(0,0,0,0.14);
+      border-radius: 0 8px 8px 0;
+    }
+    .atlas-section-block[hidden] { display: none !important; }
+    .atlas-section-label {
+      display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--gold-metallic); margin-bottom: 4px;
+    }
+    .atlas-section-body {
+      white-space: pre-line; font-size: 13px; font-weight: 700; line-height: 1.65; color: var(--text-bright);
+    }
+    #trf-search-hits {
+      max-height: 180px; overflow: auto; margin-top: 6px;
+      border: 1px solid var(--border-soft); border-radius: 8px; display: none;
+    }
+    .trf-search-hit {
+      display: block; width: 100%; text-align: left; padding: 8px 10px;
+      border: 0; border-bottom: 1px solid var(--border-soft);
+      background: transparent; color: var(--text-bright); cursor: pointer; font-size: 12px; font-weight: 650;
+    }
+    .trf-search-hit:hover { background: rgba(150,0,241,0.1); color: var(--gold-metallic); }
+    .trf-top10-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .trf-top10-chip {
+      border: 1px solid var(--border-soft); background: rgba(0,0,0,0.16);
+      color: var(--text-bright); font-size: 11px; font-weight: 700;
+      padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .trf-top10-chip:hover { border-color: var(--gold-metallic); color: var(--gold-metallic); }
     .step-question-text { font-size: 18px; font-weight: 800; color: var(--text-bright); margin-bottom: 14px; line-height: 1.35; }
 
     .scenario-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
@@ -1697,6 +1744,7 @@
             <span class="be-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="before-escalating-body policy-body" id="policy-body">
+            <div id="policy-section-chips" class="atlas-section-chips" style="display:none;"></div>
             <div id="topic-policy-text" style="white-space:pre-line; line-height:1.7; margin:0; font-size:13px; font-weight:700; color:var(--text-bright);">Follow standard verification rules.</div>
           </div>
         </div>
@@ -1709,7 +1757,8 @@
             <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
               <button type="button" class="btn-copy" style="padding:3px 8px; font-size:9.5px;" onclick="event.stopPropagation(); window.copyBeforeEscalatingTemplate()">Copy Checklist</button>
             </div>
-            <pre id="before-escalating-text" style="white-space:pre-wrap; font-family:'Source Sans 3',sans-serif; font-size:13px; font-weight:700; line-height:1.7; margin:0; color:var(--text-bright);"></pre>
+            <div id="before-escalating-section-chips" class="atlas-section-chips" style="display:none;"></div>
+            <div id="before-escalating-text" style="white-space:pre-wrap; font-family:'Source Sans 3',sans-serif; font-size:13px; font-weight:700; line-height:1.7; margin:0; color:var(--text-bright);"></div>
           </div>
         </div>
         <!-- Unique Transfers SLA browser (pinned Topic 00) -->
@@ -1717,6 +1766,15 @@
           <div class="section-card" style="overflow:visible;">
             <div class="section-header purple">📊 Transfers SLA Browser</div>
             <div class="section-body">
+              <div style="margin-bottom:12px;">
+                <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">Search situations</label>
+                <input id="trf-keyword-search" class="sidebar-search" type="search" placeholder="Keyword: refund, stuck, fraud, phone…" style="margin:0; width:100%; font-weight:700;" oninput="window.onTransfersKeywordSearch()" autocomplete="off" />
+                <div id="trf-search-hits"></div>
+              </div>
+              <div style="margin-bottom:12px;">
+                <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">Top situations</label>
+                <div id="trf-top10-row" class="trf-top10-row"></div>
+              </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
                 <div>
                   <label style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; display:block; margin-bottom:4px;">1. Category / Topic</label>
@@ -2668,7 +2726,7 @@
     "due_date": "DUE DATE PREFERENCE (KB + SLA DOC)\nFCR: No manual due-date change/postponement; no extra/late fees; Due Date Preference in-app when available.\nTech escalate (Ticket Escalated → Tech Support) by scenario:\n• Banner not showing (eligible) → General inquiries · 5 Days\n• Preference not saved / Profile empty → Preference not saved · 4 Days\n• Wrong due date on new order / still applied after opt-out → Wrong due date on new order · 7 Days\n• Lock/opt-out issues → Opt-out or lock issue · 5 Days\n• Preference disappeared → Preference not saved · 4 Days\n• Duplicate conflicting states → Preference not saved · 5 Days\n• Missing email/SMS → Missing email or SMS · 4 Days\n• CS Hub/app mismatch → Preference not saved · 10 Days\nAlways attach app Profile + CS Hub preference screenshots before escalating.",
     "tamara_health": "STRICT NON-DISCLOSURE: Never disclose internal approval scoring, risk algorithms, or qualification formulas. Coach only on the 3 pillars.",
     "change_email": "VERIFICATION REQUIREMENT: Update only after validating mandatory security questions. Ensure no active account collisions exist with the new email.",
-    "change_phone": "CHANGE PHONE NUMBER — MANDATORY FLOW\nA) Change Phone Number Request\n1) Confirm if customer has an order in the last 6 months OR any payment trial.\n • YES → Confirm order/payment info → send OTP and change the number.\n If OTP/confirm fails → advise number cannot be changed, OR confirm the info over email (required because there is order/payment activity in the last 6 months).\n • NO → Ask Postpaid vs Prepaid for the new number.\n – Postpaid (UAE): email asking for ID photo + exact signed telecom contract under customer name (exact contract — NOT a paid-bill app screenshot). Macro: Phone No. archiving - Ask for evidence.\n – Postpaid (KSA): same as UAE PLUS Tawakkalna/Absher screenshot linking the new number to the National ID. Macro: Phone No. archiving - Ask for evidence.\n – Prepaid (UAE): email asking for ID photo + telecom-app screenshot showing new number + name (no contract required). Macro: Phone No. archiving - Ask for evidence.\n – Prepaid (KSA): same as UAE PLUS Tawakkalna/Absher screenshot linking the new number to the National ID. Macro: Phone No. archiving - Ask for evidence.\nB) Recycled mobile line → keep Phone Archiving path (do not use standard change flow).\n\nBefore any evidence/confirmation email resolution: confirm if response is right away or needs a call back. Right away (and call back for now): after confirmation/evidence → OTP → screenshot to Salesforce → change number from Change tab on CS Panel.\n\nSYSTEM ACTION — OTP ATTACHMENT (MANDATORY):\nWhenever an OTP is sent to complete a phone change, screenshot the OTP/code confirmation and attach it to the Salesforce case before changing the number. Required in BOTH cases:\n• Order / payment trial within the last 6 months (live OTP path), AND\n• Customer returned the evidence / confirmation email with the requested info (Postpaid / Prepaid / email-confirm paths).",
+    "change_phone": "=== MUST DO ===\nFollow Change Phone Number Request flow in Work Flow (activity → OTP or evidence path).\n[KSA-ONLY] Postpaid/Prepaid evidence always includes Tawakkalna/Absher linking new number to National ID.\n[UAE-ONLY] Postpaid/Prepaid evidence: National ID + telecom proof only (no national-app verification).\n\n=== ASK ===\n• Is there an order or payment trial in the last 6 months?\n• New number: Postpaid or Prepaid?\n[KSA-ONLY] • Tawakkalna/Absher screenshot ready?\n[UAE-ONLY] • Clear ID + telecom contract/app screenshot ready?\n\n=== DO NOT ===\n• Do not skip ownership proofs on evidence paths.\n[UAE-ONLY] • Do not ask for Absher/Tawakkalna.\n• Do not use Working status when customer already sent required info and case is FCR-closed.",
     "delete_account": "DELETE ACCOUNT — POLICY ALIGNED\nIssue type: Account > Update Account > Delete account\n1) Confirm account has ZERO pending dues, ZERO active orders, and ZERO wallet balance.\n2) If any balance/orders remain → cannot delete until settled (FCR / Closed).\n3) If clear → guide self-serve deletion:\n • Tamara App → More → Edit → scroll → Delete Account → Confirm\n • OR Tamara Website → Settings → Delete Account → Confirm\n • OTP is sent to the registered phone to confirm.\n4) Macro: Delete Tamara account.\n5) Warn: deletion is permanent — account cannot be reactivated later.\nDo NOT use Due Date Preference SLA or any external document links on this topic.",
     "reactivate_account": "REACTIVATE ACCOUNT — POLICY ALIGNED\nIssue type: Account > Update Account > Reactivate account\nIdentify WHY the account is inactive before choosing a path:\n• Deleted by customer → cannot reactivate; customer may create a NEW account (same phone OK). History does not carry over. Macro: Deleted By User.\n• Suspended with pending dues → settle dues first; retry purchases after ~3 months. Macro: Suspended account - Pending dues.\n• Suspended for historic late repayments (dues cleared) → repayments allowed; new purchases after ~3 months. Macro: Suspended account - payment history.\n• Same National ID already on another ACTIVE Tamara account → cannot reactivate this one; use the other account. Macro: Blacklisted - ID used on 2 accounts.\n• Security / fraud hold needing investigation → escalate Trust & Safety (SLA 5 calendar days). Macro: Ticket Escalated.\nDo NOT use Due Date Preference SLA or any external document links on this topic.",
     "contact_merchant": "OPERATIONAL BOUNDARY: Consumer front-line agents must NOT resolve portal, settlement, or store integration issues for merchants directly. Merchants calling Customer Care must be guided to contact Partner Care via email (Partner.care@tamara.co) or directly through their Tamara Partner Portal / Partner App in-app support chat.",
@@ -2676,7 +2734,7 @@
     "merchant_fraud": "MERCHANT FRAUD — NO TRUST & SAFETY ESCALATION\nFor ALL situations (non-fulfillment, misleading merchant, unreachable merchant, extra fees, or item/delivery issues): do NOT escalate to Trust & Safety.\nAdvise the claim process only:\n1) Customer contacts the merchant.\n2) Wait 72 hours after that contact.\n3) If still unresolved → raise a claim through the Tamara app.\nExtra Fees: claim the EXTRA amount only + attach receipt.\nMacros: Merchant fraud - Order related / Raise a claim via the app.\nStatus: Closed (FCR guidance).",
     "postpone_dues": "MANDATORY POLICY & COMPLIANCE GUARDRAIL:\n• Step 1 — No Manual Postponement: Tamara does NOT manually postpone or reschedule installment due dates for customers.\n• Step 2 — Reassure on Fees: Inform the customer clearly that there are NO extra or late fees applied on overdue installments.\n• Step 3 — Impact & Due Date Preference Feature: Explain that keeping an unpaid balance affects their account eligibility/limit until settled, and direct them to use the in-app Due Date Preference feature (once announced/available on their profile) if they wish to customize future billing schedules.",
     "shariah": "COMPLIANCE PRINCIPLE: Tamara operates via Shariah-certified Murabaha (commodity sales) with fixed, transparent fee margins and no compounding interest.",
-    "nid_fraud": "ANTI-PHISHING EMBARGO: Never reveal account holder names, phone numbers, or order info until the customer uploads a clear National ID snippet.",
+    "nid_fraud": "=== MUST DO ===\nAnti-phishing: never reveal account holder names/phones/orders until ownership verified.\n[KSA-ONLY] Bureau path uses SIMAH where applicable.\n[UAE-ONLY] Bureau path uses AECB where applicable (not SIMAH).\n\n=== ASK ===\n• How was the National ID discrepancy discovered?\n• Clear National ID photo/snippet uploaded?\n• Does caller recognize First Name + last 4 of phone on file?\n\n=== DO NOT ===\n• Do not share PII from the other identity.\n• Do not skip Mandatory Fraud Questions when fraud is suspected.",
     "credit_bureau": "REPORTING CYCLE: SIMAH/bureau reporting updates on scheduled weekly batch cycles. Allow 5 business days after full settlement.",
     "murabha_bnpl_plus": "BNPL+ (Pay by Finance / Murabaha) — PRODUCT POLICY (not refunds)\nHow it works, eligibility, Halal/Murabaha, plans, repayment, ES how-to.\nRefund/cancel fee matrix → open Refunds and Cancellations.\nNEW CLAIM POLICY (mandatory): Before raising ANY claim, the customer must contact the merchant and wait 72 hours. Do not create/raise a claim until the 72-hour wait after merchant contact is met (unless a separate critical exception is explicitly documented).",
     "cant_see_six": "TIER & STORE AUDIT: Check if merchant enabled extended plans (Si6, Si9, Si12) and whether basket value meets tenure thresholds.",
@@ -2698,14 +2756,14 @@
     "unrecorded_charges": "UNRECORDED CHARGES & PAYMENT TECHNICAL ISSUES: When a customer reports a deduction that is not showing, check CS Panel: If payment reflected -> Reassure customer and explain payment allocation. If payment NOT reflected -> Check attempt status in CS Panel/gateway: If 'Captured' -> Collect bank statement with RRN/Auth code and escalate directly to Tech Support (SLA: 5 Days, Macro: Ticket Escalated, Status: Working). If 'Declined' -> Tamara did not capture funds; explain temporary bank pre-authorization hold releasing in 5-14 business days.",
     "voided_payment": "HOLD CLEARANCE: Uncaptured pre-authorization holds drop off within 5 to 14 business days depending on issuing bank.",
     "promo_cashback": "WALLET REWARDS: Pay In Full cashback rewards credit to Tamara Wallet within 14 business days post-delivery.",
-    "refunds_cancellations": "REFUNDS AND CANCELLATIONS — ONE DESK (5 buckets)\n1) How to return / policy / successful 2) Fees/cool-off/partial/ES 3) Incorrect amount 4) Timeline/late/Tech/blocked 5) Farah/other/product redirect\n1) Pick the exact scenario below (do not mix product policy here).\n2) Fee/cool-off answers: ask BNPL vs BNPL+ first (Murabaha/Service Fee = BNPL+ only).\n3) Cool-off = 14 days from order approval. CPF refundable only on FULL cancel within cool-off; never on partial.\n4) Incorrect amount: policy fees vs merchant wrong amount (contact merchant + 72h then claim) vs Tamara-side wrong → Tech.\n5) Ops escalate: Ticket Escalated + Transfers SLA.\nNEW CLAIM POLICY (mandatory): Before raising ANY claim, the customer must contact the merchant and wait 72 hours. Do not create/raise a claim until the 72-hour wait after merchant contact is met (unless a separate critical exception is explicitly documented).\n\nFARAH REFUND POLICY (Refunds system steps + Farah discount macro):\n• Farah is an instant checkout discount on the order total — NOT a cash refund by itself.\n• Full refund/cancel: remove Farah prepaid/discount logic per CS Hub Farah prepaid checks (Step: Is there a Farah prepaid amount? → then wallet prepaid → refunded/pending).\n• Partial refund/cancel: customer RETAINS the Farah deal discount; refund is calculated on what was actually paid (not as if discount were cash).\n• Macro: Farah discount - Partial refund\n• Do not promise cash refund of the Farah discount itself.\nNEW CLAIM POLICY: Before raising ANY claim, customer must contact the merchant and wait 72 hours.",
+    "refunds_cancellations": "=== MUST DO ===\nPick the correct bucket first (How-to / Fees / Incorrect / Timeline / Other).\nFee answers: confirm BNPL vs BNPL+ before quoting fees.\n\n=== ASK ===\n• Full vs partial cancel? Within 14-day cool-off?\n• Is wrong amount policy fee vs merchant vs Tamara-side?\n\n=== DO NOT ===\n• Do not mix product policy with operational Tech escalations.\n• Do not create claims without 72h merchant contact rule.",
     "smart_membership": "BENEFIT RECAP: 19 AED/month (UAE), fee waivers on eligible plans, 1% cashback up to 250 AED/mo, unified statements.",
     "tamara_card": "CARD DISPUTES: Virtual/physical card declines require POS gateway log inspection by Tamara Card Ops.",
     "lavender_membership": "FREE MEMBERSHIP (LAVENDER) — UAE\nIMPORTANT: Tier may not be live; thresholds/cashback subject to change.\nWhat: 1% cashback (cap 250 AED/cycle) after AED 1,200+ monthly spend (BNPL/PNM/PIF/BNPL+). Not stackable with Smart.\nQualify / disqualify / refunds / CS Hub Subscription checks / Support scenarios as in policy.\nEscalate Tech Support 5 BD when: status not activating despite criteria; cashback missing/incorrect; unexpected revoke; tracker stuck; benefit period wrong.\nIssue type: Smart Membership > Free Tier > Lavender.",
     "revoke_id": "DATA RECALIBRATION: Compare customer ID snippet against CS Hub for OCR/spelling typos or legal name changes. Escalate to Tech Support.",
-    "phone_archiving": "PHONE NUMBER ARCHIVING — OWNERSHIP PROOF GATE\nInvestigation path (not info-only):\n1) If proofs are missing/incomplete → ask for evidence (macro: Phone No. archiving - Ask for evidence).\n2) If proofs are complete and telecom first-service date is AFTER account creation → escalate (Ticket Escalated).\nRequired proofs:\n• UAE: National ID + telecom service/purchase contract (first-service date AFTER account creation).\n• KSA: National ID + telecom contract + Tawakkalna/Absher screenshot linking the number to the National ID.\nDo NOT escalate until the country-required proofs are received and validated.",
-    "unregistered_dues": "PROBE LOCATION FIRST: Determine if unauthorized dues reside under customer's National ID (National ID Fraud) or are linked to a recycled mobile number (Phone Number Archiving). If account is recognized, enforce full 4-point verification before disclosing details.",
-    "dispute": "CLAIMS NAVIGATION (guided)\nA) Raise claim: 72h gate → Order STATUS → ISSUE → Merchant TIER → Buyer Protection → CS Hub Raise Claim\nB) SLA inquiry: Tier → BP → Comms/Action SLA (never tell Action SLA to customer)\nC) Resolution outcomes\nD) Cancel claim\nE) Stuck Approved/Authorized: Status → Issue (72h+ OR merchant cannot locate) → Exception List → Time-sensitive (flight/hotel 30m, consumable 3h, else 72h) → Evidence → cancel only if validated\n\nSTUCK APPROVED (KB)\n• Issue if Approved >72h OR merchant cannot locate (any date)\n• Exception List merchants auto-expire — do NOT cancel manually\n• Evidence: merchant chat screenshot required before cancel\n• Validate evidence + SLA + fraud flags before cancel/refund\n\nCASE STATUS: claim raised / Tier+BP guidance → Closed; handoff to Dispute/Tech/T&S → Working\nROUTING: order claims/BP/SLA → Dispute; tech ops → Tech; security fraud → T&S\nMacros: External Dispute - First Interaction; Stuck Approved Order; Dispute Rejected - No Refund",
+    "phone_archiving": "=== MUST DO ===\nOwnership proof gate before escalate.\n[KSA-ONLY] Required: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher.\n[UAE-ONLY] Required: National ID + telecom contract (first-service AFTER account creation).\n\n=== ASK ===\n• Have all country-required proofs been provided?\n• Is telecom first-service date AFTER account creation?\n\n=== DO NOT ===\n• Do not escalate until country-required proofs are received and validated.\n[UAE-ONLY] • Do not request Absher/Tawakkalna.",
+    "unregistered_dues": "=== MUST DO ===\nProbe location first: dues under National ID → NID Fraud path; dues on recycled mobile → Phone Archiving path.\n[KSA-ONLY] Archiving proofs include Tawakkalna/Absher.\n[UAE-ONLY] Archiving proofs are ID + telecom only.\n\n=== ASK ===\n• Where do pending dues sit in CS Hub (NID vs phone)?\n• Rare case: can customer prove ownership of the line?\n\n=== DO NOT ===\n• Do not paste Manual Phone Number Change investigation trees into this topic.\n[UAE-ONLY] • Do not ask for Absher/Tawakkalna.",
+    "dispute": "=== MUST DO ===\nRaise claim only after 72h merchant contact (unless critical exception).\nPath: 72h → Order Status → Issue → Merchant Tier → Buyer Protection → Raise Claim.\n\n=== ASK ===\n• Did customer contact merchant and wait 72h?\n• Order status / claim reason / merchant tier / BP eligibility?\n\n=== DO NOT ===\n• Do not raise a claim before the 72h gate.\n• Never tell Action SLA to the customer.",
     "open_banking": "OPEN BANKING UAE: Seamless direct debit setup via Central Bank-regulated Open Banking. Guides users to link their bank accounts for automated repayments. Do not collect bank credentials over the phone.",
     "tamaras_wallet": "TAMARA WALLET: Wallet balances come from cashback campaigns (Farah/PIF) or BPP goodwill refunds. Wallet funds can be used for order checkout; withdrawable funds can be paid out to registered IBAN.",
     "collection_process": "COLLECTIONS PROCESS: Automated payment reminders and collections notices trigger based on overdue days. Promise to Pay (PTP) can be registered to temporarily pause outbound reminder calls.",
@@ -2717,7 +2775,7 @@
     "compensation_policy": "CUSTOMER COMPENSATION POLICY: Compensation vouchers or wallet goodwill are issued exclusively for confirmed Tamara system errors or SLA breaches. Merchant stock issues are ineligible.",
     "aecb_support": "MANDATORY POLICY (UAE AECB - Al Etihad Credit Bureau): AECB records update on scheduled weekly batch cycles (allow up to 5–7 business days after full settlement). Never disclose internal credit scoring formulas. If a customer disputes an unrecognized AECB record under their Emirates ID, verify identity and collect ID + AECB report snippet before escalating to Trust & Safety / Credit Bureau Operations.",
     "deceased_customer": "MANDATORY COMPASSIONATE POLICY (DECEASED CUSTOMER):\n• Step 1 — Immediate Collections Freeze: Express sincere condolences and immediately freeze all outbound collection calls and SMS reminders in CS Hub.\n• Step 2 — Mandatory Documents Required: Request (1) Official Death Certificate, (2) Deceased Customer's National ID / Iqama / Emirates ID copy, and (3) Reporter / Next-of-Kin ID & Family Relationship / Inheritance Proof.\n• Step 3 — Routing & SLA: Never demand immediate repayment from grieving family members. Escalate complete documentation to Legal & Compliance (SLA: 2 Business Days | Issue Type: Other > Vulnerable Customer > Deceased Customer Case).",
-    "transfers_sla": "TRANSFERS SLA — ONLY AUTHORITY FOR ESCALATION SLA\n1) Pick Category → Situation.\n2) For claim timing: choose Claims SLA → Merchant Tier → Buyer Protection → Comms/Action SLA.\n3) Never communicate Action SLA to the customer.\n4) SOP / Before Escalating never override Transfers SLA.\n",
+    "transfers_sla": "=== MUST DO ===\nTransfers SLA is the only authority for escalation SLA/team/status.\nUse Top situations or Search first; otherwise Category → Situation.\n\n=== ASK ===\n• What is the exact customer situation / category?\n• For claims timing: Tier + Buyer Protection before quoting Comms SLA.\n\n=== DO NOT ===\n• Never tell the customer the Action SLA.\n• Do not let SOP/Before Escalating override Transfers SLA.",
     "pre_approved_amount": "PRE-APPROVED AMOUNT / PRE-CHECK\n1) Always start by selecting the Pre-Approval / Pre-Check STATUS from CS Hub + app.\n2) Care cannot override Tamara risk engine eligibility.\n3) Do NOT say: rejected/declined (for false eligibility), system error, dispute decision, risk model details, merchant bug, or promise immediate availability.\n4) Issue Type (CX): Order > Placing an Order > Maximum/minimum purchase limit (or Can't see Tamara when display issue).\n5) Escalations → Tech Support, SLA 7 business days, Macro Ticket Escalated.",
     "about_tamara_general": "TRANSFERS SLA AUTHORITY\n• Team: Tech Support\n• SLA: 3 business days / 5 business days for app issues\n• Sheet row: 5\n• Source: https://docs.google.com/spreadsheets/d/1uChI9CY4xi_vMw0P8mDYXeLkHNY2-R4OZ9gpNnbm87c/edit?gid=0#gid=0",
     "feedback_jailbroken": "TRANSFERS SLA AUTHORITY\n• Team: Tech Support\n• SLA: 5 business days\n• Sheet row: 6\n• Source: https://docs.google.com/spreadsheets/d/1uChI9CY4xi_vMw0P8mDYXeLkHNY2-R4OZ9gpNnbm87c/edit?gid=0#gid=0",
@@ -3414,8 +3472,8 @@
             "text_ksa": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)"
           }
         ],
-        "prompt_uae": "Step — Investigation (UAE): Has the customer already provided National ID + telecom contract (first-service date AFTER account creation), ready to escalate? (Do NOT require Tawakkalna/Absher for UAE.)",
-        "prompt_ksa": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
+        "prompt_uae": "[UAE-ONLY] Step — Investigation (UAE): Has the customer already provided all 2 ownership proofs (National ID, telecom contract with first-service date AFTER account creation), ready to escalate?",
+        "prompt_ksa": "[KSA-ONLY] Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
       },
       "step_unreg_recognized_account": {
         "prompt": "Step 3 (Recognized Account): Did the customer correctly answer all 4 primary verification questions (Full Name, Phone, Email, DOB & Last 4 of ID)?",
@@ -3587,8 +3645,8 @@
             "text_ksa": "Prepaid — requires ID photo + telecom-app screenshot + Tawakkalna/Absher"
           }
         ],
-        "prompt_uae": "Step 3 (No order / payment trial in last 6 months): Does the customer need the number changed to a Postpaid or Prepaid line? (UAE — do NOT require Tawakkalna/Absher.)",
-        "prompt_ksa": "Step 3 (No order / payment trial in last 6 months): Does the customer need the number changed to a Postpaid or Prepaid line? (KSA — always request Tawakkalna/Absher with evidence.)"
+        "prompt_uae": "[UAE-ONLY] Step 3 (No order / payment trial in last 6 months): Does the customer need the number changed to a Postpaid or Prepaid line? (KSA — always request with evidence.)",
+        "prompt_ksa": "[KSA-ONLY] Step 3 (No order / payment trial in last 6 months): Does the customer need the number changed to a Postpaid or Prepaid line? (KSA — always request Tawakkalna/Absher with evidence.)"
       },
       "step_phn_email_timing": {
         "prompt": "Step 5 (Email confirmation path): Before sending the email: will the agent receive the customer response / confirmation right away on this contact, or does it require a call back?",
@@ -3647,8 +3705,8 @@
             "text_ksa": "NO — documents missing/incomplete (incl. Tawakkalna/Absher) OR telecom contract predates account creation (ask for evidence)"
           }
         ],
-        "prompt_uae": "Step — Investigation (UAE): Has the customer already provided National ID + telecom contract (first-service date AFTER account creation), ready to escalate? (Do NOT require Tawakkalna/Absher for UAE.)",
-        "prompt_ksa": "Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
+        "prompt_uae": "[UAE-ONLY] Step — Investigation (UAE): Has the customer already provided all 2 ownership proofs (National ID, telecom contract with first-service date AFTER account creation), ready to escalate?",
+        "prompt_ksa": "[KSA-ONLY] Step — Investigation (KSA): Has the customer already provided all 3 ownership proofs (National ID, telecom contract with first-service date AFTER account creation, Tawakkalna/Absher), ready to escalate?"
       }
     },
     "due_date": {
@@ -3981,7 +4039,9 @@
             "text": "NO: Customer does NOT recognize the phone number (Potential Fraud)",
             "next": "NID_SIMAH_UNKNOWN"
           }
-        ]
+        ],
+        "prompt_ksa": "[KSA-ONLY] Step 2: In the SIMAH bureau record, does the customer recognize the phone number?",
+        "prompt_uae": "[UAE-ONLY] Step 2: In the AECB bureau record, does the customer recognize the phone number?"
       }
     },
     "credit_bureau": {
@@ -4432,27 +4492,27 @@
     },
     "refunds_cancellations": {
       "step1": {
-        "prompt": "Refunds and Cancellations — pick the bucket first (then the exact scenario):",
+        "prompt": "Refunds — pick the bucket (If unsure → How to return / policy / successful):",
         "options": [
           {
-            "text": "1. How to return / policy / successful within SLA",
+            "text": "1. How to return / successful  ★ If unsure, pick this",
             "next": "step_bucket_howto"
           },
           {
-            "text": "2. Fees / cool-off / partial / early settlement",
+            "text": "2. Fees / cool-off / partial / ES",
             "next": "step_bucket_fees"
           },
           {
-            "text": "3. Incorrect refund amount (policy vs merchant vs Tech)",
+            "text": "3. Incorrect refund amount",
             "next": "step_incorrect"
           },
           {
-            "text": "4. Timeline / late / Tech / blocked / merchant cancel",
+            "text": "4. Timeline / late / Tech / blocked",
             "next": "step_bucket_ops"
           },
           {
-            "text": "5. Farah / PNM-Lavender-Deals / BNPL or BNPL+ product redirect",
-            "next": "step_bucket_other"
+            "text": "Rare cases…",
+            "next": "step_refund_rare"
           }
         ]
       },
@@ -4836,6 +4896,19 @@
             "next": "RF_TO_BNPLP_PRODUCT"
           }
         ]
+      },
+      "step_refund_rare": {
+        "prompt": "Rare / redirect cases — pick only if it clearly matches:",
+        "options": [
+          {
+            "text": "Farah / product redirect (rare)",
+            "next": "step_bucket_other"
+          },
+          {
+            "text": "Back to main Refund buckets",
+            "next": "step1"
+          }
+        ]
       }
     },
     "smart_membership": {
@@ -5009,27 +5082,27 @@
     },
     "dispute": {
       "step1": {
-        "prompt": "Claims navigation — select the path (every raise-claim path must confirm Status → Issue → Tier → BP):",
+        "prompt": "Claims — pick the path (If unsure → Raise / Create a Claim):",
         "options": [
           {
-            "text": "A. Raise / Create a Claim (72h gate → Status → Issue → Merchant Tier → Buyer Protection)",
+            "text": "A. Raise / Create a Claim  ★ If unsure, pick this",
             "next": "step_claim_72h"
           },
           {
-            "text": "B. Claim SLA Inquiry (Merchant Tier → Buyer Protection → Comms/Action SLA)",
+            "text": "B. Claim SLA Inquiry",
             "next": "step_dispute_sla_tier"
           },
           {
-            "text": "C. Claim Resolution & Final Outcome (Accept / Reject)",
+            "text": "C. Claim Resolution (Accept / Reject)",
             "next": "step_dispute_resolution"
           },
           {
-            "text": "D. Cancel an existing Claim / Dispute",
+            "text": "D. Cancel existing Claim",
             "next": "CLAIM_CANCEL_BY_CUST"
           },
           {
-            "text": "E. Stuck Approved / Authorized Order (exception list + time-sensitive rules)",
-            "next": "step_stuck_confirm_status"
+            "text": "Rare cases…",
+            "next": "step_dispute_rare"
           }
         ]
       },
@@ -5315,6 +5388,19 @@
             "next": "CLAIM_STUCK_NEED_EVIDENCE"
           }
         ]
+      },
+      "step_dispute_rare": {
+        "prompt": "Rare cases — pick only if it clearly matches:",
+        "options": [
+          {
+            "text": "Stuck Approved / Authorized (rare)",
+            "next": "step_stuck_confirm_status"
+          },
+          {
+            "text": "Back to main Claims paths",
+            "next": "step1"
+          }
+        ]
       }
     },
     "open_banking": {
@@ -5555,55 +5641,81 @@
     },
     "transfers_sla": {
       "step1": {
-        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (Claims = normal SLA or fraud):",
+        "prompt": "Transfers SLA — start here: pick a Top situation, or browse all categories. (You can also use Search in the Transfers panel.)",
         "options": [
           {
-            "text": "Claims",
-            "next": "step_trf_CLAIMS_ROUTE"
+            "text": "TOP: Refunds and Cancellations — Refunds and Cancellations > Wallet refund",
+            "next": "TRF_TOP::TRF_18_1",
+            "_transfersTopId": "TRF_18_1",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Refunds and Cancellations > Wallet refund"
           },
           {
-            "text": "Account (13)",
-            "next": "step_trf_ACCOUNT"
+            "text": "TOP: Claims — Claims Fraud Flags",
+            "next": "TRF_TOP::TRF_34_1",
+            "_transfersTopId": "TRF_34_1",
+            "_transfersCategory": "Claims",
+            "_transfersSituation": "Claims Fraud Flags"
           },
           {
-            "text": "Due Date Preference (5)",
-            "next": "step_trf_DUE_DATE_PREFERENCE"
+            "text": "TOP: Order — Order > Placing an Order > Cannot see order (stuck order)",
+            "next": "TRF_TOP::TRF_14_1",
+            "_transfersTopId": "TRF_14_1",
+            "_transfersCategory": "Order",
+            "_transfersSituation": "Order > Placing an Order > Cannot see order (stuck order)"
           },
           {
-            "text": "Legal and Government (4)",
-            "next": "step_trf_LEGAL_AND_GOVERNMENT"
+            "text": "TOP: Payment — Complaints related to paying using wallet credit",
+            "next": "TRF_TOP::TRF_11_6",
+            "_transfersTopId": "TRF_11_6",
+            "_transfersCategory": "Payment",
+            "_transfersSituation": "Complaints related to paying using wallet credit"
           },
           {
-            "text": "Manager Escalation (2)",
-            "next": "step_trf_MANAGER_ESCALATION"
+            "text": "TOP: Payment — Wallet amount issue",
+            "next": "TRF_TOP::TRF_11_11",
+            "_transfersTopId": "TRF_11_11",
+            "_transfersCategory": "Payment",
+            "_transfersSituation": "Wallet amount issue"
           },
           {
-            "text": "Order (6)",
-            "next": "step_trf_ORDER"
+            "text": "TOP: Refunds and Cancellations — Incorrect refund amount.",
+            "next": "TRF_TOP::TRF_7_2",
+            "_transfersTopId": "TRF_7_2",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Incorrect refund amount."
           },
           {
-            "text": "Other (6)",
-            "next": "step_trf_OTHER"
+            "text": "TOP: Refunds and Cancellations — Loan is not matching the order status (Verify the order and loan status on CS Hub. If t",
+            "next": "TRF_TOP::TRF_7_3",
+            "_transfersTopId": "TRF_7_3",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed)."
           },
           {
-            "text": "Payment (20)",
-            "next": "step_trf_PAYMENT"
+            "text": "TOP: Refunds and Cancellations — Refund has not been triggered.",
+            "next": "TRF_TOP::TRF_7_1",
+            "_transfersTopId": "TRF_7_1",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Refund has not been triggered."
           },
           {
-            "text": "Promotions & Cashback (3)",
-            "next": "step_trf_PROMOTIONS_CASHBACK"
+            "text": "TOP: Refunds and Cancellations — Refunds and Cancellations > Incorrect refund amount",
+            "next": "TRF_TOP::TRF_15_1",
+            "_transfersTopId": "TRF_15_1",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Refunds and Cancellations > Incorrect refund amount"
           },
           {
-            "text": "Refunds and Cancellations (8)",
-            "next": "step_trf_REFUNDS_AND_CANCELLATIONS"
+            "text": "TOP: Refunds and Cancellations — Refunds and Cancellations > Late Refund > Refund already processed",
+            "next": "TRF_TOP::TRF_20_1",
+            "_transfersTopId": "TRF_20_1",
+            "_transfersCategory": "Refunds and Cancellations",
+            "_transfersSituation": "Refunds and Cancellations > Late Refund > Refund already processed"
           },
           {
-            "text": "Smart (4)",
-            "next": "step_trf_SMART"
-          },
-          {
-            "text": "Smart Membership (1)",
-            "next": "step_trf_SMART_MEMBERSHIP"
+            "text": "Browse all categories…",
+            "next": "step_trf_browse"
           }
         ]
       },
@@ -6059,6 +6171,59 @@
           {
             "text": "No — Buyer Protection Ineligible (❌)",
             "next": "CLAIM_SLA_T3_NO_BP"
+          }
+        ]
+      },
+      "step_trf_browse": {
+        "prompt": "Transfers SLA — SOURCE OF TRUTH. Pick category first, then situation (Claims = normal SLA or fraud):",
+        "options": [
+          {
+            "text": "Claims",
+            "next": "step_trf_CLAIMS_ROUTE"
+          },
+          {
+            "text": "Account (13)",
+            "next": "step_trf_ACCOUNT"
+          },
+          {
+            "text": "Due Date Preference (5)",
+            "next": "step_trf_DUE_DATE_PREFERENCE"
+          },
+          {
+            "text": "Legal and Government (4)",
+            "next": "step_trf_LEGAL_AND_GOVERNMENT"
+          },
+          {
+            "text": "Manager Escalation (2)",
+            "next": "step_trf_MANAGER_ESCALATION"
+          },
+          {
+            "text": "Order (6)",
+            "next": "step_trf_ORDER"
+          },
+          {
+            "text": "Other (6)",
+            "next": "step_trf_OTHER"
+          },
+          {
+            "text": "Payment (20)",
+            "next": "step_trf_PAYMENT"
+          },
+          {
+            "text": "Promotions & Cashback (3)",
+            "next": "step_trf_PROMOTIONS_CASHBACK"
+          },
+          {
+            "text": "Refunds and Cancellations (8)",
+            "next": "step_trf_REFUNDS_AND_CANCELLATIONS"
+          },
+          {
+            "text": "Smart (4)",
+            "next": "step_trf_SMART"
+          },
+          {
+            "text": "Smart Membership (1)",
+            "next": "step_trf_SMART_MEMBERSHIP"
           }
         ]
       }
@@ -16869,295 +17034,295 @@
   "beforeEscalatingTemplates": {
     "contact_merchant": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Contact from Merchant\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Contact from Merchant\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "unregistered_dues": {
       "team": "Trust & Safety / ID verification queue",
-      "template": "BEFORE ESCALATING — Never Registered Having Pending Dues\nEscalate to: Trust & Safety / ID verification queue\n\nRequired info to collect (case comment):\n• Route first: dues under National ID → NID Fraud path; dues on recycled mobile → Phone Archiving path\n• Rare case (old-user dues): clear National ID photo + telecom contract proving phone ownership\n• Caller phone / registered email / last 4 of ID / DOB / nationality / issue summary\n• Mandatory Fraud Questions + NID snippet when fraud suspected\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification\n• Status: Working\n\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; paste checklist; Ticket Escalated.\nDo not paste phone-change investigation trees into this card.\n"
+      "template": "BEFORE ESCALATING — Never Registered Having Pending Dues\nEscalate to: Trust & Safety / ID verification queue\n\n=== COLLECT ===\nRequired info to collect (case comment):\n• Route first: dues under National ID → NID Fraud path; dues on recycled mobile → Phone Archiving path\n• Rare case (old-user dues): clear National ID photo + telecom contract proving phone ownership\n• Caller phone / registered email / last 4 of ID / DOB / nationality / issue summary\n• Mandatory Fraud Questions + NID snippet when fraud suspected\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated\n• Issue type: Account > ID verification\n• Status: Working\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; paste checklist; Ticket Escalated.\nDo not paste phone-change investigation trees into this card.\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety / ID verification queue\n"
     },
     "declined_order": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Declined Order\nEscalate to: Trust & Safety\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Declined Order\nEscalate to: Trust & Safety\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n",
       "_source": "department_escalation_path"
     },
     "cant_see_split_pif": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Can't see split payment options (only PIF)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Can't see split payment options (only PIF)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "purchase_limits": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Maximum / Minimum Purchase Limit\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Merchant name\n• Pre-qual / purchase-limit amount shown in app vs CS Hub\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n• Description: not honored / wrong amount / plan mismatch / status mismatch\n• Macro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\n\nEscalate only after Work Flow checks are done. Do not paste investigation steps here.\n"
+      "template": "BEFORE ESCALATING — Maximum / Minimum Purchase Limit\nEscalate to: Tech Support\n\n=== COLLECT ===\nRequired info to collect (case comment):\n• Customer ID\n• Merchant name\n• Pre-qual / purchase-limit amount shown in app vs CS Hub\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n• Description: not honored / wrong amount / plan mismatch / status mismatch\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\nEscalate only after Work Flow checks are done. Do not paste investigation steps here.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n"
     },
     "change_phone": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired info to collect (case comment):\n• Customer's old number\n• Customer's new number\n• Last 4 digits of the ID\n• Date of birth\n• Nationality\n• Clear National ID / passport photo (as required by Work Flow)\n• Summary of why change is needed\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification (or path from Work Flow)\n• Status: Working\n\nSF hygiene: search open escalations; Account/Contact = registered email; case owner Working; accurate Issue Type.\nDo not paste Work Flow investigation trees into this card.\n"
+      "template": "BEFORE ESCALATING — Change Phone Number\nEscalate to: Trust & Safety\n\n=== COLLECT ===\n• Old number + new number\n• Last 4 of ID, DOB, nationality\n• Clear ID photo\n[KSA-ONLY] • Tawakkalna/Absher linking new number to NID\n[UAE-ONLY] • Telecom contract or app screenshot (no Absher/Tawakkalna)\n• Why change is needed\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification (or Work Flow path)\n• Status: Working\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n"
     },
     "phone_archiving": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Phone Number Archiving\nEscalate to: Trust & Safety\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\n\nRequired Info.:Called from number: [Yes/No] ID screenshot received: [Yes/No]Telecommunication contract received [Yes/No]A screenshot from the Tawakkalna/Absher app showing that the phone number in question is verified under their National ID. [Yes/No]Summary: [Brief case description]\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n\nTopic escalation requirements:\n• Escalate ONLY after ownership proofs validated.\n• KSA docs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher.\n• UAE docs: National ID + telecom contract (first-service AFTER account creation) — no Absher/Tawakkalna.\n• Macro Ticket Escalated; Issue type Account > Registration & Login > Phone number already in use; Working.\n• If proofs missing → Work Flow Ask for evidence (Closed / Pending Customer), not BE tab.\n",
+      "template": "BEFORE ESCALATING — Phone Number Archiving\nEscalate to: Trust & Safety\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nRequired Info.:Called from number: [Yes/No] ID screenshot received: [Yes/No]Telecommunication contract received [Yes/No]A screenshot from the Tawakkalna/Absher app showing that the phone number in question is verified under their National ID. [Yes/No]Summary: [Brief case description]\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\nTopic escalation requirements:\n• Escalate ONLY after ownership proofs validated.\n• KSA docs: National ID + telecom contract (first-service AFTER account creation) + Tawakkalna/Absher.\n• UAE docs: National ID + telecom contract (first-service AFTER account creation) — no Absher/Tawakkalna.\n• Macro Ticket Escalated; Issue type Account > Registration & Login > Phone number already in use; Working.\n• If proofs missing → Work Flow Ask for evidence (Closed / Pending Customer), not BE tab.\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n",
       "_source": "CLEAN + SF path"
     },
     "due_date": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Due Date Preference\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Due Date Preference\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "tamara_health": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Tamara Health\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Tamara Health\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "change_email": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Change Email\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Change Email\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "delete_account": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Delete Account\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Delete Account\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "reactivate_account": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Reactivate Account\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Reactivate Account\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "fraud_ads": {
       "team": "Trust & Safety when escalation required; KB default path is Closed acknowledgement",
-      "template": "BEFORE ESCALATING — Fraudulent / Misleading Ads\nEscalate to: Trust & Safety when escalation required; KB default path is Closed acknowledgement\n\nEscalation path:\n• Capture ad evidence: link/website, WhatsApp/phone, screenshots; merchant/context; customer impact.\n• KB resolve path: Macro Fraud Ads - Acknowledgement; Issue type Other > Fraudulent / Misleading Ads; Closed.\n• Escalation path (hub card): Macro Acknowledgement and Escalation (or Ticket Escalated); Working.\n• Do NOT paste Order Fraud how-to into this template.\n• SF hygiene: Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n• SF hygiene: Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n• SF hygiene: Case Details: you are case owner; Status = Working.\n• SF hygiene: Choose the accurate Issue Type (drives priority).\n• SF hygiene: Case Comments → New: paste this checklist + evidence summary.\n• SF hygiene: Macro: Ticket Escalated. Submit as Working.\n\nEscalation scenarios:\n• Needs Trust & Safety escalation beyond acknowledgement\n Macro: Acknowledgement and Escalation / Ticket Escalated\n Issue type: Other > Fraudulent / Misleading Ads\n Submit as: Working (escalation) / Closed (KB acknowledgement-only)\n\n• Macro: Acknowledgement and Escalation, Fraud Ads - Acknowledgement, Ticket Escalated\n• Issue type: Other > Fraudulent / Misleading Ads\n• Status: Working (escalation) / Closed (KB acknowledgement-only)\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Fraudulent / Misleading Ads\nEscalate to: Trust & Safety when escalation required; KB default path is Closed acknowledgement\n\n=== COLLECT ===\n• Capture ad evidence: link/website, WhatsApp/phone, screenshots; merchant/context; customer impact.\n• KB resolve path:\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro Fraud Ads - Acknowledgement; Issue type Other > Fraudulent / Misleading Ads; Closed.\n• Escalation path (hub card): Macro Acknowledgement and Escalation (or Ticket Escalated); Working.\n• Do NOT paste Order Fraud how-to into this template.\n• SF hygiene: Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n• SF hygiene: Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n• SF hygiene: Case Details: you are case owner; Status = Working.\n• SF hygiene: Choose the accurate Issue Type (drives priority).\n• SF hygiene: Case Comments → New: paste this checklist + evidence summary.\n• SF hygiene: Macro: Ticket Escalated. Submit as Working.\nEscalation scenarios:\n• Needs Trust & Safety escalation beyond acknowledgement\n Macro: Acknowledgement and Escalation / Ticket Escalated\n Issue type: Other > Fraudulent / Misleading Ads\n Submit as: Working (escalation) / Closed (KB acknowledgement-only)\n• Macro: Acknowledgement and Escalation, Fraud Ads - Acknowledgement, Ticket Escalated\n• Issue type: Other > Fraudulent / Misleading Ads\n• Status: Working (escalation) / Closed (KB acknowledgement-only)\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety when escalation required; KB default path is Closed acknowledgement\n",
       "_source": "CLEAN + SF path"
     },
     "merchant_fraud": {
       "team": "None — no escalation (claim guidance only)",
-      "template": "BEFORE ESCALATING — Merchant Fraud\nDO NOT escalate to Trust & Safety.\n\nEscalation path (policy):\n• Advise customer to contact the merchant\n• Wait 72 hours after merchant contact\n• If unresolved → raise a claim in the Tamara app\n• Extra Fees: claim EXTRA amount only + receipt\n• Status: Closed\n",
+      "template": "BEFORE ESCALATING — Merchant Fraud\nEscalate to: None — no escalation (claim guidance only)\n\n=== COLLECT ===\nDO NOT escalate to Trust & Safety.\n• Advise customer to contact the merchant\n• Wait 72 hours after merchant contact\n• If unresolved → raise a claim in the Tamara app\n• Extra Fees: claim EXTRA amount only + receipt\n• Status: Closed\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\n• Macro: Ticket Escalated\n• Status: Working\n\n=== TEAM ===\nEscalate / transfer to: None — no escalation (claim guidance only)\n",
       "_source": "comment policy"
     },
     "postpone_dues": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Postpone Payment + Unable to Pay Pending Dues\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Postpone Payment + Unable to Pay Pending Dues\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "shariah": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Shariah Compliance\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Shariah Compliance\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "nid_fraud": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — National ID Fraud\nEscalate to: Trust & Safety\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.\n\nRequired Info.:Caller phone number (registered number)Last 4 digits of the IDDate of birthNationalitySummary of the issueFull answers to the Fraud QuestionsResolution type [e.g., National ID Fraud > Potential Fraud or National ID Fraud > ID Not Found <Present in SIMAH> or National ID Fraud > Recycled Phone Number ]If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n\nTopic escalation requirements:\n• Primary verification (must answer 2 where applicable): Last 4 of NID; DOB (exact Gregorian/Hijri as per CS Panel — do not use online converters); contact number trying to register / agency contact / registered email (scenario-dependent).\n• Mandatory docs: clear NID photo/snippet; Tamara App error screenshot (registration) or NID shown in account UI (recycled phone).\n• CRITICAL: Do NOT share account details until NID snippet uploaded.\n• Potential fraud → Mandatory Fraud Questions, then escalate (do not resolve).\n• Mandatory Fraud Questions: when/how noticed; KYC codes shared?; suspect access?; lost ID/phone?; shared info with alleged gov/finance actor?; want temporary block?\n• Case comment resolution types e.g. ID Not Found <SIMAH unrecognized phone> | Recycled Phone Number | Potential Fraud.\n• Rare Cases (KB under Manual Phone Number Change block): identity theft/fraud concerns → Ticket Escalated; Account > Account Security > National ID Fraud; Working.\n",
+      "template": "BEFORE ESCALATING — National ID Fraud\nEscalate to: Trust & Safety\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.\nRequired Info.:Caller phone number (registered number)Last 4 digits of the IDDate of birthNationalitySummary of the issueFull answers to the Fraud QuestionsResolution type [e.g., National ID Fraud > Potential Fraud or National ID Fraud > ID Not Found <Present in SIMAH> or National ID Fraud > Recycled Phone Number ]If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\nTopic escalation requirements:\n• Primary verification (must answer 2 where applicable): Last 4 of NID; DOB (exact Gregorian/Hijri as per CS Panel — do not use online converters); contact number trying to register / agency contact / registered email (scenario-dependent).\n• Mandatory docs: clear NID photo/snippet; Tamara App error screenshot (registration) or NID shown in account UI (recycled phone).\n• CRITICAL: Do NOT share account details until NID snippet uploaded.\n• Potential fraud → Mandatory Fraud Questions, then escalate (do not resolve).\n• Mandatory Fraud Questions: when/how noticed; KYC codes shared?; suspect access?; lost ID/phone?; shared info with alleged gov/finance actor?; want temporary block?\n• Case comment resolution types e.g. ID Not Found <SIMAH unrecognized phone> | Recycled Phone Number | Potential Fraud.\n• Rare Cases (KB under Manual Phone Number Change block): identity theft/fraud concerns → Ticket Escalated; Account > Account Security > National ID Fraud; Working.\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n",
       "_source": "CLEAN + SF path"
     },
     "credit_bureau": {
       "team": "Credit - Risk",
-      "template": "BEFORE ESCALATING — Credit Bureau Process & Report (SIMAH / Dispute)\nEscalate to: Credit - Risk\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n"
+      "template": "BEFORE ESCALATING — Credit Bureau Process & Report (SIMAH / Dispute)\nEscalate to: Credit - Risk\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Credit - Risk\n"
     },
     "murabha_bnpl_plus": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — BNPL+ (Pay by Finance)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — BNPL+ (Pay by Finance)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "cant_see_six": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Can't see a specific split payment option (SiX)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Can't see a specific split payment option (SiX)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "cant_see_tamara": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Can't see Tamara as a payment option\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Can't see Tamara as a payment option\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "expired_order": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Cannot see order (expired order)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Cannot see order (expired order)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "stuck_order": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Cannot see order (stuck order)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Cannot see order (stuck order)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "wrong_plan": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Chose the wrong installment plan\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Chose the wrong installment plan\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "no_order_otp": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Didn't receive the order OTP\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Didn't receive the order OTP\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "instore_no_sms": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Instore - did not receive payment link SMS\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Instore - did not receive payment link SMS\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "link_bank": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Link Bank Account\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Link Bank Account\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "order_ivr": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Order verification IVR call\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Order verification IVR call\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "vulnerable_customer": {
       "team": "Special Operations",
-      "template": "BEFORE ESCALATING — Vulnerable Customer\nEscalate to: Special Operations\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.-----------------------------\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information for the escalation, if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Collections - UAE\nSLA: 5 business days\nResponding to the customer: Collections team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
+      "template": "BEFORE ESCALATING — Vulnerable Customer\nEscalate to: Special Operations\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.-----------------------------\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information for the escalation, if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Collections - UAE\nSLA: 5 business days\nResponding to the customer: Collections team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\n\n=== TEAM ===\nEscalate / transfer to: Special Operations\n",
       "_source": "comment 558"
     },
     "autocharge": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Autocharge\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Autocharge\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "payment_methods": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Payment Methods / Declines\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Payment ID\n• Decline response code + response summary (payments dashboard)\n• Exact timestamp of last failed attempt\n• Brief description + what was already tried\n• Screenshots if available\n• Macro: Ticket Escalated\n• Status: Working\n\nEscalate when the decline code requires L2 or retries failed and Work Flow is done.\n"
+      "template": "BEFORE ESCALATING — Payment Methods\nEscalate to: Tech Support\n\n=== COLLECT ===\nRequired info to collect (case comment):\n• Customer ID\n• Payment ID\n• Decline response code + response summary (payments dashboard)\n• Exact timestamp of last failed attempt\n• Brief description + what was already tried\n• Screenshots if available\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated\n• Status: Working\nEscalate when the decline code requires L2 or retries failed and Work Flow is done.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n"
     },
     "unrecognized_charge": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Order Fraud\nEscalate to: Trust & Safety\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\n\nRequired Info.:Registered Phone numberLast 4 digits of the IDDate of birthNationalityBrief Description\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n\nTopic escalation requirements:\n• Confirm charge/order location in CS Hub / payment tab before escalating.\n• If customer does not recognize person / suspected fraud → fraud questionnaire + escalate.\n• Macro Ticket Escalated (or Cannot Remove Card From Another Account when that KB outcome applies).\n• Issue type Payment > Unrecognized charge > Suspected fraud; Working.\n• Education / inactive-order / recognized-person paths stay in Work Flow (Closed).\n",
+      "template": "BEFORE ESCALATING — Unrecognized Charge\nEscalate to: Trust & Safety\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nRequired Info.:Registered Phone numberLast 4 digits of the IDDate of birthNationalityBrief Description\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:PC - L2 - Trust & Safety - KSAPC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\nTopic escalation requirements:\n• Confirm charge/order location in CS Hub / payment tab before escalating.\n• If customer does not recognize person / suspected fraud → fraud questionnaire + escalate.\n• Macro Ticket Escalated (or Cannot Remove Card From Another Account when that KB outcome applies).\n• Issue type Payment > Unrecognized charge > Suspected fraud; Working.\n• Education / inactive-order / recognized-person paths stay in Work Flow (Closed).\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n",
       "_source": "CLEAN + SF path"
     },
     "unrecorded_charges": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Unrecorded Charges / Payment Technical Issues\nEscalate to: Tech Support\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.Required info.:Official Medical Report confirming Total Disability, issued or approved by a legally competent authority (MOH hospital, government medical committee, military hospital, etc.).Relative/Rep valid national ID.IBAN certificate - if a legal representative is reaching out. (Only if there is a refund request)If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Tech Support - KSACC - L2 - Tech Support - UAE\nSLA: 10 business days\nResponding to the customer: Tech support team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
+      "template": "BEFORE ESCALATING — Unrecorded Charges\nEscalate to: Tech Support\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.Required info.:Official Medical Report confirming Total Disability, issued or approved by a legally competent authority (MOH hospital, government medical committee, military hospital, etc.).Relative/Rep valid national ID.IBAN certificate - if a legal representative is reaching out. (Only if there is a refund request)If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Tech Support - KSACC - L2 - Tech Support - UAE\nSLA: 10 business days\nResponding to the customer: Tech support team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "comment 481"
     },
     "voided_payment": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Voided Payment\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Voided Payment\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "promo_cashback": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Promotions & Cashback\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Promotions & Cashback\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "refunds_cancellations": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Refunds and Cancellations\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Refunds and Cancellations\nEscalate to: Tech Support\n\n=== COLLECT ===\n• Order ID + BNPL vs BNPL+\n• Full vs partial + cool-off window\n• Screenshots + amount mismatch detail\n• What was already tried\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\n• Macro: Ticket Escalated (Tech path)\n• Status: Working · SLA per Transfers\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "smart_membership": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Smart Membership\nEscalate to: Tech Support\n\nEscalation path:\nFor all the above cases:1. Gather the following required information before escalating:Customer IDOrder IDs (relevant transactions)Description of the issue (e.g., status not activating, cashback missing, unexpected revocation)Screenshot of the issue (from customer and/or CS Hub)Dates / cycle information2. Escalate the ticket to the L2 Tech Support Team with all gathered information by following the steps inhttps://support.tamara.co/en-US/articles/7e4KES38IOkRfVEnpvxCF1\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
+      "template": "BEFORE ESCALATING — Smart Membership\nEscalate to: Tech Support\n\n=== COLLECT ===\nFor all the above cases:1. Gather the following required information before escalating:Customer IDOrder IDs (relevant transactions)Description of the issue (e.g., status not activating, cashback missing, unexpected revocation)Screenshot of the issue (from customer and/or CS Hub)Dates / cycle information2. Escalate the ticket to the L2 Tech Support Team with all gathered information by following the steps inhttps://support.tamara.co/en-US/articles/7e4KES38IOkRfVEnpvxCF1\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "comment 372"
     },
     "tamara_card": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Tamara Card\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Tamara Card\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "lavender_membership": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Lavender Membership\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Lavender Membership\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "revoke_id": {
       "team": "Tech Support / Trust & Safety per scenario",
-      "template": "BEFORE ESCALATING — Revoke ID Verification\nEscalate to: Tech Support / Trust & Safety per scenario\n\nEscalation path:\n• Scenario A: legitimate owner with incorrect personal info (name/DOB/1–2 ID digits) → clear NID screenshot; compare vs CS Hub; escalate.\n• Macro Ticket Escalated; Issue type Account > ID verification; Working; SLA 7 business days.\n• Scenario B: identity theft/fraud concerns → check ATO/suspicious activity; attach ID + summary; Issue type Account > Account Security > National ID Fraud; Working.\n• SF hygiene: Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n• SF hygiene: Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n• SF hygiene: Case Details: you are case owner; Status = Working.\n• SF hygiene: Choose the accurate Issue Type (drives priority).\n• SF hygiene: Case Comments → New: paste this checklist + evidence summary.\n• SF hygiene: Macro: Ticket Escalated. Submit as Working.\n\nEscalation scenarios:\n• Incorrect personal information on file\n Macro: Ticket Escalated\n Issue type: Account > ID verification\n Submit as: Working\n• Identity theft / fraud concerns\n Macro: Ticket Escalated\n Issue type: Account > Account Security > National ID Fraud\n Submit as: Working\n\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification; Account > Account Security > National ID Fraud (fraud/identity theft scenario)\n• SLA: 7 business days (incorrect personal info scenario)\n• Status: Working\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Revoke ID Verification\nEscalate to: Tech Support / Trust & Safety per scenario\n\n=== COLLECT ===\n• Scenario A: legitimate owner with incorrect personal info (name/DOB/1–2 ID digits) → clear NID screenshot; compare vs CS Hub; escalate.\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro Ticket Escalated; Issue type Account > ID verification; Working; SLA 7 business days.\n• Scenario B: identity theft/fraud concerns → check ATO/suspicious activity; attach ID + summary; Issue type Account > Account Security > National ID Fraud; Working.\n• SF hygiene: Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n• SF hygiene: Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n• SF hygiene: Case Details: you are case owner; Status = Working.\n• SF hygiene: Choose the accurate Issue Type (drives priority).\n• SF hygiene: Case Comments → New: paste this checklist + evidence summary.\n• SF hygiene: Macro: Ticket Escalated. Submit as Working.\nEscalation scenarios:\n• Incorrect personal information on file\n Macro: Ticket Escalated\n Issue type: Account > ID verification\n Submit as: Working\n• Identity theft / fraud concerns\n Macro: Ticket Escalated\n Issue type: Account > Account Security > National ID Fraud\n Submit as: Working\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification; Account > Account Security > National ID Fraud (fraud/identity theft scenario)\n• SLA: 7 business days (incorrect personal info scenario)\n• Status: Working\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support / Trust & Safety per scenario\n",
       "_source": "CLEAN + SF path"
     },
     "dispute": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Claims / Dispute Handling\nEscalate to: Trust & Safety\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information for the escalation, if they are NOT already filled out in the sidebar.Required information:Issue summaryEscalation reasonOrder IDPayment IDAmountDatePhone numberIf you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Tech Support - KSACC - L2 - Tech Support - UAE\nSLA: 3 business days\nResponding to the customer: Tech Support\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
+      "template": "BEFORE ESCALATING — Dispute & Claims Handling\nEscalate to: Trust & Safety\n\n=== COLLECT ===\n• Order ID + claim reason\n• Proof of merchant contact + 72h wait\n• Merchant tier + BP eligibility\n• Screenshots / evidence\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\n• Macro: Ticket Escalated (when escalating)\n• Status: Working\n\n=== TEAM ===\nEscalate / transfer to: Trust & Safety\n",
       "_source": "comment 283"
     },
     "open_banking": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Open Banking (Linking Bank Account)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Open Banking (Linking Bank Account)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "tamaras_wallet": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Tamara's Wallet\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Tamara's Wallet\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "collection_process": {
       "team": "Collections",
-      "template": "BEFORE ESCALATING — Collection Process\nEscalate to: Collections\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Collection Process\nEscalate to: Collections\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Collections\n",
       "_source": "department_escalation_path"
     },
     "manager_escalation": {
       "team": "Manager Escalation",
-      "template": "BEFORE ESCALATING — Manager Escalation Policy\nEscalate to: Manager Escalation\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Manager Escalation Policy\nEscalate to: Manager Escalation\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Manager Escalation\n",
       "_source": "department_escalation_path"
     },
     "profanity_process": {
       "team": "Manager Escalation",
-      "template": "BEFORE ESCALATING — Profanity Process\nEscalate to: Manager Escalation\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Profanity Process\nEscalate to: Manager Escalation\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Manager Escalation\n",
       "_source": "department_escalation_path"
     },
     "payment_link_feature": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Payment Link Feature\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Payment Link Feature\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "customer_processing_fees": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Processing Fees (CPF)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Processing Fees (CPF)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "pay_next_month": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Pay Next Month (PNM)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Pay Next Month (PNM)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "compensation_policy": {
       "team": "Manager Escalation",
-      "template": "BEFORE ESCALATING — Compensation Policy\nEscalate to: Manager Escalation\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Compensation Policy\nEscalate to: Manager Escalation\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Manager Escalation\n",
       "_source": "department_escalation_path"
     },
     "aecb_support": {
       "team": "Government Escalation",
-      "template": "BEFORE ESCALATING — AECB Support (UAE Credit Bureau)\nEscalate to: Government Escalation\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — AECB Support (UAE Credit Bureau)\nEscalate to: Government Escalation\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Government Escalation\n",
       "_source": "department_escalation_path"
     },
     "deceased_customer": {
       "team": "Special Operations",
-      "template": "BEFORE ESCALATING — Deceased Customer\nEscalate to: Special Operations\n\nEscalation path:\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.Required info.:Death Certificate of the deceased account holder, clearly stating the cause of death.only in KSA (UAE death certificates don’t have the death reason)Valid National ID of the reporter.The reporter must provide proof of the relationship (Only if there is a refund request).Certificate of Inheritance (Only if there is a refund request). صك حصر ورثةPower of Attorney (POA) - (Only if there is a refund request). صك وكالة يوضح أن طالب التحويل هو الوكيل الشرعي المخوَّل بإجراء العمليةGuardianship Certificate - (Only if there is a refund request) A legal document issued by the court when the inheritance includes minors, appointing a guardian to manage and protect the minor’s share until they reach legal age. صك الوصايةIBAN certificate - (Only if there is a refund request)If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Tech Support - UAE\nSLA: 10 business days\nResponding to the customer: Tech support team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
+      "template": "BEFORE ESCALATING — Deceased Customer\nEscalate to: Special Operations\n\n=== COLLECT ===\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the\nRequired Information if they are NOT already filled out in the sidebar.Required info.:Death Certificate of the deceased account holder, clearly stating the cause of death.only in KSA (UAE death certificates don’t have the death reason)Valid National ID of the reporter.The reporter must provide proof of the relationship (Only if there is a refund request).Certificate of Inheritance (Only if there is a refund request). صك حصر ورثةPower of Attorney (POA) - (Only if there is a refund request). صك وكالة يوضح أن طالب التحويل هو الوكيل الشرعي المخوَّل بإجراء العمليةGuardianship Certificate - (Only if there is a refund request) A legal document issued by the court when the inheritance includes minors, appointing a guardian to manage and protect the minor’s share until they reach legal age. صك الوصايةIBAN certificate - (Only if there is a refund request)If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Tech Support - UAE\nSLA: 10 business days\nResponding to the customer: Tech support team\nAdd all required answers in the case comment, then escalate with the correct Issue Type /\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro / Status.\n\n=== TEAM ===\nEscalate / transfer to: Special Operations\n",
       "_source": "comment 518"
     },
     "transfers_sla": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Transfers SLA\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Transfers SLA\nEscalate to: Tech Support\n\n=== COLLECT ===\n• Exact Transfers situation selected\n• Required evidence for that situation\n• Team / SLA / Status from Transfers card\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\n• Use the macro shown on the Transfers situation card\n• Status from Transfers card\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "pre_approved_amount": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Pre-Approved Amount\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Merchant + pre-approved / requested amount\n• Pre-qual validity / timer status\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n• Macro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\n"
+      "template": "BEFORE ESCALATING — Pre-Approved Amount\nEscalate to: Tech Support\n\n=== COLLECT ===\nRequired info to collect (case comment):\n• Customer ID\n• Merchant + pre-approved / requested amount\n• Pre-qual validity / timer status\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n"
     },
     "about_tamara_general": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — About Tamara (General) — App Issues\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — About Tamara (General) — App Issues\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "feedback_jailbroken": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Feedback about Tamara\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Feedback about Tamara\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "account_passcode": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Account Passcode\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Account Passcode\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "murabha_early_settlement": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Early Settlement\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Order / loan ID\n• Exact customer concern (tech issue not covered in article)\n• Screenshots (app + CS Hub)\n• Confirmation Work Flow investigation steps were completed\n• Macro: Ticket Escalated\n• Status: Working\n"
+      "template": "BEFORE ESCALATING — Murabha — Early Settlement\nEscalate to: Tech Support\n\n=== COLLECT ===\nRequired info to collect (case comment):\n• Customer ID\n• Order / loan ID\n• Exact customer concern (tech issue not covered in article)\n• Screenshots (app + CS Hub)\n• Confirmation Work Flow investigation steps were completed\n•\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated\n• Status: Working\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n"
     },
     "bnpl_pay_later": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — BNPL (Pay Later)\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — BNPL (Pay Later)\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     },
     "payment_transaction_reason_code": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Payment Transaction Reason Code\nEscalate to: Tech Support\n\nEscalation path:\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
+      "template": "BEFORE ESCALATING — Payment Transaction Reason Code\nEscalate to: Tech Support\n\n=== COLLECT ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6)\n\n=== SF STEPS ===\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste the COLLECT checklist.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team.\n\n=== MACRO & STATUS ===\nMacro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\nThis card is the escalation path only — not the Work Flow investigation steps.\n\n=== TEAM ===\nEscalate / transfer to: Tech Support\n",
       "_source": "department_escalation_path"
     }
   },
@@ -23313,7 +23478,79 @@
       "additional_information": "200A4\nTransaction with defect, contact issuer\nThe requests were not received.\n200A5\nThe original transactions are rejected.\n200A6\nUnionPay forwarded the original request, but did not receive a response from the issuer.\n200E0\nUnauthorised access\n200E2\nSignature verification failure\n200E3\nSystem busy. Try again later.\n200N0\nForce STIP\n200N7\nDecline for CVV2 failure\n200P1\nOver daily limit\n200P9\nLimit exceeded. Enter a lesser value.\n200R1\nIssuer initiated a stop payment (revocation order) for this authorization\nThe cardholder canceled the subscription.\n200R3\nIssuer initiated a stop payment (revocation order) for all authorizations\nThe cardholder canceled all subscriptions.\n200S4\nPTLF full\n200T2\nInvalid transaction date\n200T3\nCard not supported\n200T5\nCAF status = 0 or 9",
       "_source": "Payment API response codes doc (Checkout.com)"
     }
-  }
+  },
+  "transfersTopSituations": [
+    {
+      "id": "TRF_18_1",
+      "category": "Refunds and Cancellations",
+      "situation": "Refunds and Cancellations > Wallet refund",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_34_1",
+      "category": "Claims",
+      "situation": "Claims Fraud Flags",
+      "team": "Dispute",
+      "sla": "5 days"
+    },
+    {
+      "id": "TRF_14_1",
+      "category": "Order",
+      "situation": "Order > Placing an Order > Cannot see order (stuck order)",
+      "team": "Tech Support",
+      "sla": "5 days"
+    },
+    {
+      "id": "TRF_11_6",
+      "category": "Payment",
+      "situation": "Complaints related to paying using wallet credit",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_11_11",
+      "category": "Payment",
+      "situation": "Wallet amount issue",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_7_2",
+      "category": "Refunds and Cancellations",
+      "situation": "Incorrect refund amount.",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_7_3",
+      "category": "Refunds and Cancellations",
+      "situation": "Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_7_1",
+      "category": "Refunds and Cancellations",
+      "situation": "Refund has not been triggered.",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_15_1",
+      "category": "Refunds and Cancellations",
+      "situation": "Refunds and Cancellations > Incorrect refund amount",
+      "team": "Tech Support",
+      "sla": "5 business days"
+    },
+    {
+      "id": "TRF_20_1",
+      "category": "Refunds and Cancellations",
+      "situation": "Refunds and Cancellations > Late Refund > Refund already processed",
+      "team": "Tech Support",
+      "sla": "3 business days"
+    }
+  ]
 }
   </script>
   <script id="tamara-articles-data" type="application/json">
@@ -23596,27 +23833,52 @@ function initData() {
     return obj[key] != null ? obj[key] : '';
   }
 
-  /** UAE must not request Tawakkalna/Absher (KSA-only). */
+  /**
+   * Adapt free-text for KSA/UAE toggle:
+   * - Hide lines tagged (KSA): / (UAE): / KSA-only / UAE-only for the inactive country
+   * - UAE: strip Absher/Tawakkalna asks, 3-proof → 2-proof, SIMAH → AECB on bureau wording
+   * - KSA: keep SIMAH; leave Absher paths intact
+   */
   function adaptTextForCountry(text) {
     var raw = String(text || '');
-    if (String(currentCountry || 'KSA').toUpperCase() !== 'UAE') return raw;
+    var country = String(currentCountry || 'KSA').toUpperCase();
+    var isUae = country === 'UAE';
     var lines = raw.split(/\r?\n/);
     var out = [];
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
-      var mentionsAbsher = /tawakkalna|absher|توك.?ل|أبشر|ابشر/i.test(line);
-      var negatesAbsher = /not\s+require|do\s+not\s+(ask|request|require)|n\/a\s*\(|not\s+required|ksa-only/i.test(line);
-      // Drop lines that request Absher/Tawakkalna; keep explicit "not required" notes but scrub the names.
-      if (mentionsAbsher && !negatesAbsher) continue;
-      if (mentionsAbsher && negatesAbsher) {
-        line = line.replace(/tawakkalna\s*\/\s*absher/gi, 'KSA national-app verification');
-        line = line.replace(/tawakkalna|absher/gi, 'KSA national-app verification');
-        line = line.replace(/توك.?لنا\s*\/\s*أبشر|أبشر|ابشر|توك.?لنا/gi, 'تحقق تطبيق الهوية (السعودية فقط)');
+      var ksaTagged = /^\s*\(KSA\)\s*:/i.test(line) || /\bKSA-only\b/i.test(line);
+      var uaeTagged = /^\s*\(UAE\)\s*:/i.test(line) || /\bUAE-only\b/i.test(line);
+      // Also support mid-line country bullets like "• (KSA): ..." / "– Postpaid (KSA):"
+      if (!ksaTagged) ksaTagged = /\(\s*KSA\s*\)\s*:/i.test(line) || /\bPostpaid\s*\(\s*KSA\s*\)/i.test(line) || /\bPrepaid\s*\(\s*KSA\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*KSA\s*:/i.test(line);
+      if (!uaeTagged) uaeTagged = /\(\s*UAE\s*\)\s*:/i.test(line) || /\bPostpaid\s*\(\s*UAE\s*\)/i.test(line) || /\bPrepaid\s*\(\s*UAE\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*UAE\s*:/i.test(line);
+      if (isUae && ksaTagged && !uaeTagged) continue;
+      if (!isUae && uaeTagged && !ksaTagged) continue;
+
+      // Normalize visible country prefixes after filtering
+      line = line.replace(/^\s*\(KSA\)\s*:\s*/i, '');
+      line = line.replace(/^\s*\(UAE\)\s*:\s*/i, '');
+      line = line.replace(/^(\s*[•\-\u2013]\s*)\(KSA\)\s*:\s*/i, '$1');
+      line = line.replace(/^(\s*[•\-\u2013]\s*)\(UAE\)\s*:\s*/i, '$1');
+
+      if (isUae) {
+        var mentionsAbsher = /tawakkalna|absher|توك.?ل|أبشر|ابشر/i.test(line);
+        var negatesAbsher = /not\s+require|do\s+not\s+(ask|request|require)|n\/a\s*\(|not\s+required|ksa-only|national-app/i.test(line);
+        // Drop lines that request Absher/Tawakkalna; keep explicit "not required" notes but scrub the names.
+        if (mentionsAbsher && !negatesAbsher) continue;
+        if (mentionsAbsher && negatesAbsher) {
+          line = line.replace(/tawakkalna\s*\/\s*absher/gi, 'KSA national-app verification');
+          line = line.replace(/tawakkalna|absher/gi, 'KSA national-app verification');
+          line = line.replace(/توك.?لنا\s*\/\s*أبشر|أبشر|ابشر|توك.?لنا/gi, 'تحقق تطبيق الهوية (السعودية فقط)');
+        }
+        line = line.replace(/\s*\(?\s*Tawakkalna\s*\/\s*Absher\s*\)?/gi, '');
+        line = line.replace(/\b3\s+mandatory\s+proofs\b/gi, '2 mandatory proofs');
+        line = line.replace(/\ball\s+3\s+proofs\b/gi, 'both ownership proofs');
+        line = line.replace(/\b3\s+proofs\b/gi, '2 proofs');
+        // Bureau wording on NID / credit-adjacent paths
+        line = line.replace(/\bSIMAH\b/g, 'AECB');
+        line = line.replace(/\bSimah\b/g, 'AECB');
       }
-      line = line.replace(/\s*\(?\s*Tawakkalna\s*\/\s*Absher\s*\)?/gi, '');
-      line = line.replace(/\b3\s+mandatory\s+proofs\b/gi, '2 mandatory proofs');
-      line = line.replace(/\ball\s+3\s+proofs\b/gi, 'both ownership proofs');
-      line = line.replace(/\b3\s+proofs\b/gi, '2 proofs');
       out.push(line);
     }
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
