@@ -29193,7 +29193,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
           st.innerHTML = 'ℹ️ <strong>Master Sheet sync needs local server.</strong> Run <code>Sync_Macros_From_Downloads.bat</code> or start Atlas server, then retry. ' +
             (err && err.message ? err.message : '');
         }
-        alert('Macros Master Sheet sync needs the local Atlas server.\n\nOption A: Start Tamara Hub Server, then click Sync again.\nOption B: Run Sync_Macros_From_Downloads.bat\nOption C: Import the .xlsx via Import Macros Sheet.');
+        alert('Macros Master sync needs the local Atlas server.\n\nOption A: Start Tamara Hub Server, then click Sync again.\nOption B: Run Sync_Macros_From_Downloads.bat\nOption C: Import macros via Import Macros.');
       });
   }
 
@@ -29205,8 +29205,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       importMacrosCsvFile(evt);
       return;
     }
-    if (!(name.endsWith('.xlsx') || name.endsWith('.xlsm'))) {
-      alert('Please import Macros Master as .xlsx or .csv');
+    if (!(name.endsWith('.xlsx') || name.endsWith('.xlsm') || name.endsWith('.csv'))) {
+      alert('Please import Macros Master as an Excel or CSV file');
       return;
     }
     var st = document.getElementById('macros-sync-status-text');
