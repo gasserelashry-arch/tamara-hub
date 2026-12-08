@@ -5670,7 +5670,7 @@
     },
     "transfers_sla": {
       "step1": {
-        "prompt": "Transfers SLA — SOURCE OF TRUTH. Start with Top situations, or browse all categories:",
+        "prompt": "Transfers SLA — SOURCE OF TRUTH. Start with Top situations, Search in the panel, or browse all categories:",
         "options": [
           {
             "text": "Top situations (most used)",
@@ -5679,6 +5679,10 @@
           {
             "text": "Browse all categories",
             "next": "step_trf_BROWSE_CATEGORIES"
+          },
+          {
+            "text": "Open Transfers search panel",
+            "next": "TRF_OPEN_PANEL"
           }
         ]
       },
@@ -6198,8 +6202,52 @@
             "next": "step_trf_TOP10"
           },
           {
-            "text": "Browse all categories",
-            "next": "step_trf_BROWSE_CATEGORIES"
+            "text": "Claims",
+            "next": "step_trf_CLAIMS_ROUTE"
+          },
+          {
+            "text": "Account (13)",
+            "next": "step_trf_ACCOUNT"
+          },
+          {
+            "text": "Due Date Preference (5)",
+            "next": "step_trf_DUE_DATE_PREFERENCE"
+          },
+          {
+            "text": "Legal and Government (4)",
+            "next": "step_trf_LEGAL_AND_GOVERNMENT"
+          },
+          {
+            "text": "Manager Escalation (2)",
+            "next": "step_trf_MANAGER_ESCALATION"
+          },
+          {
+            "text": "Order (6)",
+            "next": "step_trf_ORDER"
+          },
+          {
+            "text": "Other (6)",
+            "next": "step_trf_OTHER"
+          },
+          {
+            "text": "Payment (20)",
+            "next": "step_trf_PAYMENT"
+          },
+          {
+            "text": "Promotions & Cashback (3)",
+            "next": "step_trf_PROMOTIONS_CASHBACK"
+          },
+          {
+            "text": "Refunds and Cancellations (8)",
+            "next": "step_trf_REFUNDS_AND_CANCELLATIONS"
+          },
+          {
+            "text": "Smart (4)",
+            "next": "step_trf_SMART"
+          },
+          {
+            "text": "Smart Membership (1)",
+            "next": "step_trf_SMART_MEMBERSHIP"
           }
         ]
       },
@@ -26852,9 +26900,8 @@ function initData() {
         btn.onclick = function() {
           currentStepPath.push('Step ' + stepNum);
           var nxt = opt.next;
-          if (nxt === 'step_trf_TOP10') {
+          if (nxt === 'TRF_OPEN_PANEL') {
             showTransfersSlaPanel(true);
-            if (typeof renderTransfersTop10 === 'function') renderTransfersTop10();
             return;
           }
           if (typeof nxt === 'string' && nxt.indexOf('TRF_TOP::') === 0) {
