@@ -6699,7 +6699,11 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_36_1",
-      "_sla_match_score": 0.885
+      "_sla_match_score": 0.885,
+      "agent_expl_ksa": "Confirmed Identity Theft: The citizen has never used Tamara, but their National ID has been fraudulently registered on an account with active collection agency or SIMAH debts. Administer the 6 Mandatory Fraud Questions, pause automated collections, and escalate immediately to Trust & Safety.",
+      "agent_expl_uae": "Confirmed Identity Theft: The citizen has never used Tamara, but their National ID has been fraudulently registered on an account with active collection agency or AECB debts. Administer the 6 Mandatory Fraud Questions, pause automated collections, and escalate immediately to Trust & Safety.",
+      "cust_msg_ksa": "We take identity protection very seriously. We have logged your dispute and frozen active collection communications on this file while our Trust & Safety team conducts a priority investigation.",
+      "cust_msg_uae": "We take identity protection very seriously. We have logged your dispute and frozen active collection communications on this file while our Trust & Safety team conducts a priority investigation."
     },
     "UNREG_DUES_PENDING_DOCS": {
       "headline": "National ID Dues Dispute - Proof Pending",
@@ -6721,7 +6725,11 @@
       "macro_channel": "Email;Phone",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_36_1",
-      "_sla_match_score": 0.885
+      "_sla_match_score": 0.885,
+      "cust_msg_ksa": "For your security and legal validation, please share a clear photo of your National ID and a screenshot of the collection notice or SIMAH record so our security team can initiate an investigation.",
+      "cust_msg_uae": "For your security and legal validation, please share a clear photo of your National ID and a screenshot of the collection notice or AECB record so our security team can initiate an investigation.",
+      "comment_template_ksa": "Action: National ID Dues Dispute\nStatus: Pending NID snippet & Collection/SIMAH notice\nZero account details disclosed as per anti-phishing rule.",
+      "comment_template_uae": "Action: National ID Dues Dispute\nStatus: Pending NID snippet & Collection/AECB notice\nZero account details disclosed as per anti-phishing rule."
     },
     "UNREG_DUES_PHONE_ARCHIVE": {
       "headline": "Dues on Recycled Mobile Number -> Route to Phone Archiving",
@@ -7749,7 +7757,19 @@
       "macro_id": "MAC_013",
       "macro_lob": "Customer Care",
       "macro_channel": "Email;Phone;Messaging",
-      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)"
+      "_sla_authority": "Transfers SLA (FCR/Immediate — not escalation)",
+      "headline_ksa": "SIMAH Record - Recognized Phone Number",
+      "headline_uae": "AECB Record - Recognized Phone Number",
+      "agent_expl_ksa": "Tamara credit liability in SIMAH matches customer's known phone number. No fraud present.",
+      "agent_expl_uae": "Tamara credit liability in AECB matches customer's known phone number. No fraud present.",
+      "cust_msg_ksa": "The SIMAH record corresponds to your registered Tamara order. Settling the outstanding dues will automatically update your bureau status.",
+      "cust_msg_uae": "The AECB record corresponds to your registered Tamara order. Settling the outstanding dues will automatically update your bureau status.",
+      "system_action_ksa": "Case comment: National ID Fraud > ID Not Found < Present in SIMAH (Known Phone number). Submit as Closed.",
+      "system_action_uae": "Case comment: National ID Fraud > ID Not Found < Present in AECB (Known Phone number). Submit as Closed.",
+      "comment_template_ksa": "Resolution Type: National ID Fraud > ID Not Found < Present in SIMAH (Known Phone number)\nCustomer recognizes phone number in bureau record. Advised on repayment.",
+      "comment_template_uae": "Resolution Type: National ID Fraud > ID Not Found < Present in AECB (Known Phone number)\nCustomer recognizes phone number in bureau record. Advised on repayment.",
+      "macro_ksa": "SIMAH update request",
+      "macro_uae": "SIMAH update request"
     },
     "NID_SIMAH_UNKNOWN": {
       "headline": "SIMAH Record - Unrecognized Phone (Potential Fraud)",
@@ -7771,7 +7791,17 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_45_1",
-      "_sla_match_score": 0.787
+      "_sla_match_score": 0.787,
+      "headline_ksa": "SIMAH Record - Unrecognized Phone (Potential Fraud)",
+      "headline_uae": "AECB Record - Unrecognized Phone (Potential Fraud)",
+      "agent_expl_ksa": "Customer found Nakhalah record in SIMAH with an unrecognized phone number. Potential identity theft.",
+      "agent_expl_uae": "Customer found Tamara record in AECB with an unrecognized phone number. Potential identity theft.",
+      "cust_msg_ksa": "We have initiated a formal dispute for this SIMAH record with our Trust & Safety department for immediate investigation.",
+      "cust_msg_uae": "We have initiated a formal dispute for this AECB record with our Trust & Safety department for immediate investigation.",
+      "system_action_ksa": "Collect SIMAH reference ID and NID copy. Complete 6 Mandatory Fraud Questions. Escalate to Trust & Safety.",
+      "system_action_uae": "Collect AECB reference ID and NID copy. Complete 6 Mandatory Fraud Questions. Escalate to Trust & Safety.",
+      "comment_template_ksa": "Resolution Type: National ID Fraud > ID Not Found < Present in SIMAH (Unrecognized Phone number)\nDisputed SIMAH Reference: [REF_ID]\nEscalated to Trust & Safety.",
+      "comment_template_uae": "Resolution Type: National ID Fraud > ID Not Found < Present in AECB (Unrecognized Phone number)\nDisputed AECB Reference: [REF_ID]\nEscalated to Trust & Safety."
     },
     "NID_RECYCLED_LINE": {
       "headline": "Recycled Mobile Number Dispute",
@@ -7793,7 +7823,15 @@
       "macro_channel": "Email;Phone;Messaging",
       "_sla_authority": "Transfers SLA",
       "_sla_catalog_id": "TRF_37_1",
-      "_sla_match_score": 0.828
+      "_sla_match_score": 0.828,
+      "system_action_ksa": "Collect NID copy, telecom contract, and Tawakkalna/Absher verification. Escalate to Dispute.",
+      "system_action_uae": "Collect National ID copy and telecom contract (2 proofs). Do NOT request Tawakkalna/Absher. Escalate to Dispute / Trust & Safety.",
+      "agent_expl_ksa": "Customer was assigned a recycled phone number previously linked to an old user's account.",
+      "agent_expl_uae": "Customer was assigned a recycled phone number previously linked to an old user's account.",
+      "cust_msg_ksa": "It appears your phone number was previously registered by another user. We will unlink the prior account upon validating your telecom contract.",
+      "cust_msg_uae": "It appears your phone number was previously registered by another user. We will unlink the prior account upon validating your National ID and telecom contract.",
+      "comment_template_ksa": "Resolution Type: National ID Fraud > Recycled Phone Number\nCustomer attempting to register recycled line. Escalated to T&S for unlinking.",
+      "comment_template_uae": "Resolution Type: National ID Fraud > Recycled Phone Number\nCustomer attempting to register recycled line. Escalated to T&S for unlinking.\nCountry: UAE — Absher/Tawakkalna not required."
     },
     "NID_TAKEOVER_ACT": {
       "headline": "Active User Account Takeover Dispute",
@@ -24966,6 +25004,7 @@ function initData() {
             // (old cache kept Manual Phone Number Change IF YES dumps on wrong topics).
             if (cmsData.beforeEscalatingTemplates) {
               parsedPatch.beforeEscalatingTemplates = cmsData.beforeEscalatingTemplates;
+            if (cmsData.transfersTopSituations) parsedPatch.transfersTopSituations = cmsData.transfersTopSituations;
             }
             if (!parsedPatch.slaSources && cmsData.slaSources) {
               parsedPatch.slaSources = cmsData.slaSources;
@@ -25083,11 +25122,13 @@ function initData() {
       var ksaTagged = leadKsa;
       var uaeTagged = leadUae;
       if (!leadKsa && !leadUae) {
-        ksaTagged = /\bKSA-only\b/i.test(line) || /\bPostpaid\s*\(\s*KSA\s*\)/i.test(line) || /\bPrepaid\s*\(\s*KSA\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*KSA\s*:/i.test(line) || /\(\s*KSA\s*\)\s*:/i.test(line);
-        uaeTagged = /\bUAE-only\b/i.test(line) || /\bPostpaid\s*\(\s*UAE\s*\)/i.test(line) || /\bPrepaid\s*\(\s*UAE\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*UAE\s*:/i.test(line) || /\(\s*UAE\s*\)\s*:/i.test(line);
+        ksaTagged = /\bKSA-only\b/i.test(line) || /\[KSA-ONLY\]/i.test(line) || /\bPostpaid\s*\(\s*KSA\s*\)/i.test(line) || /\bPrepaid\s*\(\s*KSA\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*KSA\s*:/i.test(line) || /\(\s*KSA\s*\)\s*:/i.test(line);
+        uaeTagged = /\bUAE-only\b/i.test(line) || /\[UAE-ONLY\]/i.test(line) || /\bPostpaid\s*\(\s*UAE\s*\)/i.test(line) || /\bPrepaid\s*\(\s*UAE\s*\)/i.test(line) || /^\s*[•\-\u2013]\s*UAE\s*:/i.test(line) || /\(\s*UAE\s*\)\s*:/i.test(line);
       }
       if (isUae && ksaTagged && !uaeTagged) continue;
       if (!isUae && uaeTagged && !ksaTagged) continue;
+      line = line.replace(/\[KSA-ONLY\]\s*/gi, '');
+      line = line.replace(/\[UAE-ONLY\]\s*/gi, '');
 
       // Normalize visible country prefixes after filtering
       line = line.replace(/^\s*\(KSA\)\s*:\s*/i, '');
@@ -25151,7 +25192,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1796738085992";
+  var CURRENT_HUB_REVISION = "1796738129588";
 
 
   /* ==========================================================
@@ -26435,8 +26476,11 @@ function initData() {
     function isHeader(line) {
       var t = String(line || '').trim();
       if (!t) return null;
+      var m = t.match(/^===\s*(.+?)\s*===$/);
+      if (m) t = m[1].trim();
       var up = t.toUpperCase().replace(/:+\s*$/, '');
       if (keySet[up]) return up;
+      if (m) return up;
       return null;
     }
     for (var i = 0; i < lines.length; i++) {
@@ -26794,17 +26838,39 @@ function initData() {
       (stepOpts || []).forEach(function(opt) {
         var btn = document.createElement('button');
         btn.className = 'opt-card' + (opt.safeDefault ? ' opt-card-safe-default' : '');
-        btn.innerText = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+        var __lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+        if (!String(__lbl || '').trim()) return;
+        var __raw = String(pickCountryField(opt, 'text') || opt.text || '');
+        var __uae = String(currentCountry || 'KSA').toUpperCase() === 'UAE';
+        if (__uae && (/\[KSA-ONLY\]|\bKSA-only\b/i.test(__raw) || (/tawakkalna|absher/i.test(__raw) && !/not\s+required/i.test(__raw)))) return;
+        if (!__uae && /\[UAE-ONLY\]|\bUAE-only\b/i.test(__raw)) return;
+        btn.innerText = __lbl;
         if (opt.safeDefault) {
           btn.style.borderColor = 'var(--gold-metallic)';
           btn.style.boxShadow = 'inset 0 0 0 1px rgba(212,175,55,0.25)';
         }
         btn.onclick = function() {
           currentStepPath.push('Step ' + stepNum);
-          if (cmsData.nodes[opt.next]) {
-            presentFinalOutcome(cmsData.nodes[opt.next]);
+          var nxt = opt.next;
+          if (nxt === 'step_trf_TOP10') {
+            showTransfersSlaPanel(true);
+            if (typeof renderTransfersTop10 === 'function') renderTransfersTop10();
+            return;
+          }
+          if (typeof nxt === 'string' && nxt.indexOf('TRF_TOP::') === 0) {
+            showTransfersSlaPanel(true);
+            selectTransfersCatalogItem(nxt.slice('TRF_TOP::'.length));
+            return;
+          }
+          if (opt._transfersTopId) {
+            showTransfersSlaPanel(true);
+            selectTransfersCatalogItem(opt._transfersTopId);
+            return;
+          }
+          if (cmsData.nodes[nxt]) {
+            presentFinalOutcome(cmsData.nodes[nxt]);
           } else {
-            renderWorkflowStep(opt.next, stepNum + 1);
+            renderWorkflowStep(nxt, stepNum + 1);
           }
         };
         optionsBox.appendChild(btn);
