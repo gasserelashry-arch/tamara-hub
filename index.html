@@ -2019,8 +2019,8 @@
         </div>
         <div id="sla-sources-status" style="font-size:11.5px; color:var(--text-muted); line-height:1.45;">
           Backend SOP doc is linked for admins only.
-          Edit that file, then use Update Hub → <strong>KB Ashry Auto-Sync → Load from Backend Doc</strong>
-          (local server required) or run <strong>Sync_KB_Ashry_Backend.bat</strong>. Transfers SLA remains the escalation authority.
+          Edit that file, then use Update Hub → <strong>Backend SOP Auto-Sync → Load from Backend Doc</strong>
+          (local server required) or run the backend SOP sync script. Transfers SLA remains the escalation authority.
         </div>
       </div>
 
@@ -2048,7 +2048,7 @@
         <button class="sub-btn" id="btn-agent-mode-sla" onclick="window.setAgentMode('sla')">⏱ SLA Manager</button>
         <button class="sub-btn" id="btn-agent-mode-taxonomy" onclick="window.setAgentMode('taxonomy')">📂 Issue Type Taxonomy</button>
         <button class="sub-btn" id="btn-agent-mode-macros" onclick="window.setAgentMode('macros')">💬 Macro Library Updater</button>
-        <button class="sub-btn" id="btn-agent-mode-kbashry" onclick="window.setAgentMode('kbashry')">📚 KB Ashry Auto-Sync</button>
+        <button class="sub-btn" id="btn-agent-mode-kbashry" onclick="window.setAgentMode('kbashry')">📚 Backend SOP Auto-Sync</button>
         <button class="sub-btn" id="btn-agent-mode-chat" onclick="window.setAgentMode('chat')">💬 Conversational Guide</button>
       </div>
     </div>
@@ -2480,7 +2480,7 @@
         <!-- MODE 1.5: KB ASHRY AUTO-SYNC ARCHITECT -->
         <div id="agent-workspace-kbashry" style="display:none;">
           <div style="background:rgba(83,0,186,0.22); border:1.5px solid var(--tamara-lavender); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
-            <div style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; margin-bottom:3px;">📚 KB Ashry Backend → Work Flow Sync</div>
+            <div style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase; margin-bottom:3px;">📚 Backend SOP → Work Flow Sync</div>
             <div style="font-size:11.5px; color:var(--text-muted); line-height:1.45;">
               Backend document path is configured on the local server (not shown here).
               Load a section from that file (local Atlas server), review, then parse/publish. You can still paste text manually.
@@ -2520,24 +2520,24 @@
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
             <div>
-              <label style="font-size:10px; font-weight:800; color:var(--accent-blue); display:block; margin-bottom:2px;">KB ASHRY TOPIC TITLE / ARTICLE NAME</label>
-              <input type="text" id="kb-ashry-title" class="agent-step-input" style="margin:0; font-size:12px;" placeholder="e.g. Apple Pay Express Checkout (KB Ashry p.87)">
+              <label style="font-size:10px; font-weight:800; color:var(--accent-blue); display:block; margin-bottom:2px;">TOPIC TITLE / ARTICLE NAME</label>
+              <input type="text" id="kb-ashry-title" class="agent-step-input" style="margin:0; font-size:12px;" placeholder="e.g. Apple Pay Express Checkout">
             </div>
             <div>
-              <label style="font-size:10px; font-weight:800; color:var(--accent-blue); display:block; margin-bottom:2px;">KB ASHRY CATEGORY / REFERENCE</label>
-              <input type="text" id="kb-ashry-category" class="agent-step-input" style="margin:0; font-size:12px;" placeholder="e.g. Payments / KB Ashry p.87" value="Tamara SOP">
+              <label style="font-size:10px; font-weight:800; color:var(--accent-blue); display:block; margin-bottom:2px;">CATEGORY / REFERENCE</label>
+              <input type="text" id="kb-ashry-category" class="agent-step-input" style="margin:0; font-size:12px;" placeholder="e.g. Payments / Tamara SOP" value="Tamara SOP">
             </div>
           </div>
 
           <div style="margin-bottom:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-              <label style="font-size:10px; font-weight:800; color:var(--gold-metallic); margin:0;">PASTE KB ASHRY SOP / POLICY CONTENT</label>
+              <label style="font-size:10px; font-weight:800; color:var(--gold-metallic); margin:0;">PASTE BACKEND SOP / POLICY CONTENT</label>
               <div style="display:flex; gap:5px;">
                 <button type="button" class="btn-copy" style="padding:2px 8px; font-size:10px;" onclick="window.loadKbAshrySampleTemplate()">📋 Fill Template for Title</button>
                 <button type="button" class="btn-copy" style="padding:2px 8px; font-size:10px; background:#ef4444; color:#fff; border-color:#b91c1c;" onclick="window.clearKbAshryInputs()">🧹 Clear</button>
               </div>
             </div>
-            <textarea id="kb-ashry-raw-text" class="agent-step-input" style="height:210px; resize:vertical; font-size:11.5px; line-height:1.5; font-family:'JetBrains Mono',monospace;" placeholder="Paste your KB Ashry SOP text here...&#10;&#10;Example format (or paste any plain paragraphs):&#10;Policy: Mandatory compliance rule...&#10;Step 1: What is the customer inquiring about?&#10;Option A: Customer wants to activate feature -> Resolution: Feature Activation Guide | Script: You can activate this directly in the Tamara app... | Action: Verify status in CS Hub and close. | Team: Customer Care | SLA: Immediate | Macro: Feature Activation | Issue Type: Order > Placing an Order > Pay Next Month&#10;Option B: Technical error occurred -> Step 2: Did the customer attach a screenshot?&#10;Option B1: YES -> Resolution: Escalate to Tech Support | Team: Tech Support | SLA: 24-48 Hours | Status: Working | Macro: Ticket Escalated"></textarea>
+            <textarea id="kb-ashry-raw-text" class="agent-step-input" style="height:210px; resize:vertical; font-size:11.5px; line-height:1.5; font-family:'JetBrains Mono',monospace;" placeholder="Paste backend SOP text here...&#10;&#10;Example format (or paste any plain paragraphs):&#10;Policy: Mandatory compliance rule...&#10;Step 1: What is the customer inquiring about?&#10;Option A: Customer wants to activate feature -> Resolution: Feature Activation Guide | Script: You can activate this directly in the Tamara app... | Action: Verify status in CS Hub and close. | Team: Customer Care | SLA: Immediate | Macro: Feature Activation | Issue Type: Order > Placing an Order > Pay Next Month&#10;Option B: Technical error occurred -> Step 2: Did the customer attach a screenshot?&#10;Option B1: YES -> Resolution: Escalate to Tech Support | Team: Tech Support | SLA: 24-48 Hours | Status: Working | Macro: Ticket Escalated"></textarea>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2626,11 +2626,11 @@
   <section id="tab-articles" class="view-content">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
       <div>
-        <div style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">PK Index &amp; KB Ashry Knowledge Base</div>
+        <div style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">PK Index &amp; Knowledge Base</div>
         <h1 style="font-size:20px; font-weight:800;">Documentation &amp; Support Playbooks</h1>
       </div>
       <button class="btn-copy" style="padding:8px 14px; font-size:11.5px; background:linear-gradient(135deg, #5300BA, #9600F1); color:#fff; border-color:var(--gold-metallic);" onclick="window.openKbAshrySyncFromArticles()">
-        ⚡ Add / Sync New KB Ashry Topic to Work Flow
+        ⚡ Add / Sync New Backend SOP Topic to Work Flow
       </button>
     </div>
     <input type="text" class="sidebar-search" id="article-search-box" placeholder="Search articles by name or keyword (SIMAH, Murabaha, Refund)..." oninput="renderArticles()">
@@ -17607,7 +17607,7 @@
         "sla": "10 Days"
       }
     ],
-    "note": "SLA/Team/Status for escalations ALWAYS from Transfers SLA. KB Ashry supplies SOP / Before Escalating only.",
+    "note": "SLA/Team/Status for escalations ALWAYS from Transfers SLA. Backend SOP supplies Work Flow / Before Escalating only.",
     "kbAshryLocalPath": "C:\\Users\\gasser.elashry\\Downloads\\backend SOP",
     "kbAshryLinked": true,
     "lastTransfersCatalogCount": 73,
@@ -24258,7 +24258,7 @@ function initData() {
         '6. If stale: Reload published hub (clear cache)'
       ];
       var cadence = ops && ops.syncCadence ? ops.syncCadence : {};
-      el.textContent = lines.join('\n') + '\n\nCadence:\n• Transfers: ' + (cadence.transfers || 'on sheet change') + '\n• KB Ashry: ' + (cadence.kbAshry || 'weekly (SOP only)') + '\n• Macros: ' + (cadence.macros || 'on SF export');
+      el.textContent = lines.join('\n') + '\n\nCadence:\n• Transfers: ' + (cadence.transfers || 'on policy update') + '\n• Backend SOP: ' + (cadence.kbAshry || 'weekly (SOP only)') + '\n• Macros: ' + (cadence.macros || 'on SF export');
       el.style.display = 'block';
     } else {
       el.style.display = 'none';
@@ -26162,7 +26162,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         var catEl = document.getElementById('kb-ashry-category');
         if (txtEl) txtEl.value = data.section.text || '';
         if (titleEl) titleEl.value = data.section.title || titleEl.value;
-        if (catEl && (!catEl.value || catEl.value === 'Tamara SOP')) catEl.value = 'KB Ashry Backend';
+        if (catEl && (!catEl.value || catEl.value === 'Tamara SOP')) catEl.value = 'Backend SOP';
         setKbAshryBackendStatus('✅ Loaded section into editor: ' + data.section.title + ' (' + (data.section.text || '').length + ' chars). Review → Parse & Publish.');
       })
       .catch(function() {
