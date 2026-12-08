@@ -16874,8 +16874,7 @@
     },
     "unregistered_dues": {
       "team": "Trust & Safety / ID verification queue",
-      "template": "BEFORE ESCALATING — Never Registered Having Pending Dues\nEscalate to: Trust & Safety / ID verification queue\n\nEscalation path (KB Ashry):\n• Route first: dues under National ID → NID Fraud path; dues on recycled mobile → Phone Archiving path.\n• Scenario (Rare Cases): pending dues belong to old user → ask for ID + telecom contract proving phone ownership.\n• Macro Ticket Escalated; Issue type Account > ID verification; Working.\n• When potential fraud: Mandatory Fraud Questions + NID snippet.\n• SF hygiene: Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n• SF hygiene: Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n• SF hygiene: Case Details: you are case owner; Status = Working.\n• SF hygiene: Choose the accurate Issue Type (drives priority).\n• SF hygiene: Case Comments → New: paste this checklist + evidence summary.\n• SF hygiene: Macro: Ticket Escalated. Submit as Working.\n\nEscalation scenarios:\n• Pending dues belong to old user\n  Macro: Ticket Escalated\n  Issue type: Account > ID verification\n  Submit as: Working\n\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification\n• Status: Working\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
-      "_source": "KB Ashry CLEAN + SF path"
+      "template": "BEFORE ESCALATING — Never Registered Having Pending Dues\nEscalate to: Trust & Safety / ID verification queue\n\nRequired info to collect (case comment):\n• Route first: dues under National ID → NID Fraud path; dues on recycled mobile → Phone Archiving path\n• Rare case (old-user dues): clear National ID photo + telecom contract proving phone ownership\n• Caller phone / registered email / last 4 of ID / DOB / nationality / issue summary\n• Mandatory Fraud Questions + NID snippet when fraud suspected\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification\n• Status: Working\n\nSF hygiene: search open escalations; case owner Working; accurate Issue Type; paste checklist; Ticket Escalated.\nDo not paste Manual Phone Number Change investigation trees into this card.\n"
     },
     "declined_order": {
       "team": "Trust & Safety",
@@ -16889,13 +16888,11 @@
     },
     "purchase_limits": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Purchase Limits / Pre-qualification\nEscalate to: Tech Support\n\nEscalation path (KB Ashry):\nStep 1Check whether the two prequalifications are for the same merchant and whether the customer placed any order between the two prequalifications.If an order was placed between the two prequalifications, explain to the customer that the outcome is expected, as their financial position may have changed due to the order.If no order was placed between the two prequalifications and they are for the same merchant, the case should be escalated for further review.Step 2For all the above cases:1. Gather the following required information before escalating:Customer IDPre-qualification details (merchant, requested amount, approved amount, request status, pre-qual result)Screenshot of the issue (including CS Hub pre-qual section)Timestamp of when the issue occurredOrder ID (if applicable)2. Escalate the ticket to the L2 Tech Support Team with all gathered information by following the steps in (https://support.tamara.co/en-US/articles/7e4KES38IOkRfVEnpvxCF1)\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
-      "_source": "KB Ashry comment 113"
+      "template": "BEFORE ESCALATING — Maximum / Minimum Purchase Limit\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Merchant name\n• Pre-qual / purchase-limit amount shown in app vs CS Hub\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n• Description: not honored / wrong amount / plan mismatch / status mismatch\n• Macro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\n\nEscalate only after Work Flow checks are done. Do not paste investigation steps here.\n"
     },
     "change_phone": {
       "team": "Trust & Safety",
-      "template": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nEscalation path (KB Ashry):\nMake sure there aren't any raised escalations for the case, by searching on SF using (Order ID, Phone number,...etc.) to avoid duplicates.For Phone Support, In the \"Account / Contact\" field write the customer's email (Not Phone number). The email has to be the same as the email on the CS Panel, if it's different, ask the customer to provide the email registered in Tamara.\nSteps:In the Salesforce case, in the Details tab, under Case Information → make sure that you’re the case owner and the current case status is Working.Choose the accurate issue type, as the case priority is determined accordingly.Go to the Case comments tab, click on New, and fill in the \nRequired Information for the escalation, if they are NOT already filled out in the sidebar. \nRequired Info.Customer's old number:Customer's new number:Last 4 digits of the ID:Date of birth:Nationality:Summary of the issue:If you need to upload any files, go to the Details tab and click on Upload Files on the right side.\nOn the right side, under Case Transfer click on Next, and choose the team you need to escalate to, then choose the escalation reason.\nEscalate the case to:CC - L2 - Trust & Safety - UAE\nSLA: 5 calendar days\nResponding to the customer: Trust & Safety team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n\nTopic escalation requirements:\n• Use BE tab ONLY when escalating (inactive/deleted blocks CS Panel change; recycled-line archive escalate; blacklisted new number; quarterly limit).\n• Recycled mobile line → Phone Archiving path (do not use standard change flow).\n• Macro Ticket Escalated; Submit as Working; accurate issue type; full case comments.\n• Evidence-request / customer-will-send-docs are Work Flow (Closed Pending Customer) — not this tab.\n",
-      "_source": "KB Ashry CLEAN + SF path"
+      "template": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired info to collect (case comment):\n• Customer's old number\n• Customer's new number\n• Last 4 digits of the ID\n• Date of birth\n• Nationality\n• Clear National ID / passport photo (as required by Work Flow)\n• Summary of why change is needed\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification (or path from Work Flow)\n• Status: Working\n\nSF hygiene: search open escalations; Account/Contact = registered email; case owner Working; accurate Issue Type.\nDo not paste Work Flow investigation trees into this card.\n"
     },
     "phone_archiving": {
       "team": "Trust & Safety",
@@ -16954,8 +16951,7 @@
     },
     "credit_bureau": {
       "team": "Credit - Risk",
-      "template": "BEFORE ESCALATING — SIMAH / Credit Bureau\nEscalate to: Credit - Risk\n\nEscalation path (KB Ashry):\nStep 1Before escalating, make sure that you have done all the required investigation stepsStep 2Before escalating, make sure there aren't any raised escalations for the case to avoid duplicatesStep 3Type the [Order ID / Brief Description] in a case commentStep 4Submit the ticket as Working\nSLA: 5 daysEscalation resolution: The order will be updatedReplying to the Customer: by the Customer Support team\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
-      "_source": "KB Ashry comment 406"
+      "template": "BEFORE ESCALATING — Credit Bureau Process & Report (SIMAH / Dispute)\nEscalate to: Credit - Risk\n\nEscalation path (KB Ashry):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n"
     },
     "murabha_bnpl_plus": {
       "team": "Tech Support",
@@ -17019,8 +17015,7 @@
     },
     "payment_methods": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Payment Methods / Declines\nEscalate to: Tech Support\n\nEscalation path (KB Ashry):\nEscalation \nSteps:If the decline code requires an escalation or if the customer has retried multiple times and the issue persists:1. Gather the following required information before escalating:-Customer ID-Payment ID-Brief description of the issue-Decline response code and response summary from the payments dashboard-Exact timestamp (time and date) of the last failed payment attempt2. Escalate the ticket to the Tech Support Team with all gathered information by following the steps in (https://support.tamara.co/en-US/articles/7e4KES38IOkRfVEnpvxCF1)***********************************************SLA 7 Business DaysFor Downpayments:\nIssue type (CS) Order > Placing an Order > Cannot see order (expired order)For Repayments:\nIssue type (CS) Payment > Payment Methods > Card is not accepted\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
-      "_source": "KB Ashry comment 104"
+      "template": "BEFORE ESCALATING — Payment Methods / Declines\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Payment ID\n• Decline response code + response summary (payments dashboard)\n• Exact timestamp of last failed attempt\n• Brief description + what was already tried\n• Screenshots if available\n• Macro: Ticket Escalated\n• Status: Working\n\nEscalate when the decline code requires L2 or retries failed and Work Flow is done.\n"
     },
     "unrecognized_charge": {
       "team": "Trust & Safety",
@@ -17134,8 +17129,7 @@
     },
     "pre_approved_amount": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Pre-Approved Amount\nEscalate to: Tech Support\n\nEscalation path (KB Ashry):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: Account/Contact = customer's registered email (must match CS Panel).\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste required evidence summary for this topic.\n6) Macro: Ticket Escalated. Submit as Working.\n7) Transfer to the correct L2 team for this topic.\n\nThis card is the escalation path only — not the Work Flow investigation steps.\n",
-      "_source": "department_escalation_path"
+      "template": "BEFORE ESCALATING — Pre-Approved Amount\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Merchant + pre-approved / requested amount\n• Pre-qual validity / timer status\n• CS Hub Request Status + Pre-qual Result\n• Screenshots (app + CS Hub)\n• Macro: Ticket Escalated\n• Issue type: Order > Placing an Order > Maximum/minimum purchase limit\n• Status: Working · SLA: 7 business days\n"
     },
     "about_tamara_general": {
       "team": "Tech Support",
@@ -17154,8 +17148,7 @@
     },
     "murabha_early_settlement": {
       "team": "Tech Support",
-      "template": "BEFORE ESCALATING — Early Settlement\nEscalate to: Tech Support\n\nEscalation path (KB Ashry):\nScFor tech issues that are not mentioned in the article, please follow the below escalation steps, and provide exact explanation of the customer's concern.Before Escalating, make sure that you have done all the required investigation stepsBefore Escalating, make sure there aren't any raised escalations for the case to avoid duplicatesType the [Brief Description] in a case commentSubmit the case as Working\n\nAdd all required answers in the case comment, then escalate with the correct Issue Type / Macro / Status.\n",
-      "_source": "KB Ashry comment 73"
+      "template": "BEFORE ESCALATING — Early Settlement\nEscalate to: Tech Support\n\nRequired info to collect (case comment):\n• Customer ID\n• Order / loan ID\n• Exact customer concern (tech issue not covered in article)\n• Screenshots (app + CS Hub)\n• Confirmation Work Flow investigation steps were completed\n• Macro: Ticket Escalated\n• Status: Working\n"
     },
     "bnpl_pay_later": {
       "team": "Tech Support",
@@ -23449,7 +23442,7 @@ function initData() {
           localStorage.removeItem('tamara_live_hub_data');
         }
         // v64+: refresh topic meta/trees/policies from embedded base so renames (e.g. Normal Refund Cases) are not stuck on stale cache
-        var savedPatch = localStorage.getItem('tamara_live_hub_data_v65') || localStorage.getItem('tamara_live_hub_data_v64') || localStorage.getItem('tamara_live_hub_data_v63');
+        var savedPatch = localStorage.getItem('tamara_live_hub_data_v66') || localStorage.getItem('tamara_live_hub_data_v65') || localStorage.getItem('tamara_live_hub_data_v64') || localStorage.getItem('tamara_live_hub_data_v63');
         if (savedPatch) {
           var parsedPatch = JSON.parse(savedPatch);
           if (parsedPatch && parsedPatch.topics && parsedPatch.tree) {
@@ -23492,10 +23485,10 @@ function initData() {
             if (!Array.isArray(patchCatalog) || patchCatalog.length < baseCatalog.length) {
               parsedPatch.transfersSlaCatalog = baseCatalog;
             }
-            if (!parsedPatch.beforeEscalatingTemplates && cmsData.beforeEscalatingTemplates) {
+            // Critical: published Before Escalating always wins over stale local cache
+            // (old cache kept Manual Phone Number Change IF YES dumps on wrong topics).
+            if (cmsData.beforeEscalatingTemplates) {
               parsedPatch.beforeEscalatingTemplates = cmsData.beforeEscalatingTemplates;
-            } else if (cmsData.beforeEscalatingTemplates) {
-              parsedPatch.beforeEscalatingTemplates = Object.assign({}, cmsData.beforeEscalatingTemplates, parsedPatch.beforeEscalatingTemplates || {});
             }
             if (!parsedPatch.slaSources && cmsData.slaSources) {
               parsedPatch.slaSources = cmsData.slaSources;
@@ -23504,8 +23497,9 @@ function initData() {
             }
             cmsData = parsedPatch;
             try {
-              localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData));
-              localStorage.removeItem('tamara_live_hub_data_v64');
+              localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData));
+              localStorage.removeItem('tamara_live_hub_data_v65');
+      localStorage.removeItem('tamara_live_hub_data_v64');
               localStorage.removeItem('tamara_live_hub_data_v63');
             } catch (e) {}
           }
@@ -23724,7 +23718,7 @@ function initData() {
         if (applySinglePatchRecord(item)) appliedCount++;
       });
       if (appliedCount > 0) {
-        try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
         try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
         pushLiveUpdateToServer('Applied ' + appliedCount + ' AI Patch(es)');
         populateAgentDropdowns();
@@ -23773,7 +23767,7 @@ function initData() {
           }
         }
         if (newlyApplied > 0) {
-          try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+          try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
           try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
           pushLiveUpdateToServer('Remote Cloud Sync (' + newlyApplied + ' patches)');
           populateAgentDropdowns();
@@ -23819,7 +23813,7 @@ function initData() {
         cmsData.slaSources.lastRemoteCsvRows = Math.max(0, lines.length - 1);
         cmsData.slaSources.lastRemoteSyncAt = new Date().toISOString();
         cmsData.slaSources.lastRemoteCsvPreview = lines.slice(0, 6).join('\n');
-        try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
         if (statusEl) {
           statusEl.innerHTML = '✅ Linked sheet reachable (' + cmsData.slaSources.lastRemoteCsvRows + ' data rows). Due Date doc stays linked for reference. For full verified re-apply (5× topic checks), run <strong>Sync_SLA_From_Downloads.bat</strong> after updating the local files.';
         }
@@ -23994,7 +23988,7 @@ function initData() {
                   .then(function(data) {
                     if (data && data.cmsData) {
                       cmsData = data.cmsData;
-                      try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+                      try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
                       initOfficialIssueTypes();
                       refreshOfficialIssueTypeDropdowns();
                     }
@@ -24218,8 +24212,9 @@ function initData() {
     try {
       localStorage.removeItem('tamara_live_hub_data');
       localStorage.removeItem('tamara_live_hub_data_v63');
-      localStorage.removeItem('tamara_live_hub_data_v64');
       localStorage.removeItem('tamara_live_hub_data_v65');
+      localStorage.removeItem('tamara_live_hub_data_v64');
+      localStorage.removeItem('tamara_live_hub_data_v66');
       localStorage.removeItem('tamara_live_macros_v63');
       localStorage.removeItem('tamara_live_macros_v65');
     } catch (e) {}
@@ -24228,7 +24223,7 @@ function initData() {
     try {
       if (dbElem && dbElem.textContent) cmsData = JSON.parse(dbElem.textContent);
       if (mElem && mElem.textContent) masterMacros = JSON.parse(mElem.textContent);
-      try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e2) {}
+      try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e2) {}
       try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e3) {}
     } catch (e) {}
     if (typeof initMacrosData === 'function') initMacrosData();
@@ -25494,7 +25489,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function persistOfficialIssueTypes(reasonLabel) {
     if (!cmsData) cmsData = {};
     cmsData.officialIssueTypes = officialIssueTypes.slice();
-    try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
     refreshOfficialIssueTypeDropdowns();
     pushLiveUpdateToServer(reasonLabel || 'Official Issue Type Taxonomy Update');
   }
@@ -25866,7 +25861,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function persistSlaManager(reasonLabel) {
     if (!cmsData) return;
-    try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
     populateSlaCatalogSelect();
     populateSlaMgrNodeLinkSelect();
     if (typeof populateTransfersSlaDropdowns === 'function') {
@@ -28106,7 +28101,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     try {
-      localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData));
+      localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData));
     } catch(e) {
       console.warn("Storage save warning:", e);
     }
@@ -28215,6 +28210,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     try {
       localStorage.removeItem('tamara_live_hub_data');
       localStorage.removeItem('tamara_live_hub_data_v63');
+      localStorage.removeItem('tamara_live_hub_data_v66');
       localStorage.removeItem('tamara_live_hub_data_v65');
       localStorage.removeItem('tamara_live_hub_data_v64');
     } catch(e) {}
@@ -28864,7 +28860,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         }
       });
     });
-    try { localStorage.setItem('tamara_live_hub_data_v65', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
     return cleared;
   }
 
