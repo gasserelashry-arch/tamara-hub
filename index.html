@@ -830,7 +830,7 @@
       pointer-events: none;
       overflow: hidden;
       background-color: #07030d;
-      background-image: url('assets/atlas-atm-dark.jpg?v=nowash2');
+      background-image: url('assets/atlas-atm-dark_step1.jpg?v=fast1');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -853,7 +853,7 @@
     html[data-theme="light"] #atlas-greek-stage {
       display: block;
       background-color: #efe4d4;
-      background-image: url('assets/atlas-atm-light.jpg?v=nowash2');
+      background-image: url('assets/atlas-atm-light_step1.jpg?v=fast1');
     }
     html[data-theme="light"] #atlas-greek-stage::after {
       background: radial-gradient(ellipse 48% 42% at 50% 42%, rgba(250,246,240,0.18) 0%, rgba(250,246,240,0.06) 50%, transparent 75%);
@@ -1615,6 +1615,8 @@
     }
 
   </style>
+  <link rel="preload" as="image" href="assets/atlas-atm-dark_step1.jpg?v=fast1">
+  <link rel="preload" as="image" href="assets/atlas-atm-light_step1.jpg?v=fast1">
 </head>
 <body>
 <!-- Option B Greek temple backdrop (dark theme) -->
@@ -2298,7 +2300,7 @@
           <!-- ISSUE TYPE BOX -->
           <div id="field-box-issuetype" style="margin-bottom:8px;">
             <label style="font-size:10.5px; font-weight:800; color:var(--accent-green); display:block; margin-bottom:3px;">LOCKED OFFICIAL ISSUE TYPE (TAXONOMY PRESET)</label>
-            <select id="agent-official-issue-type" class="sidebar-search" style="margin:0; width:100%; font-size:11.5px;" onchange="window.updateFormStagingPreview()"></select>
+            <select id="agent-official-issue-type" class="sidebar-search" style="margin:0; width:100%; font-size:11.5px;" onchange="window.onOfficialIssueTypeChanged()"></select>
             <div style="margin-top:6px; font-size:11px; color:var(--text-muted);">
               To add or edit presets, open the <strong style="color:var(--accent-green);">📂 Issue Type Taxonomy</strong> tab above.
             </div>
@@ -25010,8 +25012,7 @@ function stripEscalationSourceLine(text) {
   var currentStepPath = [];
 
   
-  // Initialize database and articles immediately
-  initData();
+  // initData is deferred until after gate paint (see DOMContentLoaded bootHeavy)
 function initData() {
     try {
       var dbElem = document.getElementById('tamara-db-data');
@@ -25069,8 +25070,21 @@ function initData() {
             parsedPatch.topics = mergedTopics;
             Object.keys(cmsData.nodes || {}).forEach(function(nk) {
               if (!parsedPatch.nodes) parsedPatch.nodes = {};
-              // Prefer embedded node when base defines it (refund rebuilds)
-              if (cmsData.nodes[nk]) parsedPatch.nodes[nk] = cmsData.nodes[nk];
+              var baseNode = cmsData.nodes[nk];
+              var savedNode = parsedPatch.nodes[nk];
+              if (!savedNode) {
+                parsedPatch.nodes[nk] = baseNode;
+              } else if (baseNode) {
+                // CRITICAL: local Update Hub edits must overlay embedded base
+                // (previously embedded wiped issueType/macro/SLA on every reload).
+                parsedPatch.nodes[nk] = Object.assign({}, baseNode, savedNode);
+              }
+            });
+            // Keep any brand-new local-only nodes
+            Object.keys(parsedPatch.nodes || {}).forEach(function(nk) {
+              if (!(cmsData.nodes || {})[nk]) {
+                /* already only in saved patch */
+              }
             });
             // Critical: never let stale local cache wipe Transfers SLA catalog / Before Escalating maps
             var baseCatalog = cmsData.transfersSlaCatalog || [];
@@ -25493,10 +25507,10 @@ function initData() {
       return Promise.resolve({ ok: false, error: 'Admin password missing — unlock Update Hub again.' });
     }
 
-    // Before posting, pull server macros and merge into this tab so we never
-    // upload a stale masterMacros list that drops another tab's tool-added macros.
+    // FAST PATH (default): skip pulling full /api/hub-data before every SOP save.
+    // Only pull+merge macros when explicitly requested (macro library saves).
     var prepareMacros = Promise.resolve(masterMacros);
-    if (!options.replaceMacros) {
+    if (!options.replaceMacros && options.pullMacros === true) {
       prepareMacros = fetch('/api/hub-data')
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(hub) {
@@ -25518,7 +25532,9 @@ function initData() {
         masterMacros: filterRemovedMacros(macrosToSave),
         replaceMacros: !!options.replaceMacros,
         removedMacroIds: removed.ids || [],
-        removedMacroNames: removed.names || []
+        removedMacroNames: removed.names || [],
+        fast: options.fast !== false,  // default FAST hub_store-only
+        skipEmbed: options.fast !== false
       };
       return fetch('/api/save-hub', {
         method: 'POST',
@@ -25539,9 +25555,8 @@ function initData() {
             if (badge) {
               badge.innerText = '✅ Synced to Server (Rev ' + CURRENT_HUB_REVISION + ') — All agents receive this automatically on the same link!';
             }
-            // Keep this tab aligned with merged server list
-            if (typeof pack.res.macrosCount === 'number') {
-              // refresh from server to pick up merge results
+            // FAST: do not re-download full hub after every save (was multi-second).
+            if (options.pullMacros === true && typeof pack.res.macrosCount === 'number') {
               return fetch('/api/hub-data').then(function(r) { return r.ok ? r.json() : null; }).then(function(hub) {
                 if (hub && Array.isArray(hub.masterMacros)) {
                   masterMacros = hub.masterMacros;
@@ -25549,12 +25564,12 @@ function initData() {
                   if (typeof initMacrosLibrary === 'function') initMacrosLibrary();
                   if (typeof populateMacroUpdaterDropdowns === 'function') populateMacroUpdaterDropdowns();
                 }
-                return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged };
+                return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged, fast: !!pack.res.fast };
               }).catch(function() {
-                return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged };
+                return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged, fast: !!pack.res.fast };
               });
             }
-            return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged };
+            return { ok: true, revision: CURRENT_HUB_REVISION, macrosMerged: !!pack.res.macrosMerged, fast: !!pack.res.fast };
           }
           var err = (pack.res && pack.res.error) ? pack.res.error : ('HTTP ' + pack.status);
           return { ok: false, error: err };
@@ -29568,6 +29583,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
           issueEl.appendChild(customOpt);
         }
         issueEl.value = node.issueType;
+        issueEl.setAttribute('data-last-issue', node.issueType);
       }
     }
 
@@ -29607,6 +29623,14 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       showFieldBoxes(['policy']);
     }
 
+    updateFormStagingPreview();
+  }
+
+  function onOfficialIssueTypeChanged() {
+    var issueEl = document.getElementById('agent-official-issue-type');
+    if (issueEl && issueEl.value) {
+      issueEl.setAttribute('data-last-issue', issueEl.value);
+    }
     updateFormStagingPreview();
   }
 
@@ -30026,16 +30050,35 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         }
       }
       if (selectedField === 'all' || selectedField === 'issue_type') {
-        if (issueType) {
+        var issueElLive = document.getElementById('agent-official-issue-type');
+        var issueResolved = issueType;
+        if ((!issueResolved || !String(issueResolved).trim()) && issueElLive) {
+          // Recover from searchable-select filter wiping .value
+          if (issueElLive.value) issueResolved = issueElLive.value;
+          else if (issueElLive.getAttribute('data-last-issue')) issueResolved = issueElLive.getAttribute('data-last-issue');
+        }
+        if (issueResolved && String(issueResolved).trim()) {
+          issueType = String(issueResolved).trim();
+          pathParts = issueType.split(' > ');
+          cat = pathParts[0] || 'Other';
+          subCat = pathParts[1] || '';
+          var leaf = pathParts.length >= 3 ? pathParts.slice(2).join(' > ') : (pathParts[1] || pathParts[0] || '');
           targetNode.issueType = issueType;
           targetNode.issue_category = cat;
           targetNode.issue_sub_category = subCat;
+          targetNode.issue_type_leaf = leaf;
         }
       }
+      // Always persist interaction type when present on form
+      var intEl = document.getElementById('agent-interaction-type');
+      if (intEl && intEl.value && (selectedField === 'all' || selectedField === 'escalation' || selectedField === 'issue_type')) {
+        targetNode.interaction_type = intEl.value;
+      }
+      targetNode._hubUpdatedAt = Date.now();
     }
 
-    // Persist country twin macros when editing an existing outcome node
-    if (!isNewScope && nodeId && nodeId !== '__NEW_BRANCH__' && cmsData.nodes[nodeId]) {
+    // Persist country twin macros ONLY when macro fields are in scope (avoids wiping on issue-type-only saves)
+    if (!isNewScope && nodeId && nodeId !== '__NEW_BRANCH__' && cmsData.nodes[nodeId] && (selectedField === 'all' || selectedField === 'macro')) {
       var ksaVal = (document.getElementById('agent-macro-ksa') || {}).value || '';
       var uaeVal = (document.getElementById('agent-macro-uae') || {}).value || '';
       if (ksaVal) {
@@ -30045,12 +30088,6 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
           var kO = ksaOpt.options[ksaOpt.selectedIndex];
           if (kO && kO.getAttribute('data-macro-id')) cmsData.nodes[nodeId].macro_id_ksa = kO.getAttribute('data-macro-id');
         }
-      } else if (cmsData.nodes[nodeId].macro_ksa) {
-        /* keep existing unless explicitly cleared via blank option */
-        if (document.getElementById('agent-macro-ksa')) {
-          delete cmsData.nodes[nodeId].macro_ksa;
-          delete cmsData.nodes[nodeId].macro_id_ksa;
-        }
       }
       if (uaeVal) {
         cmsData.nodes[nodeId].macro_uae = uaeVal.trim();
@@ -30059,9 +30096,6 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
           var uO = uaeOpt.options[uaeOpt.selectedIndex];
           if (uO && uO.getAttribute('data-macro-id')) cmsData.nodes[nodeId].macro_id_uae = uO.getAttribute('data-macro-id');
         }
-      } else if (document.getElementById('agent-macro-uae')) {
-        delete cmsData.nodes[nodeId].macro_uae;
-        delete cmsData.nodes[nodeId].macro_id_uae;
       }
     }
 
@@ -30072,13 +30106,17 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     activeTopic = topicId;
-    populateAgentDropdowns();
-    renderSidebarTopics();
-    renderCmsTable();
-    selectTopic(topicId);
+    // Immediate light refresh (keep form values); defer heavy CMS table rebuild
+    try { onTargetNodeChanged(); } catch (e) {}
+    try { renderSidebarTopics(); } catch (e) {}
+    try { if (activeTopic) selectTopic(activeTopic); } catch (e) {}
+    setTimeout(function() {
+      try { populateAgentDropdowns(); } catch (e) {}
+      try { renderCmsTable(); } catch (e) {}
+    }, 0);
 
     if (typeof setLocalhostPushStatus === 'function') setLocalhostPushStatus('Applying & syncing to localhost…', null);
-    pushLiveUpdateToServer('SOP Decision Tree Update').then(function(sync) {
+    pushLiveUpdateToServer('SOP Decision Tree Update', { fast: true }).then(function(sync) {
       if (sync && sync.ok) {
         if (typeof setLocalhostPushStatus === 'function') {
           setLocalhostPushStatus('Applied + saved to localhost · rev ' + (sync.revision || CURRENT_HUB_REVISION) + '. Publish when ready for agents.', true);
@@ -31080,7 +31118,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     refreshMacroDropdownCaches();
     if (typeof renderOutcomeMacroPreview === 'function') renderOutcomeMacroPreview();
     if (statusHtml) setMacroPersistStatus(statusHtml, false);
-    return pushLiveUpdateToServer(reasonLabel || 'Macro Library Sync').then(function(sync) {
+    return pushLiveUpdateToServer(reasonLabel || 'Macro Library Sync', { pullMacros: true, fast: true }).then(function(sync) {
       if (sync && sync.ok) {
         setMacroPersistStatus(
           '✅ <strong>Synced:</strong> ' + (reasonLabel || 'Macro Library Sync') +
@@ -31286,14 +31324,64 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   window.addEventListener('DOMContentLoaded', function() {
-    initMacrosData();
-    initMacrosLibrary();
-    enhanceAllDropdownsWithSearch();
-    initData();
-    validateGate();
-    renderArticles();
-    initDecisionStepChain();
-    populateAgentDropdowns();
+    // Show verification gate immediately; defer heavy JSON/UI work so the panel is responsive.
+    try { validateGate(); } catch (e) {}
+    // Paint first: upgrade background after idle
+    setTimeout(function() {
+      try {
+        var stage = document.getElementById('atlas-greek-stage');
+        if (!stage) return;
+        var dark = new Image();
+        dark.onload = function() {
+          if (document.documentElement.getAttribute('data-theme') !== 'light') {
+            stage.style.backgroundImage = "url('assets/atlas-atm-dark.jpg?v=fast1')";
+          }
+        };
+        dark.src = 'assets/atlas-atm-dark.jpg?v=fast1';
+        var light = new Image();
+        light.onload = function() {
+          if (document.documentElement.getAttribute('data-theme') === 'light') {
+            stage.style.backgroundImage = "url('assets/atlas-atm-light.jpg?v=fast1')";
+          }
+        };
+        light.src = 'assets/atlas-atm-light.jpg?v=fast1';
+      } catch (e) {}
+    }, 50);
+
+    function bootHeavy() {
+      initMacrosData();
+      initData();
+      // Prefer live hub_store on localhost for immediate Update Hub accuracy
+      if (window.location.protocol !== 'file:') {
+        fetch('/api/hub-data').then(function(r) { return r.ok ? r.json() : null; }).then(function(hub) {
+          if (hub && hub.cmsData) {
+            cmsData = hub.cmsData;
+            if (Array.isArray(hub.masterMacros)) masterMacros = hub.masterMacros;
+            if (hub.revision) CURRENT_HUB_REVISION = String(hub.revision);
+            try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
+            try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
+          }
+        }).catch(function() {}).finally(function() {
+          try { initMacrosLibrary(); } catch (e) {}
+          try { enhanceAllDropdownsWithSearch(); } catch (e) {}
+          try { renderArticles(); } catch (e) {}
+          try { initDecisionStepChain(); } catch (e) {}
+          try { populateAgentDropdowns(); } catch (e) {}
+          try { validateGate(); } catch (e) {}
+        });
+      } else {
+        try { initMacrosLibrary(); } catch (e) {}
+        try { enhanceAllDropdownsWithSearch(); } catch (e) {}
+        try { renderArticles(); } catch (e) {}
+        try { initDecisionStepChain(); } catch (e) {}
+        try { populateAgentDropdowns(); } catch (e) {}
+      }
+    }
+    if (window.requestIdleCallback) {
+      requestIdleCallback(bootHeavy, { timeout: 400 });
+    } else {
+      setTimeout(bootHeavy, 0);
+    }
   });
 
   
@@ -31328,6 +31416,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.onTargetNodeChanged = onTargetNodeChanged;
   window.onFieldSelectorChanged = onFieldSelectorChanged;
   window.updateFormStagingPreview = updateFormStagingPreview;
+  window.onOfficialIssueTypeChanged = onOfficialIssueTypeChanged;
   window.addStepNodeToBuilder = addStepNodeToBuilder;
   window.removeStepFromBuilder = removeStepFromBuilder;
   window.addOptionCardToStep = addOptionCardToStep;
@@ -31471,7 +31560,9 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       cmsData: cmsData,
       masterMacros: masterMacros || [],
       removedMacroIds: removed.ids || [],
-      removedMacroNames: removed.names || []
+      removedMacroNames: removed.names || [],
+      fast: false,
+      skipEmbed: false
     };
     fetch('/api/publish-agents', {
       method: 'POST',
