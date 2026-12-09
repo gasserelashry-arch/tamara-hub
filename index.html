@@ -2049,6 +2049,22 @@
       </div>
 
 
+
+      <!-- LOCALHOST SAVE + PUBLISH (no bat required from UI) -->
+      <div id="localhost-push-bar" style="position:sticky; top:0; z-index:40; margin-bottom:12px; padding:12px 14px; border-radius:10px; border:2px solid var(--gold-metallic); background:linear-gradient(135deg, rgba(74,0,130,0.92), rgba(16,185,129,0.22)); box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div style="min-width:220px;">
+            <div style="font-size:11px; font-weight:900; color:var(--gold-metallic); text-transform:uppercase; letter-spacing:0.04em;">Localhost Save &amp; Agent Publish</div>
+            <div id="localhost-push-status" style="font-size:11.5px; color:#fff; margin-top:3px; line-height:1.4;">Edit fields → Confirm &amp; Apply → Save to localhost → Publish to agent link. No manual .bat needed.</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btn-save-localhost" class="btn-copy" style="padding:11px 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff; border-color:#38bdf8;" onclick="window.saveToLocalhostHub()">💾 Save to localhost</button>
+            <button type="button" id="btn-publish-agents" class="btn-copy" style="padding:11px 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#10B981,#047857); color:#fff; border-color:#fff;" onclick="window.publishToAgentLink()">🚀 Publish to agent link</button>
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:10.5px; color:rgba(255,255,255,0.85);">1) Save writes <code>hub_store.json</code> + local <code>index.html</code> via <code>/api/save-hub</code>. 2) Publish runs the same pipeline as Publish_For_Agents.bat via <code>/api/publish-agents</code>.</div>
+      </div>
+
       <!-- ADMIN ONLY: Ops health lives in AI Update Hub (not shown to agents) -->
       <div id="ops-health-bar" style="margin-bottom:10px; padding:10px 12px; border:1px solid var(--border-soft); border-radius:8px; background:rgba(0,0,0,0.22);">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
@@ -2256,13 +2272,27 @@
             </div>
           </div>
 
-          <!-- MACRO BOX (DROPDOWN FROM 268 PROVIDED MACROS) -->
+          <!-- MACRO BOX — DEFAULT + KSA/UAE COUNTRY DROPDOWNS -->
           <div id="field-box-macro" style="margin-bottom:8px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-              <label id="agent-macro-select-label" style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); margin:0;">SALESFORCE / ZENDESK MACRO NAME (SELECT FROM LIBRARY)</label>
+              <label id="agent-macro-select-label" style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); margin:0;">SALESFORCE / ZENDESK MACRO (SELECT FROM LIBRARY)</label>
               <span id="agent-macro-lob-pill" style="font-size:10px; font-weight:800; color:var(--accent-green);">LOB: Customer Care</span>
             </div>
-            <select id="agent-macro-name" class="sidebar-search" style="margin:0; width:100%; font-size:12px; font-weight:700; border-color:var(--gold-metallic);" onchange="window.onAgentMacroDropdownChanged()"></select>
+            <div style="margin-bottom:6px;">
+              <span style="font-size:9.5px; color:var(--text-muted); display:block; margin-bottom:2px;">DEFAULT / ACTIVE MACRO (used when country twin not set)</span>
+              <select id="agent-macro-name" class="sidebar-search" style="margin:0; width:100%; font-size:12px; font-weight:700; border-color:var(--gold-metallic);" onchange="window.onAgentMacroDropdownChanged()"></select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <span style="font-size:9.5px; font-weight:800; color:#f0b429; display:block; margin-bottom:2px;">🇸🇦 KSA MACRO</span>
+                <select id="agent-macro-ksa" class="sidebar-search" style="margin:0; width:100%; font-size:11.5px; font-weight:700; border-color:#f0b429;" onchange="window.onCountryMacroDropdownChanged('KSA')"></select>
+              </div>
+              <div>
+                <span style="font-size:9.5px; font-weight:800; color:#38bdf8; display:block; margin-bottom:2px;">🇦🇪 UAE MACRO</span>
+                <select id="agent-macro-uae" class="sidebar-search" style="margin:0; width:100%; font-size:11.5px; font-weight:700; border-color:#38bdf8;" onchange="window.onCountryMacroDropdownChanged('UAE')"></select>
+              </div>
+            </div>
+            <div style="margin-top:5px; font-size:10.5px; color:var(--text-muted);">Work Flow country switch uses these. Leave blank to keep Default only.</div>
           </div>
 
           <!-- ISSUE TYPE BOX -->
@@ -29248,6 +29278,19 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
     syncSearchableOptionSource(sel);
     onAgentMacroDropdownChanged(true);
+    // Keep country twin dropdowns in sync when available
+    if (typeof fillMacroSelectEl === 'function') {
+      var ksaSel = document.getElementById('agent-macro-ksa');
+      var uaeSel = document.getElementById('agent-macro-uae');
+      var nodeIdHint = (document.getElementById('agent-target-node-select') || {}).value;
+      var nodeHint = (cmsData && cmsData.nodes && nodeIdHint && cmsData.nodes[nodeIdHint]) ? cmsData.nodes[nodeIdHint] : null;
+      fillMacroSelectEl(ksaSel, nodeHint ? (nodeHint.macro_ksa || '') : '', '', '— Same as Default / none —');
+      fillMacroSelectEl(uaeSel, nodeHint ? (nodeHint.macro_uae || '') : '', '', '— Same as Default / none —');
+      if (typeof enhanceAllDropdownsWithSearch === 'function') {
+        if (ksaSel) attachSearchBarToSelect(ksaSel);
+        if (uaeSel) attachSearchBarToSelect(uaeSel);
+      }
+    }
   }
 
   function onAgentMacroDropdownChanged(skipStaging) {
@@ -29376,7 +29419,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function refreshMacroDropdownCaches() {
-    ['agent-macro-name', 'macro-upd-select', 'macros-name-dropdown'].forEach(function(id) {
+    ['agent-macro-name', 'agent-macro-ksa', 'agent-macro-uae', 'macro-upd-select', 'macros-name-dropdown'].forEach(function(id) {
       var el = document.getElementById(id);
       if (!el) return;
       syncSearchableOptionSource(el);
@@ -29504,6 +29547,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       var intTypeEl = document.getElementById('agent-interaction-type');
       if (intTypeEl) intTypeEl.value = node.interaction_type || 'Inquiry';
       if (macroEl) populateAgentMacroSelectOptions(node.macro || '', node.macro_lob || '');
+      if (typeof fillMacroSelectEl === 'function') {
+        fillMacroSelectEl(document.getElementById('agent-macro-ksa'), node.macro_ksa || '', '', '— Same as Default / none —');
+        fillMacroSelectEl(document.getElementById('agent-macro-uae'), node.macro_uae || '', '', '— Same as Default / none —');
+      }
 
       if (issueEl && node.issueType) {
         // Ensure option exists in dropdown even if custom
@@ -29987,22 +30034,66 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       }
     }
 
+    // Persist country twin macros when editing an existing outcome node
+    if (!isNewScope && nodeId && nodeId !== '__NEW_BRANCH__' && cmsData.nodes[nodeId]) {
+      var ksaVal = (document.getElementById('agent-macro-ksa') || {}).value || '';
+      var uaeVal = (document.getElementById('agent-macro-uae') || {}).value || '';
+      if (ksaVal) {
+        cmsData.nodes[nodeId].macro_ksa = ksaVal.trim();
+        var ksaOpt = document.getElementById('agent-macro-ksa');
+        if (ksaOpt && ksaOpt.selectedIndex >= 0) {
+          var kO = ksaOpt.options[ksaOpt.selectedIndex];
+          if (kO && kO.getAttribute('data-macro-id')) cmsData.nodes[nodeId].macro_id_ksa = kO.getAttribute('data-macro-id');
+        }
+      } else if (cmsData.nodes[nodeId].macro_ksa) {
+        /* keep existing unless explicitly cleared via blank option */
+        if (document.getElementById('agent-macro-ksa')) {
+          delete cmsData.nodes[nodeId].macro_ksa;
+          delete cmsData.nodes[nodeId].macro_id_ksa;
+        }
+      }
+      if (uaeVal) {
+        cmsData.nodes[nodeId].macro_uae = uaeVal.trim();
+        var uaeOpt = document.getElementById('agent-macro-uae');
+        if (uaeOpt && uaeOpt.selectedIndex >= 0) {
+          var uO = uaeOpt.options[uaeOpt.selectedIndex];
+          if (uO && uO.getAttribute('data-macro-id')) cmsData.nodes[nodeId].macro_id_uae = uO.getAttribute('data-macro-id');
+        }
+      } else if (document.getElementById('agent-macro-uae')) {
+        delete cmsData.nodes[nodeId].macro_uae;
+        delete cmsData.nodes[nodeId].macro_id_uae;
+      }
+    }
+
     try {
       localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData));
     } catch(e) {
       console.warn("Storage save warning:", e);
     }
 
-    pushLiveUpdateToServer('SOP Decision Tree Update');
     activeTopic = topicId;
     populateAgentDropdowns();
     renderSidebarTopics();
     renderCmsTable();
     selectTopic(topicId);
 
-    if (!silentMode) {
-      alert("🎉 SUCCESS! Applied update live in Decision Hub!");
-    }
+    if (typeof setLocalhostPushStatus === 'function') setLocalhostPushStatus('Applying & syncing to localhost…', null);
+    pushLiveUpdateToServer('SOP Decision Tree Update').then(function(sync) {
+      if (sync && sync.ok) {
+        if (typeof setLocalhostPushStatus === 'function') {
+          setLocalhostPushStatus('Applied + saved to localhost · rev ' + (sync.revision || CURRENT_HUB_REVISION) + '. Publish when ready for agents.', true);
+        }
+        if (!silentMode) {
+          alert('✅ Applied AND saved to localhost (rev ' + (sync.revision || CURRENT_HUB_REVISION) + ').\n\nClick “Publish to agent link” for GitHub Pages agents — no .bat needed.');
+        }
+      } else {
+        var why = (sync && sync.error) ? sync.error : 'unknown sync failure';
+        if (typeof setLocalhostPushStatus === 'function') setLocalhostPushStatus('Applied in browser only — localhost sync FAILED: ' + why, false);
+        if (!silentMode) {
+          alert('⚠️ Update applied in this browser, but localhost sync FAILED.\nReason: ' + why + '\n\nKeep the local server running, unlock again, then click Save to localhost.');
+        }
+      }
+    });
     return topicId;
   }
 
@@ -31272,7 +31363,147 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.renderBeforeEscalatingPanel = renderBeforeEscalatingPanel;
   window.toggleBeforeEscalatingPanel = toggleBeforeEscalatingPanel;
   window.downloadSelfContainedHtml = downloadSelfContainedHtml;
+
+  function setLocalhostPushStatus(msg, ok) {
+    var el = document.getElementById('localhost-push-status');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.color = ok === false ? '#fca5a5' : (ok === true ? '#86efac' : '#fff');
+  }
+
+  function fillMacroSelectEl(sel, selectedMacroName, preferredLob, emptyLabel) {
+    if (!sel) return;
+    if (!masterMacros) initMacrosData();
+    var targetVal = (selectedMacroName !== undefined && selectedMacroName !== null) ? String(selectedMacroName) : (sel.value || '');
+    sel.innerHTML = '';
+    if (emptyLabel) {
+      var blank = document.createElement('option');
+      blank.value = '';
+      blank.innerText = emptyLabel;
+      sel.appendChild(blank);
+    }
+    masterMacros.forEach(function(m) {
+      var opt = document.createElement('option');
+      opt.value = m.name;
+      opt.setAttribute('data-macro-id', m.id || '');
+      opt.setAttribute('data-macro-lob', m.lob || 'Customer Care');
+      opt.setAttribute('data-macro-channel', m.channel || '');
+      opt.innerText = m.name + ' [' + (m.lob || 'Customer Care') + ' • ' + (m.id || '') + ']';
+      sel.appendChild(opt);
+    });
+    if (targetVal) {
+      var matchedIdx = -1;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === targetVal) {
+          if (!preferredLob || sel.options[i].getAttribute('data-macro-lob') === preferredLob) {
+            matchedIdx = i;
+            break;
+          }
+          if (matchedIdx === -1) matchedIdx = i;
+        }
+      }
+      if (matchedIdx >= 0) sel.selectedIndex = matchedIdx;
+      else {
+        var customOpt = document.createElement('option');
+        customOpt.value = targetVal;
+        customOpt.innerText = targetVal + ' (custom / not in library)';
+        customOpt.setAttribute('data-macro-id', '');
+        customOpt.setAttribute('data-macro-lob', preferredLob || 'Customer Care');
+        sel.insertBefore(customOpt, emptyLabel ? sel.options[1] || null : sel.firstChild);
+        sel.value = targetVal;
+      }
+    } else if (emptyLabel) {
+      sel.value = '';
+    }
+    syncSearchableOptionSource(sel);
+  }
+
+  function onCountryMacroDropdownChanged(which) {
+    updateFormStagingPreview();
+  }
+
+  function saveToLocalhostHub(passwordConfirmed) {
+    if (!isAgentHubUnlocked) {
+      alert('Unlock AI Update Hub first.');
+      return;
+    }
+    if (!passwordConfirmed) {
+      requestConfirmedSave('Enter admin password to SAVE this hub to localhost (hub_store + local index):', function() {
+        saveToLocalhostHub(true);
+      });
+      return;
+    }
+    setLocalhostPushStatus('Saving to localhost…', null);
+    try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
+    pushLiveUpdateToServer('Save to localhost (UI button)').then(function(sync) {
+      if (sync && sync.ok) {
+        setLocalhostPushStatus('Saved to localhost · rev ' + (sync.revision || CURRENT_HUB_REVISION) + '. Agents on Pages still need Publish.', true);
+        alert('✅ Saved to localhost hub_store / local index.\nRevision: ' + (sync.revision || CURRENT_HUB_REVISION) + '\n\nClick Publish to agent link when ready for GitHub Pages agents.');
+      } else {
+        var why = (sync && sync.error) ? sync.error : 'unknown';
+        setLocalhostPushStatus('Localhost save FAILED: ' + why, false);
+        alert('❌ Localhost save failed: ' + why + '\n\nKeep Start_Tamara_Hub_Server.bat running and stay unlocked.');
+      }
+    });
+  }
+
+  function publishToAgentLink(passwordConfirmed) {
+    if (!isAgentHubUnlocked) {
+      alert('Unlock AI Update Hub first.');
+      return;
+    }
+    if (!passwordConfirmed) {
+      requestConfirmedSave('Enter admin password to PUBLISH to the permanent agent link (GitHub Pages):', function() {
+        publishToAgentLink(true);
+      });
+      return;
+    }
+    if (!sessionAdminPass) {
+      alert('Admin session password missing — unlock again.');
+      return;
+    }
+    setLocalhostPushStatus('Publishing to agent link… (may take up to 1–2 min)', null);
+    var removed = (typeof loadRemovedMacroRegistry === 'function') ? loadRemovedMacroRegistry() : { ids: [], names: [] };
+    var payload = {
+      password: sessionAdminPass,
+      message: 'Publish from localhost Update Hub',
+      cmsData: cmsData,
+      masterMacros: masterMacros || [],
+      removedMacroIds: removed.ids || [],
+      removedMacroNames: removed.names || []
+    };
+    fetch('/api/publish-agents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r) {
+      return r.json().then(function(res) { return { httpOk: r.ok, res: res || {} }; }).catch(function() {
+        return { httpOk: r.ok, res: {} };
+      });
+    }).then(function(pack) {
+      if (pack.httpOk && pack.res && pack.res.ok) {
+        CURRENT_HUB_REVISION = String(pack.res.revision || CURRENT_HUB_REVISION);
+        setLocalhostPushStatus('Published to agent link · rev ' + CURRENT_HUB_REVISION, true);
+        alert('✅ Published to agent link.\nRevision: ' + CURRENT_HUB_REVISION + '\nURL: ' + (pack.res.agentUrl || 'https://gasserelashry-arch.github.io/tamara-hub/') + '\n\nAgents: hard-refresh / Reload published hub if they still see old content.');
+      } else {
+        var why = (pack.res && pack.res.error) ? pack.res.error : 'Publish failed';
+        var tail = (pack.res && pack.res.logTail) ? ('\n\nLog tail:\n' + pack.res.logTail.slice(-1200)) : '';
+        setLocalhostPushStatus('Publish FAILED: ' + why, false);
+        alert('❌ Publish failed: ' + why + tail);
+      }
+    }).catch(function(err) {
+      setLocalhostPushStatus('Publish FAILED: server not reachable', false);
+      alert('❌ Publish failed — local Atlas server not reachable.\n' + (err && err.message ? err.message : ''));
+    });
+  }
+
+
   window.pushLiveUpdateToServer = pushLiveUpdateToServer;
+  window.saveToLocalhostHub = saveToLocalhostHub;
+  window.publishToAgentLink = publishToAgentLink;
+  window.onCountryMacroDropdownChanged = onCountryMacroDropdownChanged;
+  window.setLocalhostPushStatus = setLocalhostPushStatus;
   window.unlockAgentHub = unlockAgentHub;
   window.lockAgentHub = lockAgentHub;
   window.togglePasswordVisibility = togglePasswordVisibility;

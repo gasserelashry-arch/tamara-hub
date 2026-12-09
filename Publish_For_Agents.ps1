@@ -1,6 +1,7 @@
 ﻿# Publish latest hub (embedded data) to the permanent free agent link (GitHub Pages).
 # No payment. Laptop can be off after publish — agents keep the same URL.
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'  # git CRLF warnings must not abort publish
+$PSNativeCommandUseErrorActionPreference = $false
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
 
@@ -48,7 +49,7 @@ try {
 } catch {}
 
 # Only publish hub files — ignore local helper scripts / reports (they are not the agent site).
-git add -- index.html PUBLIC_LINK.txt Publish_For_Agents.ps1 Publish_For_Agents.bat assets/atlas-greek-option-b.jpg assets/atlas-greek-bg-plate.jpg assets/atlas-greek-option-light.jpg assets/atlas-atm-dark.jpg assets/atlas-atm-light.jpg assets/greek-meander-light.svg assets/greek-meander-dark.svg assets/greek-meander-nav.svg assets/greek-meander-banner-gold.svg 2>$null
+git add -- index.html PUBLIC_LINK.txt Publish_For_Agents.ps1 Publish_For_Agents.bat assets/atlas-greek-option-b.jpg assets/atlas-greek-bg-plate.jpg assets/atlas-greek-option-light.jpg assets/atlas-atm-dark.jpg assets/atlas-atm-light.jpg assets/greek-meander-light.svg assets/greek-meander-dark.svg assets/greek-meander-nav.svg assets/greek-meander-banner-gold.svg 2>&1 | Out-Null
 
 # One-off author for this commit only (does NOT change global git config).
 $gitAuthorName = 'gasser.elashry'
