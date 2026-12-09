@@ -16092,7 +16092,6 @@
     "Smart Membership > N/A > N/A",
     "Tamara Card > N/A > N/A",
     "Tamara Card > N/A > Tamara Card Management",
-    "Tamara card > NA > Card Usage, Eligibility & Benefits",
     "Tamara Card > Tamara Card Management > Apple Pay / Google Pay",
     "Tamara Card > Tamara Card Management > Cannot Activate Tamara Card",
     "Tamara Card > Tamara Card Management > Cannot View Tamara Card Details",
@@ -16119,7 +16118,24 @@
       "macro": "External Dispute - First Interaction",
       "requiresTierBp": true,
       "escalationTemplate": "CLAIMS SLA FLOW\n1) Confirm claim situation (not Claims Fraud Flags)\n2) Is the order TIME-SENSITIVE? Flight/hotel ≥30 min; consumable ≥3h; else not TS / 72h\n3) Select Merchant Tier (T0 / T1 / T2 / T3)\n4) Select Buyer Protection Yes/No\n5) Use Comms SLA with customer; keep Action SLA internal only",
-      "_escalation_source": "Claims Guidelines — Merchant Tier + BP Eligibility"
+      "_escalation_source": "Claims Guidelines — Merchant Tier + BP Eligibility",
+      "top10Rank": 1,
+      "keywords": [
+        "claim",
+        "sla",
+        "tier",
+        "buyer protection",
+        "bp",
+        "comms",
+        "merchant",
+        "buyer",
+        "protection",
+        "claims",
+        "order",
+        "dispute",
+        "matrix",
+        "trf"
+      ]
     },
     {
       "id": "TRF_2_1",
@@ -16133,7 +16149,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "tahaqaq",
+        "id failure",
+        "nid",
+        "for",
+        "failure",
+        "account",
+        "verification",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_3_1",
@@ -16143,11 +16171,26 @@
       "category": "Account",
       "situation": "For any sign up/registration issues",
       "issueFull": "Account > Registration & login\n\nFor any sign up/registration issues",
-      "sla": "3 business days                                       5 business days for app issues",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "top10Rank": 7,
+      "keywords": [
+        "signup",
+        "registration",
+        "sign up",
+        "account",
+        "for",
+        "any",
+        "sign",
+        "issues",
+        "login",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_4_1",
@@ -16157,11 +16200,25 @@
       "category": "Account",
       "situation": "For any other login issues",
       "issueFull": "Account > Registration & login\n\nFor any other login issues",
-      "sla": "3 business days                                       5 business days for app issues",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "login",
+        "access",
+        "otp",
+        "for",
+        "any",
+        "other",
+        "issues",
+        "account",
+        "registration",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_5_1",
@@ -16171,11 +16228,23 @@
       "category": "Other",
       "situation": "For app issues",
       "issueFull": "Other > About Tamara (General)\n\nFor app issues",
-      "sla": "3 business days                                       5 business days for app issues",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "for",
+        "app",
+        "issues",
+        "other",
+        "about",
+        "tamara",
+        "general",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_6_1",
@@ -16189,7 +16258,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "jailbroken",
+        "rooted",
+        "device",
+        "other",
+        "feedback",
+        "about",
+        "tamara",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_7_1",
@@ -16203,7 +16284,37 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "top10Rank": 2,
+      "keywords": [
+        "refund",
+        "not triggered",
+        "cancel",
+        "missing refund",
+        "has",
+        "not",
+        "been",
+        "triggered",
+        "refunds",
+        "and",
+        "cancellations",
+        "late",
+        "processed",
+        "incorrect",
+        "amount",
+        "loan",
+        "matching",
+        "the",
+        "order",
+        "status",
+        "verify",
+        "hub",
+        "mismatch",
+        "confirmed",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_7_2",
@@ -16217,7 +16328,35 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "keywords": [
+        "incorrect",
+        "wrong amount",
+        "refund amount",
+        "refund",
+        "amount",
+        "refunds",
+        "and",
+        "cancellations",
+        "late",
+        "not",
+        "processed",
+        "has",
+        "been",
+        "triggered",
+        "loan",
+        "matching",
+        "the",
+        "order",
+        "status",
+        "verify",
+        "hub",
+        "mismatch",
+        "confirmed",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_7_3",
@@ -16231,7 +16370,33 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "keywords": [
+        "loan",
+        "not",
+        "matching",
+        "the",
+        "order",
+        "status",
+        "verify",
+        "and",
+        "hub",
+        "mismatch",
+        "confirmed",
+        "refunds",
+        "cancellations",
+        "late",
+        "refund",
+        "processed",
+        "has",
+        "been",
+        "triggered",
+        "incorrect",
+        "amount",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_8_1",
@@ -16240,12 +16405,28 @@
       "lob": "Customer Care",
       "category": "Smart",
       "situation": "Smart Membership > Statement",
-      "issueFull": "Smart\n\n- Smart Membership > Statement \n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
+      "issueFull": "Smart\n\n- Smart Membership > Statement\n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
       "sla": "7 days (3 days for multiple charges with no subscription benefit)",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "smart",
+        "membership",
+        "statement",
+        "how",
+        "subscribe",
+        "unsubscribe",
+        "about",
+        "tamara",
+        "benefits",
+        "cashback",
+        "issue",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_8_2",
@@ -16254,12 +16435,28 @@
       "lob": "Customer Care",
       "category": "Smart",
       "situation": "Smart Membership > How to subscribe",
-      "issueFull": "Smart\n\n- Smart Membership > Statement \n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
+      "issueFull": "Smart\n\n- Smart Membership > Statement\n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
       "sla": "7 days (3 days for multiple charges with no subscription benefit)",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "smart",
+        "membership",
+        "how",
+        "subscribe",
+        "statement",
+        "unsubscribe",
+        "about",
+        "tamara",
+        "benefits",
+        "cashback",
+        "issue",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_8_3",
@@ -16268,12 +16465,28 @@
       "lob": "Customer Care",
       "category": "Smart",
       "situation": "Smart Membership > How to unsubscribe",
-      "issueFull": "Smart\n\n- Smart Membership > Statement \n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
+      "issueFull": "Smart\n\n- Smart Membership > Statement\n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
       "sla": "7 days (3 days for multiple charges with no subscription benefit)",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "smart",
+        "membership",
+        "how",
+        "unsubscribe",
+        "statement",
+        "subscribe",
+        "about",
+        "tamara",
+        "benefits",
+        "cashback",
+        "issue",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_8_4",
@@ -16282,12 +16495,28 @@
       "lob": "Customer Care",
       "category": "Smart",
       "situation": "Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
-      "issueFull": "Smart\n\n- Smart Membership > Statement \n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
+      "issueFull": "Smart\n\n- Smart Membership > Statement\n- Smart Membership > How to subscribe\n- Smart Membership > How to unsubscribe\n- Smart Membership > About Tamara Smart Membership & Benefits (Cashback issue)",
       "sla": "7 days (3 days for multiple charges with no subscription benefit)",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "smart",
+        "membership",
+        "about",
+        "tamara",
+        "benefits",
+        "cashback",
+        "issue",
+        "statement",
+        "how",
+        "subscribe",
+        "unsubscribe",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_9_1",
@@ -16297,11 +16526,34 @@
       "category": "Due Date Preference",
       "situation": "Account > Due Date Preference> General inquiries",
       "issueFull": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
+      "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "due",
+        "date",
+        "preference",
+        "general",
+        "inquiries",
+        "not",
+        "saved",
+        "opt",
+        "out",
+        "lock",
+        "issue",
+        "missing",
+        "email",
+        "sms",
+        "wrong",
+        "new",
+        "order",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_9_2",
@@ -16311,11 +16563,34 @@
       "category": "Due Date Preference",
       "situation": "Account > Due Date Preference> Preference not saved",
       "issueFull": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
+      "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "due",
+        "date",
+        "preference",
+        "not",
+        "saved",
+        "general",
+        "inquiries",
+        "opt",
+        "out",
+        "lock",
+        "issue",
+        "missing",
+        "email",
+        "sms",
+        "wrong",
+        "new",
+        "order",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_9_3",
@@ -16325,11 +16600,34 @@
       "category": "Due Date Preference",
       "situation": "Account >Due Date Preference > Opt-out or lock issue",
       "issueFull": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
+      "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "due",
+        "date",
+        "preference",
+        "opt",
+        "out",
+        "lock",
+        "issue",
+        "general",
+        "inquiries",
+        "not",
+        "saved",
+        "missing",
+        "email",
+        "sms",
+        "wrong",
+        "new",
+        "order",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_9_4",
@@ -16339,11 +16637,34 @@
       "category": "Due Date Preference",
       "situation": "Account > Due Date Preference> Missing email or SMS",
       "issueFull": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
+      "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "due",
+        "date",
+        "preference",
+        "missing",
+        "email",
+        "sms",
+        "general",
+        "inquiries",
+        "not",
+        "saved",
+        "opt",
+        "out",
+        "lock",
+        "issue",
+        "wrong",
+        "new",
+        "order",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_9_5",
@@ -16353,11 +16674,34 @@
       "category": "Due Date Preference",
       "situation": "Account > Due Date Preference> Wrong due date on new order",
       "issueFull": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-      "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
+      "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "due",
+        "date",
+        "preference",
+        "wrong",
+        "new",
+        "order",
+        "general",
+        "inquiries",
+        "not",
+        "saved",
+        "opt",
+        "out",
+        "lock",
+        "issue",
+        "missing",
+        "email",
+        "sms",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_10_1",
@@ -16370,8 +16714,24 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Payment Technical Issues\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n• Scenarios & Resolution1- Pending dues on the Customer Detail page do not match the pending dues on the Payments tab.2- | Pending dues are in negative.3- Order status is Fully Captured while the payment is Fully Refunded (rare case).4- In Fully paid orders the captured amount is NOT equal to the paid amount5- Duplicat\n• Escalation Steps\n• Support steps Support scenarios:Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseIssue type --> Payment > other\n• Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | Response | Payment Link FeatureCustomers' Journey | Creating a New Payment Link Steps | Vulnerable Customers PolicyTamara policy | Guidance for Handling Sensitive Cases with Vulnerable Customers\n• STEP 1 | → | IF YES | IF NO | STEP 2 | → | IF YES | IF NO\n• Escalation Steps\n• Scenarios and Resolution stepsScenario 1 → First-degree relative/friend reports the death and requests to settle outstanding dues OR no pending dues.Step 1 → | IF YES | IF NOStep 2 → | IF YES | IF NOStep 3 → Response → | Go To Step 4Step 4 → Response → | Go To Step 5 Step 5 → | Response\n• Scenario 2️ → First-degree relative/friend contacts us to report the death and requests to write off the outstanding dues (No withdrawable funds exist).Step 1 → IF YES | IF NOStep 2 → Response Scenario 3 → Write-Off Request + Refund of Wallet Funds (Charged After Death and/or Wallet Balance Exists)\nStep 1 → | IF YES | IF NOStep 2 → ResponseEscalation Steps | Profanity ProcessProfanity ProcessCustomer behavior | → | ResolutionCustomer behavior | → | ResolutionCustomer behavior | → | Resolution | Manager Escalation PolicyAdvisors handling process | De-escalation Callback process : Phone | Chat | Email Manager Escal\n• Collection ProcessCollection Agencies Working with Tamara | - Before the due date | - After the due date (Recovery)Edge Case → | What to do? | Escalation scenarios. : Action: Once resolved, Collections will update the case on SF and close the case. Scenario → | ActionScenario → | ActionScenario → | ActionScenario → |\n• Payment Breakdown\n• Wallet down payment\n• Choose the Right Issue Type\n• Issue Type\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Unrecorded Charges escalation steps"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Unrecorded charges > Payment authorization failed\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: - Payment > Unrecorded charges > Payment not reflected\n- Payment > Unrecorded charges > Payment authorization failed\n- Payment > Unrecorded charges > Other unrecorded charge issues\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB Unrecorded Charges escalation steps",
+      "top10Rank": 9,
+      "keywords": [
+        "payment",
+        "authorization",
+        "failed",
+        "unrecorded",
+        "charges",
+        "not",
+        "reflected",
+        "other",
+        "charge",
+        "issues",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_10_2",
@@ -16384,8 +16744,23 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Payment Technical Issues\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n• Scenarios & Resolution1- Pending dues on the Customer Detail page do not match the pending dues on the Payments tab.2- | Pending dues are in negative.3- Order status is Fully Captured while the payment is Fully Refunded (rare case).4- In Fully paid orders the captured amount is NOT equal to the paid amount5- Duplicat\n• Escalation Steps\n• Support steps Support scenarios:Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseIssue type --> Payment > other\n• Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | Response | Payment Link FeatureCustomers' Journey | Creating a New Payment Link Steps | Vulnerable Customers PolicyTamara policy | Guidance for Handling Sensitive Cases with Vulnerable Customers\n• STEP 1 | → | IF YES | IF NO | STEP 2 | → | IF YES | IF NO\n• Escalation Steps\n• Scenarios and Resolution stepsScenario 1 → First-degree relative/friend reports the death and requests to settle outstanding dues OR no pending dues.Step 1 → | IF YES | IF NOStep 2 → | IF YES | IF NOStep 3 → Response → | Go To Step 4Step 4 → Response → | Go To Step 5 Step 5 → | Response\n• Scenario 2️ → First-degree relative/friend contacts us to report the death and requests to write off the outstanding dues (No withdrawable funds exist).Step 1 → IF YES | IF NOStep 2 → Response Scenario 3 → Write-Off Request + Refund of Wallet Funds (Charged After Death and/or Wallet Balance Exists)\nStep 1 → | IF YES | IF NOStep 2 → ResponseEscalation Steps | Profanity ProcessProfanity ProcessCustomer behavior | → | ResolutionCustomer behavior | → | ResolutionCustomer behavior | → | Resolution | Manager Escalation PolicyAdvisors handling process | De-escalation Callback process : Phone | Chat | Email Manager Escal\n• Collection ProcessCollection Agencies Working with Tamara | - Before the due date | - After the due date (Recovery)Edge Case → | What to do? | Escalation scenarios. : Action: Once resolved, Collections will update the case on SF and close the case. Scenario → | ActionScenario → | ActionScenario → | ActionScenario → |\n• Payment Breakdown\n• Wallet down payment\n• Choose the Right Issue Type\n• Issue Type\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Unrecorded Charges escalation steps"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Unrecorded charges > Other unrecorded charge issues\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: - Payment > Unrecorded charges > Payment not reflected\n- Payment > Unrecorded charges > Payment authorization failed\n- Payment > Unrecorded charges > Other unrecorded charge issues\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB Unrecorded Charges escalation steps",
+      "keywords": [
+        "payment",
+        "unrecorded",
+        "charges",
+        "other",
+        "charge",
+        "issues",
+        "not",
+        "reflected",
+        "authorization",
+        "failed",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_11_1",
@@ -16398,8 +16773,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Pending dues on the Customer Detail page do not match with Payments tab\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "payment",
+        "other",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully",
+        "paid",
+        "orders",
+        "aptured"
+      ]
     },
     {
       "id": "TRF_11_2",
@@ -16412,8 +16813,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Order > Placing an Order > In Store - did not receive the payment link SMS\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "order",
+        "placing",
+        "store",
+        "did",
+        "not",
+        "receive",
+        "the",
+        "payment",
+        "link",
+        "sms",
+        "other",
+        "pending",
+        "dues",
+        "customer",
+        "detail",
+        "page",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "fully",
+        "paid",
+        "orders",
+        "aptured"
+      ]
     },
     {
       "id": "TRF_11_3",
@@ -16426,8 +16853,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Fully paid orders (aptured amount NOT equal to paid amount)\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "fully",
+        "paid",
+        "orders",
+        "aptured",
+        "amount",
+        "not",
+        "equal",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive"
+      ]
     },
     {
       "id": "TRF_11_4",
@@ -16440,8 +16893,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Issues while placing an order in store (that are not listed)\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "issues",
+        "while",
+        "placing",
+        "order",
+        "store",
+        "that",
+        "are",
+        "not",
+        "listed",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "did",
+        "receive",
+        "link"
+      ]
     },
     {
       "id": "TRF_11_5",
@@ -16454,8 +16933,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Issues while placing an order online (that are not listed)\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "issues",
+        "while",
+        "placing",
+        "order",
+        "online",
+        "that",
+        "are",
+        "not",
+        "listed",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "store",
+        "did",
+        "receive"
+      ]
     },
     {
       "id": "TRF_11_6",
@@ -16468,8 +16973,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Complaints related to paying using wallet credit\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "complaints",
+        "related",
+        "paying",
+        "using",
+        "wallet",
+        "credit",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive"
+      ]
     },
     {
       "id": "TRF_11_7",
@@ -16482,8 +17013,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — The third installment is paid before the second\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "the",
+        "third",
+        "installment",
+        "paid",
+        "before",
+        "second",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link"
+      ]
     },
     {
       "id": "TRF_11_8",
@@ -16496,8 +17053,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — For false pending dues/payment reminders\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "for",
+        "false",
+        "pending",
+        "dues",
+        "payment",
+        "reminders",
+        "other",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully"
+      ]
     },
     {
       "id": "TRF_11_9",
@@ -16510,8 +17093,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Autocharge > Other\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "payment",
+        "autocharge",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully",
+        "paid",
+        "orders"
+      ]
     },
     {
       "id": "TRF_11_10",
@@ -16524,8 +17133,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Pending dues are in negative\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "pending",
+        "dues",
+        "are",
+        "negative",
+        "payment",
+        "other",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully",
+        "paid"
+      ]
     },
     {
       "id": "TRF_11_11",
@@ -16538,8 +17173,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Wallet amount issue\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "wallet",
+        "amount",
+        "issue",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully"
+      ]
     },
     {
       "id": "TRF_11_12",
@@ -16552,8 +17213,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Late fee\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "payment",
+        "late",
+        "fee",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully",
+        "paid"
+      ]
     },
     {
       "id": "TRF_11_13",
@@ -16566,8 +17253,34 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Pay in Full issue\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Other\n\n- Pending dues on the Customer Detail page do not match with Payments tab\n- Order > Placing an Order > In Store - did not receive the payment link SMS\n- Fully paid orders (aptured amount NOT equal to paid amount)\n- Issues while placing an order in store (that are not listed)\n- Issues while placing an order online (that are not listed)\n- Complaints related to paying using wallet credit\n- The third installment is paid before the second\n- For false pending dues/payment reminders\n- Payment > Autocharge > Other\n- Pending dues are in negative\n- Wallet amount issue\n- Payment > Late fee\n- Pay in Full issue\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "pay",
+        "full",
+        "issue",
+        "payment",
+        "other",
+        "pending",
+        "dues",
+        "the",
+        "customer",
+        "detail",
+        "page",
+        "not",
+        "match",
+        "with",
+        "payments",
+        "tab",
+        "order",
+        "placing",
+        "store",
+        "did",
+        "receive",
+        "link",
+        "sms",
+        "fully"
+      ]
     },
     {
       "id": "TRF_12_1",
@@ -16581,7 +17294,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: lavender_membership",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "smart",
+        "membership",
+        "free",
+        "tier",
+        "lavender",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_13_1",
@@ -16595,7 +17318,14 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "passcode",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_14_1",
@@ -16609,7 +17339,20 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: expired_order",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "top10Rank": 3,
+      "keywords": [
+        "stuck",
+        "order",
+        "cannot see",
+        "approved",
+        "placing",
+        "cannot",
+        "see",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_15_1",
@@ -16623,7 +17366,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "keywords": [
+        "incorrect",
+        "refund amount",
+        "refunds",
+        "and",
+        "cancellations",
+        "refund",
+        "amount",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_16_1",
@@ -16637,7 +17392,22 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "top10Rank": 4,
+      "keywords": [
+        "late",
+        "refund",
+        "not processed",
+        "timeline",
+        "refunds",
+        "and",
+        "cancellations",
+        "not",
+        "processed",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_17_1",
@@ -16650,8 +17420,17 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Unrecognized Charges\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nStep1: In the payment tab, confirm if the payment is reflected. Step2: In the payment tab, confirm if the payment is reflected. | → OutcomeStep 3: Did you find the payment on the CS panel? | → IF YES | IF NOStep 4: Copy the customer's ID and paste it in the CS hub payment dashboard. Step 5:- In the Attempt date field, \nStep 6: | → | IF YES | IF NOUse either the customer’s ID/phone number from the Payment Dashboard, and search in the CS panel. After locating the customer’s account, payment and order details, if the transaction was made on the customer's account, reply back to the customer using:\n• Macro → Cannot Remove Card From Another AccountIssue type (CX) | Payment > Unrecognized charge > Suspected fraudSubmit as → ClosedStep 7 : → | IF YES | IF NOIf the reporter requested you to remove the card from the other customer’s account, reply back using:\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "Before Escalating: Unrecognized Charges"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Unrecognized charge > Duplicate charge\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Unrecognized charge > Duplicate charge\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "Before Escalating: Unrecognized Charges",
+      "keywords": [
+        "payment",
+        "unrecognized",
+        "charge",
+        "duplicate",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_18_1",
@@ -16665,7 +17444,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Ask the customer to try again.\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n2) If the issue persists, escalate to the Technical Support Team.\n• Refund attempt: A MADA refund was attempted after the 30-day expiry period.\n• Inform the customer the amount will be refunded to the Tamara wallet and can be withdrawn from there.\n2) Contact your bank to check if there are any holds or restrictions on your account.\n1) Top up your card balance to cover the payment amount.\n3) Retry the payment once funds are available.\n1) Check your banking app and ensure e-commerce/online transactions are enabled.\n• Suspected fraud\n1) Wait for a short period and then retry the payment.\n3) You may also contact your bank to confirm the transaction is legitimate.\n1) Try the payment again.\n2) If the issue persists, escalate to the Technical Support Team for further investigation.\n1) Try the payment again with the same card.\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Payment/Refund wallet path"
+      "_escalation_source": "KB Payment/Refund wallet path",
+      "keywords": [
+        "wallet",
+        "refund",
+        "refunds",
+        "and",
+        "cancellations",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_19_1",
@@ -16679,7 +17468,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: expired_order",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "order",
+        "placing",
+        "verification",
+        "ivr",
+        "call",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_20_1",
@@ -16693,7 +17492,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "keywords": [
+        "refunds",
+        "and",
+        "cancellations",
+        "late",
+        "refund",
+        "already",
+        "processed",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_21_1",
@@ -16707,7 +17518,16 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "tamara",
+        "challenges",
+        "promotions",
+        "cashback",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_22_1",
@@ -16716,12 +17536,25 @@
       "lob": "Customer Care",
       "category": "Account",
       "situation": "(Accessing the account)",
-      "issueFull": "Account > Registration & login > Didn't receive the login / registration OTP \n\n(Accessing the account)",
-      "sla": "3 business days                                       5 business days for app issues",
+      "issueFull": "Account > Registration & login > Didn't receive the login / registration OTP\n\n(Accessing the account)",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "accessing",
+        "the",
+        "account",
+        "registration",
+        "login",
+        "didn",
+        "receive",
+        "otp",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_23_1",
@@ -16734,8 +17567,16 @@
       "sla": "5 business days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Tech Support\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Revoke ID Verification escalation scenarios"
+      "escalationTemplate": "BEFORE ESCALATING — ( Revoke ID Verification)\nEscalate to: Tech Support\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Account > ID verification\n\n( Revoke ID Verification)\n• Status: Working\n• SLA: 5 business days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB Revoke ID Verification escalation scenarios",
+      "keywords": [
+        "revoke",
+        "verification",
+        "account",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_24_1",
@@ -16744,12 +17585,25 @@
       "lob": "Customer Care",
       "category": "Account",
       "situation": "(Creating an account)",
-      "issueFull": "Account > Registration & login > Didn't receive the login / registration OTP \n\n(Creating an account)",
-      "sla": "3 business days                                       5 business days for app issues",
+      "issueFull": "Account > Registration & login > Didn't receive the login / registration OTP\n\n(Creating an account)",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: account_passcode",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "creating",
+        "account",
+        "registration",
+        "login",
+        "didn",
+        "receive",
+        "the",
+        "otp",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_25_1",
@@ -16759,11 +17613,24 @@
       "category": "Order",
       "situation": "Order > Placing an Order > Didn't receive the order OTP",
       "issueFull": "Order > Placing an Order > Didn't receive the order OTP",
-      "sla": "3 business days                                       5 business days for app issues",
+      "sla": "3 business days 5 business days for app issues",
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: expired_order",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "otp",
+        "order otp",
+        "sms",
+        "order",
+        "placing",
+        "didn",
+        "receive",
+        "the",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_26_1",
@@ -16777,7 +17644,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: expired_order",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "order",
+        "placing",
+        "cannot",
+        "see",
+        "expired",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_27_1",
@@ -16791,7 +17668,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — 1) Ask the customer to try again and ensure the correct OTP is entered promptly.\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n2) If the customer reports the 3DS page is not loading, escalate to the Technical Support Team immediately.\n1) Try the payment again with the same card.\n2) Once the OTP is received, enter it immediately to avoid the timeout.\n3DS authentication required\n1) Try the payment again with the same card and complete the 3DS verification when prompted.\n1) Try the payment again with the same card.\n1) Try the payment again with the same card.\n3) If the issue persists after multiple attempts, escalate to the Technical Support Team with full payment details.\n• Pre-Check Feature\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Card decline / payment technical escalation"
+      "_escalation_source": "KB Card decline / payment technical escalation",
+      "keywords": [
+        "payment",
+        "methods",
+        "card",
+        "not",
+        "accepted",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_28_1",
@@ -16805,7 +17692,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: customer_processing_fees",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "other",
+        "vulnerable",
+        "customer",
+        "deceased",
+        "case",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_29_1",
@@ -16819,7 +17716,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: customer_processing_fees",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "other",
+        "vulnerable",
+        "customer",
+        "with",
+        "total",
+        "physical",
+        "disability",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_30_1",
@@ -16833,7 +17742,18 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — 1) Ask the customer to try again and ensure the correct OTP is entered promptly.\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n2) If the customer reports the 3DS page is not loading, escalate to the Technical Support Team immediately.\n1) Try the payment again with the same card.\n2) Once the OTP is received, enter it immediately to avoid the timeout.\n3DS authentication required\n1) Try the payment again with the same card and complete the 3DS verification when prompted.\n1) Try the payment again with the same card.\n1) Try the payment again with the same card.\n3) If the issue persists after multiple attempts, escalate to the Technical Support Team with full payment details.\n• Pre-Check Feature\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Card decline / payment technical escalation"
+      "_escalation_source": "KB Card decline / payment technical escalation",
+      "keywords": [
+        "payment",
+        "murabha",
+        "pay",
+        "finance",
+        "early",
+        "settlement",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_31_1",
@@ -16847,7 +17767,19 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: about_tamara_general",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "account",
+        "tamara",
+        "health",
+        "technical",
+        "issue",
+        "grade",
+        "pillar",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_32_1",
@@ -16861,7 +17793,14 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: promo_cashback",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "promotions",
+        "cashback",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_33_1",
@@ -16875,7 +17814,16 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Tech Support\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Order ID(s) / Payment ID(s) (if applicable)\n• Exact issue description + reproduction steps\n• Screenshots (customer app and/or CS Hub)\n• Timestamp of the issue\n• What was already tried with the customer\n• Correct Issue Type path\n• Macro: Ticket Escalated\n• Submit as: Working\n\nDo not escalate until the checklist above is complete.\n\nTopic mapping: promo_cashback",
-      "_escalation_source": "Department template — Tech Support"
+      "_escalation_source": "Department template — Tech Support",
+      "keywords": [
+        "promotions",
+        "cashback",
+        "discount",
+        "deals",
+        "tech",
+        "support",
+        "trf"
+      ]
     },
     {
       "id": "TRF_34_1",
@@ -16888,8 +17836,16 @@
       "sla": "5 days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Dispute\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Dispute by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Claims Fraud Flags\nEscalate to: Dispute\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Claims Fraud Flags\n• Status: Working\n• SLA: 5 days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "top10Rank": 8,
+      "keywords": [
+        "claims",
+        "fraud",
+        "flags",
+        "dispute",
+        "trf"
+      ]
     },
     {
       "id": "TRF_35_1",
@@ -16903,7 +17859,17 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Refunds Edge Cases (Escalation)\nEscalate to: Tech Support\n\nRequired steps / info to collect:\n1- Refund has not been triggered.\n2- Incorrect refund amount.\n3- Loan is not matching the order status (Verify the order and loan status on CS Hub. If the mismatch is confirmed).\n• In a case comment, add the following:\n• Customer ID\n• Order ID and order type (BNPL / BNPL+)\n• Description of the issue (e.g., refund not triggered, incorrect refund amount)\n• Screenshot of the issue (from customer and/or CS Hub)\n• Whether the cancellation was within or after the cool-off period\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Refund Edge Cases (Escalation)"
+      "_escalation_source": "KB Refund Edge Cases (Escalation)",
+      "keywords": [
+        "blocked",
+        "merchant",
+        "refund",
+        "refunds",
+        "and",
+        "cancellations",
+        "dispute",
+        "trf"
+      ]
     },
     {
       "id": "TRF_36_1",
@@ -16912,12 +17878,22 @@
       "lob": "Customer Care",
       "category": "Account",
       "situation": "(Revoke ID)",
-      "issueFull": "Account > Account Security > National ID Fraud \n\n(Revoke ID)",
+      "issueFull": "Account > Account Security > National ID Fraud\n\n(Revoke ID)",
       "sla": "5 calendar days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Tech Support\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Revoke ID Verification escalation scenarios"
+      "escalationTemplate": "BEFORE ESCALATING — (Revoke ID)\nEscalate to: Trust & Safety\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Account > Account Security > National ID Fraud\n\n(Revoke ID)\n• Status: Working\n• SLA: 5 calendar days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB Revoke ID Verification escalation scenarios",
+      "keywords": [
+        "revoke",
+        "account",
+        "security",
+        "national",
+        "fraud",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_37_1",
@@ -16931,7 +17907,22 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Order Fraud\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\n• Submit as → Working | Before Escalating: | Order Fraud\nStep 1 : Check the customer account’s recent order status.\n• Go to CS Hub from the Customer Detail >click on Histories > and check the Status. Step 2 : Depending on the order status you have two different resolutions: IF The order status is Not Active: Order (expired) = Go to step 3 IF The order is Active: Order (approved), Order (authorised), or Order (fully_captured) = Go to\n• Educate them on the importance of not sharing any information with others, like the account’s phone number, OTP, passcodes, and all information.\n• Add a case comment with case details\n• Issue type Payment > Unrecognized charge > Explained to customer (no issue)\nStep 4 : The order is “ Active” --> Order (approved), Order (authorised), or Order (fully_captured) | 1- Check the order information (order number, store name, customer's first name, and phone number's last 4 digits). 2- Provide all information to your customer, as they may recognize the person and they can contact the\n3- If they don’t recognize the person, this is a potential fraud case, escalate it to the Trust & Safety team by following the steps in [Customer/Merchant] Transferring Sales Force Cases for further investigation.\n4- Ask the customer the below questions\nQ1- When did this happen?\nQ2- How did someone get your national ID/iqama number?\nQ3- An OTP is sent to your phone number from Absher to activate your account. Why did you give it away?\nQ4- Who is the person that you give your information to?\nQ5- There is an OTP sent to complete the order and it says for purchase why did you give it away?\nQ6- Maybe it's one of your friends or family that has been using your account?\nQ7- If not who do you suspect?\nQ8- Ask if he did file a report to the police.\nQ9- What is the phone number of the caller?\n• If the customer’s phone number was stolen, they can provide a police report/proof | as evidence.\n5- Once you receive answers from the customer, add all case details in a case comments and escalate to the Trust & Safety team.Issue type Payment > Unrecognized charge > Suspected fraud\n• Fraud AdsStep 1: 1- In case the customer didn't provide it already, ask them to provide any information they have regarding the Ad, such as:\n• Screenshots\n• Macro Fraud Ads - Acknowledgement\n• Issue type (CX) Other > Fraudulent / Misleading Ads\n• Submit as Closed\nStep 1: VerificationGather their information, and validate it against the CS Hub.\n• The required documents are:\n• Screenshot of the customer’s valid National ID for identity verification.\n• A screenshot from the Tawakkalna/Absher app showing that the phone number in question is verified under their National ID.\n• Macro → Phone No. archiving - Ask for evidence\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Phone Number Archiving required documents"
+      "_escalation_source": "KB Phone Number Archiving required documents",
+      "top10Rank": 5,
+      "keywords": [
+        "phone",
+        "archiving",
+        "recycled",
+        "number",
+        "account",
+        "registration",
+        "login",
+        "already",
+        "use",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_38_1",
@@ -16944,8 +17935,22 @@
       "sla": "5 calendar days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Unrecognized Charges\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nStep1: In the payment tab, confirm if the payment is reflected. Step2: In the payment tab, confirm if the payment is reflected. | → OutcomeStep 3: Did you find the payment on the CS panel? | → IF YES | IF NOStep 4: Copy the customer's ID and paste it in the CS hub payment dashboard. Step 5:- In the Attempt date field, \nStep 6: | → | IF YES | IF NOUse either the customer’s ID/phone number from the Payment Dashboard, and search in the CS panel. After locating the customer’s account, payment and order details, if the transaction was made on the customer's account, reply back to the customer using:\n• Macro → Cannot Remove Card From Another AccountIssue type (CX) | Payment > Unrecognized charge > Suspected fraudSubmit as → ClosedStep 7 : → | IF YES | IF NOIf the reporter requested you to remove the card from the other customer’s account, reply back using:\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "Before Escalating: Unrecognized Charges"
+      "escalationTemplate": "BEFORE ESCALATING — 2. For Payment Fraud Complaints\nEscalate to: Trust & Safety\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Unrecognized charge > Suspected fraud\n\n2. For Payment Fraud Complaints\n• Status: Working\n• SLA: 5 calendar days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "Before Escalating: Unrecognized Charges",
+      "keywords": [
+        "payment fraud",
+        "fraud complaint",
+        "for",
+        "payment",
+        "fraud",
+        "complaints",
+        "unrecognized",
+        "charge",
+        "suspected",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_39_1",
@@ -16958,8 +17963,19 @@
       "sla": "5 days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Unrecognized Charges\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nStep1: In the payment tab, confirm if the payment is reflected. Step2: In the payment tab, confirm if the payment is reflected. | → OutcomeStep 3: Did you find the payment on the CS panel? | → IF YES | IF NOStep 4: Copy the customer's ID and paste it in the CS hub payment dashboard. Step 5:- In the Attempt date field, \nStep 6: | → | IF YES | IF NOUse either the customer’s ID/phone number from the Payment Dashboard, and search in the CS panel. After locating the customer’s account, payment and order details, if the transaction was made on the customer's account, reply back to the customer using:\n• Macro → Cannot Remove Card From Another AccountIssue type (CX) | Payment > Unrecognized charge > Suspected fraudSubmit as → ClosedStep 7 : → | IF YES | IF NOIf the reporter requested you to remove the card from the other customer’s account, reply back using:\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "Before Escalating: Unrecognized Charges"
+      "escalationTemplate": "BEFORE ESCALATING — Payment > Unrecognized charge > Suspected fraud\nEscalate to: Trust & Safety\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Payment > Unrecognized charge > Suspected fraud\n• Status: Working\n• SLA: 5 days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "Before Escalating: Unrecognized Charges",
+      "top10Rank": 6,
+      "keywords": [
+        "unrecognized",
+        "fraud",
+        "charge",
+        "payment",
+        "suspected",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_40_1",
@@ -16968,12 +17984,31 @@
       "lob": "Customer Care",
       "category": "Account",
       "situation": "(Potential fraud, customer didn't recognize the account owner )",
-      "issueFull": "Account > Account Security > National ID Fraud \n\n(Potential fraud, customer didn't recognize the account owner )",
+      "issueFull": "Account > Account Security > National ID Fraud\n\n(Potential fraud, customer didn't recognize the account owner )",
       "sla": "5 calendar days",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Trust and Safety by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — (Potential fraud, customer didn't recognize the account owner )\nEscalate to: Trust & Safety\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Account > Account Security > National ID Fraud\n\n(Potential fraud, customer didn't recognize the account owner )\n• Status: Working\n• SLA: 5 calendar days\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "top10Rank": 10,
+      "keywords": [
+        "potential fraud",
+        "account owner",
+        "nid",
+        "security",
+        "potential",
+        "fraud",
+        "customer",
+        "didn",
+        "recognize",
+        "the",
+        "account",
+        "owner",
+        "national",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_41_1",
@@ -16987,7 +18022,23 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Order Fraud\n\nRequired steps / info to collect:\nStep 1 : Check the customer account’s recent order status.\n• Go to CS Hub from the Customer Detail >click on Histories > and check the Status. Step 2 : Depending on the order status you have two different resolutions: IF The order status is Not Active: Order (expired) = Go to step 3 IF The order is Active: Order (approved), Order (authorised), or Order (fully_captured) = Go to step 4 | Step 3 (Order is Expired): 1- Click the order and check the order information (order number, store name, customer's first name, | and phone number last 4 digits). | 2- Provide the customer with the below info.:\n• Last 4 digits of the user phone number\n• If the first name in the shipping info. is different, you can provide the customer with that as well.\n• Advise the customer that the order is not active which means there are no dues.\n• Educate them on the importance of not sharing any information with others, like the account’s phone number, OTP, passcodes, and all information.\n• Add a case comment with case details\n• Issue type Payment > Unrecognized charge > Explained to customer (no issue)\nStep 4 : The order is “ Active” --> Order (approved), Order (authorised), or Order (fully_captured) | 1- Check the order information (order number, store name, customer's first name, and phone number's last 4 digits). 2- Provide all information to your customer, as they may recognize the person and they can contact them personally.\n3- If they don’t recognize the person, this is a potential fraud case, escalate it to the Trust & Safety team by following the steps in [Customer/Merchant] Transferring Sales Force Cases for further investigation.\n4- Ask the customer the below questions\nQ1- When did this happen?\nQ2- How did someone get your national ID/iqama number?\nQ3- An OTP is sent to your phone number from Absher to activate your account. Why did you give it away?\nQ4- Who is the person that you give your information to?\nQ5- There is an OTP sent to complete the order and it says for purchase why did you give it away?\nQ6- Maybe it's one of your friends or family that has been using your account?\nQ7- If not who do you suspect?\nQ8- Ask if he did file a report to the police.\nQ9- What is the phone number of the caller?\n• If the customer’s phone number was stolen, they can provide a police report/proof | as evidence.\n5- Once you receive answers from the customer, add all case details in a case comments and escalate to the Trust & Safety team.Issue type Payment > Unrecognized charge > Suspected fraud\n\nAdd all answers in the case comment, then escalate with the correct Issue Type / Team / SLA.",
-      "_escalation_source": "KB Ashry Before Escalating"
+      "_escalation_source": "Before Escalating",
+      "keywords": [
+        "blacklisted",
+        "customers",
+        "rcf",
+        "243",
+        "121",
+        "221",
+        "order",
+        "placing",
+        "declined",
+        "shared",
+        "devices",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_41_2",
@@ -17001,7 +18052,23 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Order Fraud\n\nRequired steps / info to collect:\nStep 1 : Check the customer account’s recent order status.\n• Go to CS Hub from the Customer Detail >click on Histories > and check the Status. Step 2 : Depending on the order status you have two different resolutions: IF The order status is Not Active: Order (expired) = Go to step 3 IF The order is Active: Order (approved), Order (authorised), or Order (fully_captured) = Go to step 4 | Step 3 (Order is Expired): 1- Click the order and check the order information (order number, store name, customer's first name, | and phone number last 4 digits). | 2- Provide the customer with the below info.:\n• Last 4 digits of the user phone number\n• If the first name in the shipping info. is different, you can provide the customer with that as well.\n• Advise the customer that the order is not active which means there are no dues.\n• Educate them on the importance of not sharing any information with others, like the account’s phone number, OTP, passcodes, and all information.\n• Add a case comment with case details\n• Issue type Payment > Unrecognized charge > Explained to customer (no issue)\nStep 4 : The order is “ Active” --> Order (approved), Order (authorised), or Order (fully_captured) | 1- Check the order information (order number, store name, customer's first name, and phone number's last 4 digits). 2- Provide all information to your customer, as they may recognize the person and they can contact them personally.\n3- If they don’t recognize the person, this is a potential fraud case, escalate it to the Trust & Safety team by following the steps in [Customer/Merchant] Transferring Sales Force Cases for further investigation.\n4- Ask the customer the below questions\nQ1- When did this happen?\nQ2- How did someone get your national ID/iqama number?\nQ3- An OTP is sent to your phone number from Absher to activate your account. Why did you give it away?\nQ4- Who is the person that you give your information to?\nQ5- There is an OTP sent to complete the order and it says for purchase why did you give it away?\nQ6- Maybe it's one of your friends or family that has been using your account?\nQ7- If not who do you suspect?\nQ8- Ask if he did file a report to the police.\nQ9- What is the phone number of the caller?\n• If the customer’s phone number was stolen, they can provide a police report/proof | as evidence.\n5- Once you receive answers from the customer, add all case details in a case comments and escalate to the Trust & Safety team.Issue type Payment > Unrecognized charge > Suspected fraud\n\nAdd all answers in the case comment, then escalate with the correct Issue Type / Team / SLA.",
-      "_escalation_source": "KB Ashry Before Escalating"
+      "_escalation_source": "Before Escalating",
+      "keywords": [
+        "blacklisted",
+        "customers",
+        "shared",
+        "devices",
+        "order",
+        "placing",
+        "declined",
+        "rcf",
+        "243",
+        "121",
+        "221",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_42_1",
@@ -17015,7 +18082,24 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Order Fraud\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\n• Submit as → Working | Before Escalating: | Order Fraud\nStep 1 : Check the customer account’s recent order status.\n• Go to CS Hub from the Customer Detail >click on Histories > and check the Status. Step 2 : Depending on the order status you have two different resolutions: IF The order status is Not Active: Order (expired) = Go to step 3 IF The order is Active: Order (approved), Order (authorised), or Order (fully_captured) = Go to\n• Educate them on the importance of not sharing any information with others, like the account’s phone number, OTP, passcodes, and all information.\n• Add a case comment with case details\n• Issue type Payment > Unrecognized charge > Explained to customer (no issue)\nStep 4 : The order is “ Active” --> Order (approved), Order (authorised), or Order (fully_captured) | 1- Check the order information (order number, store name, customer's first name, and phone number's last 4 digits). 2- Provide all information to your customer, as they may recognize the person and they can contact the\n3- If they don’t recognize the person, this is a potential fraud case, escalate it to the Trust & Safety team by following the steps in [Customer/Merchant] Transferring Sales Force Cases for further investigation.\n4- Ask the customer the below questions\nQ1- When did this happen?\nQ2- How did someone get your national ID/iqama number?\nQ3- An OTP is sent to your phone number from Absher to activate your account. Why did you give it away?\nQ4- Who is the person that you give your information to?\nQ5- There is an OTP sent to complete the order and it says for purchase why did you give it away?\nQ6- Maybe it's one of your friends or family that has been using your account?\nQ7- If not who do you suspect?\nQ8- Ask if he did file a report to the police.\nQ9- What is the phone number of the caller?\n• If the customer’s phone number was stolen, they can provide a police report/proof | as evidence.\n5- Once you receive answers from the customer, add all case details in a case comments and escalate to the Trust & Safety team.Issue type Payment > Unrecognized charge > Suspected fraud\n• Fraud AdsStep 1: 1- In case the customer didn't provide it already, ask them to provide any information they have regarding the Ad, such as:\n• Screenshots\n• Macro Fraud Ads - Acknowledgement\n• Issue type (CX) Other > Fraudulent / Misleading Ads\n• Submit as Closed\nStep 1: VerificationGather their information, and validate it against the CS Hub.\n• The required documents are:\n• Screenshot of the customer’s valid National ID for identity verification.\n• A screenshot from the Tawakkalna/Absher app showing that the phone number in question is verified under their National ID.\n• Macro → Phone No. archiving - Ask for evidence\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Phone Number Archiving required documents"
+      "_escalation_source": "KB Phone Number Archiving required documents",
+      "keywords": [
+        "customer",
+        "new",
+        "phone",
+        "number",
+        "blacklisted",
+        "account",
+        "update",
+        "change",
+        "exceeded",
+        "their",
+        "quarterly",
+        "limit",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_42_2",
@@ -17029,7 +18113,24 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Order Fraud\nEscalate to: Trust & Safety\n\nRequired steps / info to collect:\n• Submit as → Working | Before Escalating: | Order Fraud\nStep 1 : Check the customer account’s recent order status.\n• Go to CS Hub from the Customer Detail >click on Histories > and check the Status. Step 2 : Depending on the order status you have two different resolutions: IF The order status is Not Active: Order (expired) = Go to step 3 IF The order is Active: Order (approved), Order (authorised), or Order (fully_captured) = Go to\n• Educate them on the importance of not sharing any information with others, like the account’s phone number, OTP, passcodes, and all information.\n• Add a case comment with case details\n• Issue type Payment > Unrecognized charge > Explained to customer (no issue)\nStep 4 : The order is “ Active” --> Order (approved), Order (authorised), or Order (fully_captured) | 1- Check the order information (order number, store name, customer's first name, and phone number's last 4 digits). 2- Provide all information to your customer, as they may recognize the person and they can contact the\n3- If they don’t recognize the person, this is a potential fraud case, escalate it to the Trust & Safety team by following the steps in [Customer/Merchant] Transferring Sales Force Cases for further investigation.\n4- Ask the customer the below questions\nQ1- When did this happen?\nQ2- How did someone get your national ID/iqama number?\nQ3- An OTP is sent to your phone number from Absher to activate your account. Why did you give it away?\nQ4- Who is the person that you give your information to?\nQ5- There is an OTP sent to complete the order and it says for purchase why did you give it away?\nQ6- Maybe it's one of your friends or family that has been using your account?\nQ7- If not who do you suspect?\nQ8- Ask if he did file a report to the police.\nQ9- What is the phone number of the caller?\n• If the customer’s phone number was stolen, they can provide a police report/proof | as evidence.\n5- Once you receive answers from the customer, add all case details in a case comments and escalate to the Trust & Safety team.Issue type Payment > Unrecognized charge > Suspected fraud\n• Fraud AdsStep 1: 1- In case the customer didn't provide it already, ask them to provide any information they have regarding the Ad, such as:\n• Screenshots\n• Macro Fraud Ads - Acknowledgement\n• Issue type (CX) Other > Fraudulent / Misleading Ads\n• Submit as Closed\nStep 1: VerificationGather their information, and validate it against the CS Hub.\n• The required documents are:\n• Screenshot of the customer’s valid National ID for identity verification.\n• A screenshot from the Tawakkalna/Absher app showing that the phone number in question is verified under their National ID.\n• Macro → Phone No. archiving - Ask for evidence\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Phone Number Archiving required documents"
+      "_escalation_source": "KB Phone Number Archiving required documents",
+      "keywords": [
+        "customer",
+        "exceeded",
+        "their",
+        "quarterly",
+        "phone",
+        "number",
+        "change",
+        "limit",
+        "account",
+        "update",
+        "new",
+        "blacklisted",
+        "trust",
+        "safety",
+        "trf"
+      ]
     },
     {
       "id": "TRF_43_1",
@@ -17043,7 +18144,16 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Manager Escalation\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Full case summary and customer ask\n• Why L1 could not resolve / exception needed\n• Related Order/Payment IDs\n• Evidence / screenshots\n• Proposed action (compensation / goodwill / exception)\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA reference: 24 hours\n\nTopic mapping: manager_escalation",
-      "_escalation_source": "Department template — Manager Escalation"
+      "_escalation_source": "Department template — Manager Escalation",
+      "keywords": [
+        "according",
+        "the",
+        "customer",
+        "issue",
+        "manager",
+        "escalation",
+        "trf"
+      ]
     },
     {
       "id": "TRF_44_1",
@@ -17057,7 +18167,14 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Manager Escalation\n\nRequired steps / info to collect (case comment):\n• Customer ID\n• Full case summary and customer ask\n• Why L1 could not resolve / exception needed\n• Related Order/Payment IDs\n• Evidence / screenshots\n• Proposed action (compensation / goodwill / exception)\n• Macro: Ticket Escalated\n• Submit as: Working\n• SLA reference: 24 hours\n\nTopic mapping: compensation_policy",
-      "_escalation_source": "Department template — Manager Escalation"
+      "_escalation_source": "Department template — Manager Escalation",
+      "keywords": [
+        "compensation",
+        "exception",
+        "manager",
+        "escalation",
+        "trf"
+      ]
     },
     {
       "id": "TRF_45_1",
@@ -17066,12 +18183,33 @@
       "lob": "Customer Care",
       "category": "Legal and Government",
       "situation": "Legal and Government > Credit Bureau > Incorrect Reporting",
-      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report \n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
+      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
       "sla": "5 business days.",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Dispute\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Dispute by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Legal and Government > Credit Bureau > Incorrect Reporting\nEscalate to: Credit - Risk\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: -Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry\n• Status: Working\n• SLA: 5 business days.\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "simah",
+        "credit bureau",
+        "incorrect reporting",
+        "legal",
+        "and",
+        "government",
+        "credit",
+        "bureau",
+        "incorrect",
+        "reporting",
+        "delayed",
+        "report",
+        "disputed",
+        "order",
+        "related",
+        "fraudulent",
+        "entry",
+        "risk",
+        "trf"
+      ]
     },
     {
       "id": "TRF_45_2",
@@ -17080,12 +18218,30 @@
       "lob": "Customer Care",
       "category": "Legal and Government",
       "situation": "Legal and Government > Credit Bureau > Disputed-Order Related Reporting",
-      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report \n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
+      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
       "sla": "5 business days.",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Dispute\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Dispute by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Legal and Government > Credit Bureau > Disputed-Order Related Reporting\nEscalate to: Credit - Risk\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: -Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry\n• Status: Working\n• SLA: 5 business days.\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "legal",
+        "and",
+        "government",
+        "credit",
+        "bureau",
+        "disputed",
+        "order",
+        "related",
+        "reporting",
+        "delayed",
+        "report",
+        "incorrect",
+        "fraudulent",
+        "entry",
+        "risk",
+        "trf"
+      ]
     },
     {
       "id": "TRF_45_3",
@@ -17094,12 +18250,32 @@
       "lob": "Customer Care",
       "category": "Legal and Government",
       "situation": "Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
-      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report \n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
+      "issueFull": "-Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry",
       "sla": "5 business days.",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — Manual Phone Number Change\nEscalate to: Dispute\n\nRequired steps / info to collect:\nSteps\nStep 1 → | IF Active | IF Inactive\nStep 2 → | Account is deleted (by customer) | Account is inactive\nStep 3 → | IF YES | IF NO\nStep 4 | → | IF YES | IF NO\nStep 5 → | IF YES | IF NOStep 6 → | IF YES | IF NO\nStep 7How to change customer’s phone number: (CS Panel)After verifying the account and the customer asked to change the phone number do the following : - What is the type of the line? | → | Postpaid line | Prepaid line\nStep 1 : → | IF YES | IF NORare Cases | Escalation Steps\n• Scenario | : The customer is the legitimate account owner but has incorrect personal information on file (first name, last name, date of birth, or 1–2 digits of the ID number). Action → | - Validate the data mismatching by requesting a clear screenshot of the customer’s national ID and compare all details against CS \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > ID verification\n• Submit as → Working\n• Scenario: The customer is complaining about identity theft or fraud related concerns on their account. Action: Check for fraudulent activity, identity theft, account take over or suspicious behavior on the account and request the IDAdd a picture of the customer’s ID and a brief issue summary. to the SF case comments \n• Macro → Ticket Escalated\n• Issue type (CS) → | Account > | Account | Security > National ID Fraud\n• Submit as → Working\n• Scenario:The customer is complaining that there are pending dues on the account that does not belong to him but to the old user.Action: Ask them to provide us with their ID and share their telecom contract that shows they are the new owners and raise it to Dispute by following the steps in the below section.\n• Macro → Ticket Escalated\n• Issue type (CS) → Account > ID verification\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB National ID Fraud escalate to T&S"
+      "escalationTemplate": "BEFORE ESCALATING — Legal and Government > Credit Bureau > Fraudulent Bureau Entry\nEscalate to: Credit - Risk\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: -Legal and Government > Credit Bureau > Delayed Report\n-Legal and Government > Credit Bureau > Incorrect Reporting\n-Legal and Government > Credit Bureau > Disputed-Order Related Reporting\n-Legal and Government > Credit Bureau > Fraudulent Bureau Entry\n• Status: Working\n• SLA: 5 business days.\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB National ID Fraud escalate to T&S",
+      "keywords": [
+        "fraudulent",
+        "bureau",
+        "simah",
+        "aecb",
+        "legal",
+        "and",
+        "government",
+        "credit",
+        "entry",
+        "delayed",
+        "report",
+        "incorrect",
+        "reporting",
+        "disputed",
+        "order",
+        "related",
+        "risk",
+        "trf"
+      ]
     },
     {
       "id": "TRF_46_1",
@@ -17112,8 +18288,23 @@
       "sla": "24 hours",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "BEFORE ESCALATING — SIMAH Escalation\nEscalate to: Credit - Risk\n\nRequired steps / info to collect:\n• Escalation Steps:\n• What is The Escalation Process? | There are no accepted orders on the customer's order tab on the CS panel:If it is an Installment Update Request :If it is a Close Request:If the status is a write-off (W) [متعثرIf the status is 'S' What are the different payment methods I can use?\n• Escalation StepsHandling steps\nStep 1 | 👉IF the payment reflected on the CS panel? → | Response:👉 The payment has not reflected on the CS panel? → | NEXT STEP:\n• IF Payment status “Captured” | → | Response\n• IF Payment status “Declined” | → | Response\n• Payment Technical Issues\n• Scenarios & Resolution1- Pending dues on the Customer Detail page do not match the pending dues on the Payments tab.2- | Pending dues are in negative.3- Order status is Fully Captured while the payment is Fully Refunded (rare case).4- In Fully paid orders the captured amount is NOT equal to the paid amount5- Duplicat\n• Escalation Steps\n• Support steps Support scenarios:Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseIssue type --> Payment > other\n• Scenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | ResponseScenario | → | Response | Payment Link FeatureCustomers' Journey | Creating a New Payment Link Steps | Vulnerable Customers PolicyTamara policy | Guidance for Handling Sensitive Cases with Vulnerable Customers\n• STEP 1 | → | IF YES | IF NO | STEP 2 | → | IF YES | IF NO\n• Escalation Steps\n• Scenarios and Resolution stepsScenario 1 → First-degree relative/friend reports the death and requests to settle outstanding dues OR no pending dues.Step 1 → | IF YES | IF NOStep 2 → | IF YES | IF NOStep 3 → Response → | Go To Step 4Step 4 → Response → | Go To Step 5 Step 5 → | Response\n• Scenario 2️ → First-degree relative/friend contacts us to report the death and requests to write off the outstanding dues (No withdrawable funds exist).Step 1 → IF YES | IF NOStep 2 → Response Scenario 3 → Write-Off Request + Refund of Wallet Funds (Charged After Death and/or Wallet Balance Exists)\nStep 1 → | IF YES | IF NOStep 2 → ResponseEscalation Steps | Profanity ProcessProfanity ProcessCustomer behavior | → | ResolutionCustomer behavior | → | ResolutionCustomer behavior | → | Resolution | Manager Escalation PolicyAdvisors handling process | De-escalation Callback process : Phone | Chat | Email Manager Escal\n• Collection ProcessCollection Agencies Working with Tamara | - Before the due date | - After the due date (Recovery)Edge Case → | What to do? | Escalation scenarios. : Action: Once resolved, Collections will update the case on SF and close the case. Scenario → | ActionScenario → | ActionScenario → | ActionScenario → |\n• Payment Breakdown\n• Wallet down payment\n• Choose the Right Issue Type\n• Issue Type\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB SIMAH Escalation Steps"
+      "escalationTemplate": "BEFORE ESCALATING — Legal and Government > Credit Bureau > Inquiry Update (UAE)\nEscalate to: Government Escalation\n\nRequired before escalating:\n• Confirm the Transfers SLA Category → Situation matches this case\n• Attach required evidence for this situation\n• Paste the checklist into SF case comments\n• Macro: Ticket Escalated\n• Issue type: Legal and Government > Credit Bureau > Inquiry Update (UAE)\n• Status: Working\n• SLA: 24 hours\n\nSF escalation hygiene (always):\n1) Search Salesforce (Order ID / Phone / Email / NID) for an existing open escalation — avoid duplicates.\n2) Phone support: in Account/Contact use the customer's registered email (must match CS Panel). If mismatch, ask for the registered email.\n3) Case Details: you are case owner; Status = Working.\n4) Choose the accurate Issue Type (drives priority).\n5) Case Comments → New: paste this checklist + evidence summary.\n6) Macro: Ticket Escalated. Submit as Working.\n",
+      "_escalation_source": "KB SIMAH Escalation Steps",
+      "keywords": [
+        "aecb",
+        "uae",
+        "inquiry update",
+        "credit bureau",
+        "legal",
+        "and",
+        "government",
+        "credit",
+        "bureau",
+        "inquiry",
+        "update",
+        "escalation",
+        "trf"
+      ]
     },
     {
       "id": "TRF_47_1",
@@ -17127,7 +18318,15 @@
       "status": "Working",
       "macro": "Ticket Escalated",
       "escalationTemplate": "BEFORE ESCALATING — Guidance for Handling Sensitive Cases with Vulnerable Customers\nEscalate to: Collections\n\nRequired steps / info to collect:\n• Collection ProcessCollection Agencies Working with Tamara | - Before the due date | - After the due date (Recovery)Edge Case → | What to do? | Escalation scenarios. : Action: Once resolved, Collections will update the case on SF and close the case. Scenario → | ActionScenario → | ActionScenario → | ActionScenario → |\n• Payment Breakdown\n• Wallet down payment\n• Choose the Right Issue Type\n• Issue Type\n• Wallet credited via campaign (check reason in description)\n• Refund\n• Customer order canceled or returned (wallet payment refunded)\n• How to Check Wallet Details\n• Refund Method\n• Full refund/cancelation\n• Wallet payment → refunded to walletCard payment → refunded to card\n• Partial refund\n\nAdd all answers in the case comment, then escalate with correct Issue Type / Macro / Status.",
-      "_escalation_source": "KB Collection Process escalation scenarios"
+      "_escalation_source": "KB Collection Process escalation scenarios",
+      "keywords": [
+        "other",
+        "related",
+        "collection",
+        "agency",
+        "collections",
+        "trf"
+      ]
     },
     {
       "id": "TRF_48_1",
@@ -17140,7 +18339,17 @@
       "sla": "See sheet / supervisor",
       "status": "Working",
       "macro": "Ticket Escalated",
-      "escalationTemplate": "PENDING — Escalation template will be shared by admin and linked here.\nUntil then use: Macro Ticket Escalated + set Team / SLA / Status from this card."
+      "escalationTemplate": "PENDING — Escalation template will be shared by admin and linked here.\nUntil then use: Macro Ticket Escalated + set Team / SLA / Status from this card.",
+      "keywords": [
+        "other",
+        "contact",
+        "from",
+        "customer",
+        "cross",
+        "vertical",
+        "transfers",
+        "trf"
+      ]
     }
   ],
   "beforeEscalatingTemplates": {
@@ -17456,7 +18665,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Account > Registration & login\n\nFor any sign up/registration issues",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17464,7 +18673,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Account > Registration & login\n\nFor any other login issues",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17472,7 +18681,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Other > About Tamara (General)\n\nFor app issues",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17504,7 +18713,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Due Date Preference\n\n- Account > Due Date Preference> General inquiries\n- Account > Due Date Preference> Preference not saved\n- Account >Due Date Preference > Opt-out or lock issue\n- Account > Due Date Preference> Missing email or SMS\n- Account > Due Date Preference> Wrong due date on new order",
-        "sla": "7 Days - 5 Days - 4 Days - 10 Days           Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0"
+        "sla": "7 Days - 5 Days - 4 Days - 10 Days Check the link below to know the SLA: https://docs.google.com/document/d/1bjsyr6dclJIIwSoJx8TVYOA3y5_lVVkKcwee7QJKOTA/edit?tab=t.0"
       },
       {
         "source": "transfers_sheet",
@@ -17608,7 +18817,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Account > Registration & login > Didn't receive the login / registration OTP \n\n(Accessing the account)",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17624,7 +18833,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Account > Registration & login > Didn't receive the login / registration OTP \n\n(Creating an account)",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17632,7 +18841,7 @@
         "team": "Tech Support",
         "lob": "Customer Care",
         "issue": "Order > Placing an Order > Didn't receive the order OTP",
-        "sla": "3 business days                                       5 business days for app issues"
+        "sla": "3 business days 5 business days for app issues"
       },
       {
         "source": "transfers_sheet",
@@ -17879,7 +19088,7 @@
         "sla": "10 Days"
       }
     ],
-    "note": "SLA/Team/Status for escalations ALWAYS from Transfers SLA. KB Ashry supplies SOP / Before Escalating only.",
+    "note": "SLA/Team/Status for escalations ALWAYS from Transfers SLA. Backend SOP supplies Work Flow / Before Escalating only.",
     "kbAshryLocalPath": "C:\\Users\\gasser.elashry\\Downloads\\backend SOP",
     "kbAshryLinked": true,
     "lastTransfersCatalogCount": 73,
@@ -24031,7 +25240,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1796820054152";
+  var CURRENT_HUB_REVISION = "1796820251585";
 
 
   /* ==========================================================
