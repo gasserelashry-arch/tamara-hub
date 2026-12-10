@@ -834,16 +834,16 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=exact20');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkexact21');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
       transition: filter 0.35s ease, transform 0.35s ease, background-color 0.2s ease;
     }
-    /* Dark hero — screenshot match */
+    /* --- 3. DARK MOOD VERIFICATION GATE (EXACT MATCH TO REFERENCE PHOTO) --- */
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #05030a !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=exact20') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkexact21') !important;
       background-size: cover !important;
       background-position: center center !important;
       filter: none;
@@ -874,7 +874,7 @@
       pointer-events: none;
     }
     html[data-theme="dark"] #atlas-greek-stage::after {
-      background: linear-gradient(to bottom, rgba(5, 3, 10, 0.25), rgba(5, 3, 10, 0.45));
+      background: linear-gradient(to bottom, rgba(5, 3, 10, 0.15), rgba(5, 3, 10, 0.35)) !important;
     }
     html[data-theme="light"] #atlas-greek-stage::after {
       background: linear-gradient(to bottom, rgba(255, 250, 245, 0.12), rgba(245, 235, 250, 0.22));
@@ -914,14 +914,12 @@
       overflow: hidden !important;
       border-radius: 14px !important;
     }
-    /* Dark nav — screenshot: semi-transparent deep bar */
     html[data-theme="dark"] .top-nav {
-      background: rgba(10, 8, 18, 0.82) !important;
-      border: none !important;
-      border-bottom: 1px solid rgba(45, 27, 66, 0.8) !important;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(12, 9, 20, 0.72) !important;
+      border: 1px solid rgba(126, 34, 206, 0.45) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
       padding-top: 14px !important;
       margin-top: 0 !important;
       margin-bottom: 16px !important;
@@ -1063,14 +1061,15 @@
       color: #c62828 !important;
     }
 
-    /* ===== DARK — match screenshot: purple neon glass + purple header + dark rows + gold CTA ===== */
+    /* Translucent Dark Glass Card so Golden Lightning Shines Through */
     html[data-theme="dark"] #gate-screen.gate-card {
-      background: rgba(18, 12, 28, 0.88) !important;
-      border: 1.5px solid rgba(147, 51, 234, 0.75) !important;
-      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25), 0 0 32px rgba(147, 51, 234, 0.45), 0 20px 50px rgba(0,0,0,0.65) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(16, 11, 24, 0.58) !important;
+      border: 1.5px solid rgba(147, 51, 234, 0.85) !important;
+      box-shadow: 0 0 28px rgba(147, 51, 234, 0.42), inset 0 0 20px rgba(147, 51, 234, 0.12), 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
       border-radius: 16px !important;
+      padding: 24px 28px !important;
       color: #f3f4f6 !important;
       z-index: 2;
     }
@@ -1078,80 +1077,87 @@
       background-image: none !important;
       opacity: 0 !important;
     }
+    /* Vivid Translucent Purple Header Block */
     html[data-theme="dark"] #gate-screen .gate-header-block {
-      background: linear-gradient(180deg, rgba(88, 28, 120, 0.85) 0%, rgba(46, 16, 70, 0.75) 100%) !important;
-      border: none !important;
+      background: linear-gradient(180deg, rgba(107, 33, 168, 0.62) 0%, rgba(59, 7, 100, 0.42) 100%) !important;
+      border: 1px solid rgba(192, 132, 252, 0.35) !important;
       border-radius: 12px !important;
+      padding: 14px 18px !important;
+      margin-bottom: 14px !important;
       box-shadow: none !important;
-      padding: 12px 14px 14px !important;
-      margin-bottom: 10px !important;
     }
-    html[data-theme="dark"] #gate-screen .check-item {
-      background: rgba(36, 36, 44, 0.95) !important;
-      border: 1px solid rgba(70, 70, 82, 0.9) !important;
-      border-radius: 12px !important;
-      color: #f3f4f6 !important;
-      box-shadow: none;
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    html[data-theme="dark"] #gate-screen .gate-header-block > span {
+      color: #f59e0b !important;
+      font-size: 10.5px !important;
+      letter-spacing: 0.08em !important;
+      font-weight: 800;
     }
-    html[data-theme="dark"] #gate-screen .check-item:hover {
-      background: rgba(44, 40, 56, 0.98) !important;
-      border-color: rgba(168, 85, 247, 0.45) !important;
-    }
-    html[data-theme="dark"] #gate-screen .check-item.is-selected {
-      background: rgba(50, 40, 70, 0.98) !important;
-      border-color: rgba(168, 85, 247, 0.55) !important;
-      box-shadow: 0 0 12px rgba(147, 51, 234, 0.25) !important;
-    }
-    html[data-theme="dark"] #gate-screen .check-item,
-    html[data-theme="dark"] #gate-screen .check-item * {
-      color: #f3f4f6 !important;
-    }
-    html[data-theme="dark"] #gate-main-title,
+    html[data-theme="dark"] #gate-screen #gate-main-title,
     html[data-theme="dark"] #gate-screen .gate-header-block #gate-main-title,
     html[data-theme="dark"] #gate-screen .gate-header-block h1,
     html[data-theme="dark"] #gate-screen h1 {
       color: #ffffff !important;
-      font-weight: 800 !important;
-      text-shadow: none !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
       background-image: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
-      -webkit-text-fill-color: #ffffff !important;
+      font-weight: 800 !important;
     }
-    html[data-theme="dark"] #gate-screen .gate-header-block > span {
-      color: #fbbf24 !important;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+    html[data-theme="dark"] #gate-screen .gate-header-block p,
+    html[data-theme="dark"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
+      color: #e2d8f0 !important;
     }
-    html[data-theme="dark"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"],
-    html[data-theme="dark"] #gate-screen .gate-header-block p {
-      color: #d4c4e8 !important;
+    /* Translucent Charcoal Checklist Rows */
+    html[data-theme="dark"] #gate-screen .check-item {
+      background: rgba(30, 29, 38, 0.74) !important;
+      border: 1px solid rgba(161, 161, 170, 0.38) !important;
+      border-radius: 10px !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+      transition: all 0.2s ease !important;
+      color: #ffffff !important;
+      box-shadow: none;
     }
+    html[data-theme="dark"] #gate-screen .check-item:hover {
+      background: rgba(42, 38, 56, 0.84) !important;
+      border-color: rgba(212, 175, 55, 0.75) !important;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.22) !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item.is-selected {
+      background: rgba(46, 38, 66, 0.88) !important;
+      border-color: rgba(192, 132, 252, 0.75) !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item,
+    html[data-theme="dark"] #gate-screen .check-item *,
     html[data-theme="dark"] #gate-screen .check-item.is-selected,
     html[data-theme="dark"] #gate-screen .check-item.is-selected * {
       color: #ffffff !important;
-      font-weight: 700 !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item div[style*="font-weight:700"] {
+      color: #ffffff !important;
     }
     html[data-theme="dark"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
-      color: #a8a8b8 !important;
+      color: #d4d4d8 !important;
     }
+    /* Warm Matte-Gold CTA Button */
     html[data-theme="dark"] #gate-screen .btn-gate-enter {
-      background: linear-gradient(90deg, #c9a227, #a67c1a) !important;
-      color: #120e08 !important;
-      border: none !important;
-      border-radius: 12px !important;
+      background: linear-gradient(90deg, #caa238, #b38b24) !important;
+      color: #141008 !important;
+      border: 1px solid rgba(253, 224, 71, 0.45) !important;
+      border-radius: 10px !important;
       font-weight: 800 !important;
-      box-shadow: 0 6px 20px rgba(201, 162, 39, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
     }
     html[data-theme="dark"] #gate-screen .btn-gate-enter.ready,
     html[data-theme="dark"] #gate-screen .btn-gate-enter:hover {
-      background: linear-gradient(90deg, #e0b83a, #c9a227) !important;
-      color: #120e08 !important;
+      background: linear-gradient(90deg, #dfb646, #c69c2e) !important;
+      color: #141008 !important;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.5) !important;
     }
     html[data-theme="dark"] #gate-skip-link,
     html[data-theme="dark"] #gate-screen a[onclick*="forceUnlockWorkflow"] {
-      color: #e8d48a !important;
+      color: #e5c466 !important;
     }
 
     /* keep designed children visible (columns/laurels/rails) */
@@ -1786,8 +1792,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=exact20">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=exact20">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=darkexact21">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=darkexact21">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
