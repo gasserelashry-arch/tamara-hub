@@ -963,46 +963,65 @@
       background-image: url('assets/gate-card-vein-light.png?v=hires7');
       opacity: 0.80;
     }
+    /* Light theme only: taupe (#bfa499) upper header + tabs; selected = shinier taupe */
     html[data-theme="light"] #gate-screen .gate-header-block {
-      background: #ffffff;
+      background-color: #bfa499 !important;
+      background-image: url('assets/gate-taupe-rib-wide.png?v=taupe1') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border: 1.5px solid #a8897a;
+      box-shadow: 0 2px 10px rgba(120, 90, 80, 0.18);
     }
-    /* Light theme only: navy tabs for clear text; selected = shinier navy */
+    html[data-theme="light"] #gate-screen .gate-header-block > span {
+      color: #5c3a2e !important;
+      font-weight: 800;
+    }
+    html[data-theme="light"] #gate-screen .gate-header-block h1 {
+      color: #1a120b !important;
+    }
+    html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
+      color: #4a372e !important;
+    }
     html[data-theme="light"] #gate-screen .check-item {
-      background: #0f2744 !important;
-      border: 1.5px solid #1a3a5c !important;
-      color: #f5f8fc !important;
-      box-shadow: 0 2px 10px rgba(15, 39, 68, 0.28);
+      background-color: #bfa499 !important;
+      background-image: url('assets/gate-taupe-rib-wide.png?v=taupe1') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      border: 1.5px solid #a8897a !important;
+      color: #1a120b !important;
+      box-shadow: 0 2px 10px rgba(120, 90, 80, 0.16);
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
-      background: #163556 !important;
-      border-color: #2a5080 !important;
+      background-color: #cbb0a5 !important;
+      border-color: #8f6f62 !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected {
-      background: linear-gradient(135deg, #1e4d7a 0%, #2563a8 55%, #2f7fd4 100%) !important;
-      border-color: #7eb6ff !important;
-      box-shadow: 0 0 0 1px rgba(126, 182, 255, 0.55), 0 0 18px rgba(47, 127, 212, 0.55) !important;
+      background-color: #e2c7bc !important;
+      background-image:
+        linear-gradient(135deg, rgba(255,245,238,0.55), rgba(226,199,188,0.35)),
+        url('assets/gate-taupe-rib-wide.png?v=taupe1') !important;
+      background-size: cover !important;
+      border-color: #f0d8cc !important;
+      box-shadow: 0 0 0 1px rgba(255, 236, 224, 0.75), 0 0 18px rgba(226, 199, 188, 0.7) !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
-      background: linear-gradient(135deg, #245a8c 0%, #2d74bc 55%, #3a8fe6 100%) !important;
+      background-color: #ead2c8 !important;
     }
     html[data-theme="light"] #gate-screen h1 {
       color: #1a120b !important;
     }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item * {
-      color: #f5f8fc !important;
+      color: #1a120b !important;
     }
     html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
-      color: #c5d4e8 !important;
+      color: #4a372e !important;
     }
     html[data-theme="light"] #gate-screen > span {
       color: #3d2a1a !important;
       font-weight: 800;
     }
     html[data-theme="light"] #gate-screen [style*="color:var(--text-muted)"] {
-      color: #5b4636 !important;
-    }
-    html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #5b4636 !important;
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter {
