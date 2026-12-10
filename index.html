@@ -924,14 +924,47 @@
       background: none !important;
     }
 
-    /* Light verification — white card like photo 1; white framed steps */
+    /* Verification veins ON the card empty gaps only — panel size unchanged (820px / 30px pad) */
+    #gate-screen.gate-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      z-index: 2;
+    }
+    #gate-screen.gate-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      filter: none;
+    }
+    #gate-screen.gate-card > * { position: relative; z-index: 1; }
+    #gate-screen .gate-header-block {
+      display: block;
+      padding: 8px 10px 10px;
+      border-radius: 10px;
+      margin-bottom: 2px;
+    }
+
+    /* Light verification — same panel size; solid text islands over sharp veins */
     html[data-theme="light"] #gate-screen.gate-card {
-      background: #ffffff !important;
+      background: #faf7f2 !important;
       border: 2px solid #2a1a4a !important;
       box-shadow: 0 16px 40px rgba(20, 10, 40, 0.18) !important;
       color: #1a120b !important;
       position: relative;
       z-index: 2;
+    }
+    html[data-theme="light"] #gate-screen.gate-card::before {
+      background-image: url('assets/gate-card-vein-light.png?v=hires7');
+      opacity: 0.80;
+    }
+    html[data-theme="light"] #gate-screen .gate-header-block {
+      background: #ffffff;
     }
     html[data-theme="light"] #gate-screen .check-item {
       background: #ffffff !important;
@@ -967,16 +1000,23 @@
       color: #1a120b !important;
     }
 
-    /* Dark verification — match photo 2 dark card + purple glow edge */
+    /* Dark verification — same panel size + purple edge; solid steps over sharp amber veins */
     html[data-theme="dark"] #gate-screen.gate-card {
-      background: linear-gradient(165deg, #1a1a22 0%, #121218 100%) !important;
+      background: #0e0e14 !important;
       border: 2px solid #6d28d9 !important;
       box-shadow: 0 0 24px rgba(109, 40, 217, 0.35), 0 16px 40px rgba(0,0,0,0.55) !important;
       color: #f3f6fb !important;
       z-index: 2;
     }
+    html[data-theme="dark"] #gate-screen.gate-card::before {
+      background-image: url('assets/gate-card-vein-dark.png?v=hires7');
+      opacity: 0.88;
+    }
+    html[data-theme="dark"] #gate-screen .gate-header-block {
+      background: #16161e;
+    }
     html[data-theme="dark"] #gate-screen .check-item {
-      background: rgba(255,255,255,0.06) !important;
+      background: #1c1c24 !important;
       border: 1.5px solid rgba(197, 160, 89, 0.35) !important;
       color: #f3f6fb !important;
     }
@@ -1679,9 +1719,11 @@
   <!-- TAB 1: WORK FLOW -->
   <main id="tab-workflow" class="view-content active">
     <div id="gate-screen" class="gate-card"><div id="gate-data-loading" style="display:none;font-size:11px;color:var(--gold-metallic);margin-bottom:8px;font-weight:700;">Loading desk data…</div>
+      <div class="gate-header-block">
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
       <h1 style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Validate customer identity before accessing profiles or advice.</p>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:0;">Validate customer identity before accessing profiles or advice.</p>
+      </div>
       <div class="checklist-stack">
         <div class="check-item" onclick="toggleGateCheck('gate-check-1')">
           <input type="checkbox" id="gate-check-1" onclick="event.stopPropagation(); validateGate();">
