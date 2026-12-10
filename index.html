@@ -834,7 +834,7 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=normal15');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=exact16');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -842,13 +842,13 @@
     }
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #07030d !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=normal15') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=exact16') !important;
       filter: none;
     }
-    /* Light atmosphere: normal original photo */
+    /* Light atmosphere: user exact warm temple/bridge backdrop */
     html[data-theme="light"] #atlas-greek-stage {
-      background-color: #efe4d4 !important;
-      background-image: url('assets/atlas-atm-light-fast.jpg?v=normal15') !important;
+      background-color: #e8d8c4 !important;
+      background-image: url('assets/atlas-atm-light-fast.jpg?v=exact16') !important;
       filter: none;
     }
     /* After verification — theme-specific blur */
@@ -869,9 +869,9 @@
       pointer-events: none;
     }
     html[data-theme="light"] #atlas-greek-stage::after {
-      background: radial-gradient(ellipse 48% 42% at 50% 42%, rgba(250,246,240,0.14) 0%, rgba(250,246,240,0.04) 50%, transparent 75%);
+      background: radial-gradient(ellipse 40% 36% at 50% 44%, rgba(255,250,244,0.08) 0%, transparent 72%);
     }
-    html[data-theme="light"] body { background-color: #efe4d4; background-image: none; }
+    html[data-theme="light"] body { background-color: #e8d8c4; background-image: none; }
 
     /* No Greek strips / flower overlays — photo only */
     html[data-theme="light"] #atlas-greek-stage::before,
@@ -957,64 +957,67 @@
       margin-bottom: 2px;
     }
 
-    /* Light verification — purple frame (#6b16c9) instead of black; dark theme unchanged */
+    /* Light verification — glassmorphism panel matching user reference 100% */
     html[data-theme="light"] #gate-screen.gate-card {
-      background: rgba(250, 247, 242, 0.94) !important;
-      border: 1.5px solid rgba(107, 22, 201, 0.55) !important;
-      box-shadow: 0 0 0 1px rgba(107, 22, 201, 0.12), 0 18px 48px rgba(80, 50, 40, 0.12) !important;
+      background: rgba(255, 252, 248, 0.78) !important;
+      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 20px 50px rgba(60, 40, 20, 0.18), 0 0 0 1px rgba(180, 150, 110, 0.12) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
       color: #1a120b !important;
       position: relative;
       z-index: 2;
     }
     html[data-theme="light"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-light-fast.jpg?v=normal15');
-      opacity: 0.80;
-      filter: none;
+      background-image: none !important;
+      opacity: 0 !important;
     }
-    /* Light theme: beige tabs + thin gold frames; font colors restored (no shine text) */
     html[data-theme="light"] #gate-screen .gate-header-block {
-      background: #e5e1ca !important;
-      border: 1.5px solid #c5a059 !important;
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 2px 10px rgba(140, 130, 90, 0.12);
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px 4px 8px !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block > span {
-      color: #5c3a2e !important;
-      font-weight: 800;
+      color: #6b5b4f !important;
+      font-weight: 700;
+      letter-spacing: 0.06em;
     }
     html[data-theme="light"] #gate-screen .gate-header-block h1,
     html[data-theme="light"] #gate-screen h1,
     html[data-theme="light"] #gate-main-title {
-      color: #904721 !important;
+      color: #6b2a2a !important;
       font-weight: 800 !important;
       text-shadow: none !important;
       background-image: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
-      -webkit-text-fill-color: #904721 !important;
+      -webkit-text-fill-color: #6b2a2a !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
-      color: #5b4636 !important;
+      color: #6b5b4f !important;
     }
     html[data-theme="light"] #gate-screen .check-item {
-      background: #e5e1ca !important;
-      border: 1.5px solid #c5a059 !important; /* thin gold frame */
-      color: #000000 !important;
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 2px 8px rgba(140, 130, 90, 0.08);
+      background: rgba(236, 228, 210, 0.92) !important;
+      border: 1px solid rgba(200, 180, 140, 0.45) !important;
+      color: #1a120b !important;
+      border-radius: 12px !important;
+      box-shadow: 0 2px 8px rgba(80, 60, 30, 0.06);
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
-      background: #ebe7d4 !important;
-      border-color: #d4af37 !important;
+      background: rgba(242, 234, 216, 0.98) !important;
+      border-color: rgba(197, 160, 89, 0.55) !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected {
-      background: linear-gradient(135deg, #faf8ef 0%, #e5e1ca 40%, #cfc8a8 100%) !important;
-      border-color: #d4af37 !important;
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 0 14px rgba(212, 175, 55, 0.35) !important;
+      background: rgba(245, 236, 214, 0.98) !important;
+      border-color: #c5a059 !important;
+      box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.35), 0 4px 14px rgba(180, 140, 60, 0.18) !important;
     }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item *,
     html[data-theme="light"] #gate-screen .check-item.is-selected,
     html[data-theme="light"] #gate-screen .check-item.is-selected * {
-      color: #000000 !important; /* step text black — including when selected */
+      color: #1a120b !important;
       font-weight: 700 !important;
     }
     html[data-theme="light"] #gate-screen .check-item div[style*="font-weight:700"],
@@ -1023,44 +1026,48 @@
     }
     html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"],
     html[data-theme="light"] #gate-screen .check-item.is-selected div[style*="color:var(--text-muted)"] {
-      color: #000000 !important;
-      font-weight: 700 !important;
-      opacity: 0.85;
+      color: #4a3a2a !important;
+      font-weight: 600 !important;
+      opacity: 0.9;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
-      background: linear-gradient(135deg, #fffdf6 0%, #e8e3cc 45%, #c4bd9c 100%) !important;
+      background: rgba(248, 240, 220, 1) !important;
     }
     html[data-theme="light"] #gate-screen .check-item input[type="checkbox"] {
-      accent-color: #904721;
+      accent-color: #8a6a2a;
     }
     html[data-theme="light"] #gate-screen > span {
       color: #3d2a1a !important;
       font-weight: 800;
     }
     html[data-theme="light"] #gate-screen [style*="color:var(--text-muted)"] {
-      color: #5b4636 !important;
+      color: #6b5b4f !important;
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter {
-      background: linear-gradient(135deg, #e8dcc8, #d4c4a8) !important;
+      background: linear-gradient(135deg, #e8d5a8, #d4c090) !important;
       color: #1a120b !important;
-      border-color: #c5a059 !important;
+      border: 1px solid rgba(197, 160, 89, 0.45) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 4px 14px rgba(160, 120, 40, 0.18);
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter.ready,
     html[data-theme="light"] #gate-screen .btn-gate-enter:hover {
-      background: linear-gradient(135deg, #d4af37, #aa8214) !important;
+      background: linear-gradient(135deg, #d4af37, #c49a2a) !important;
       color: #1a120b !important;
     }
 
-    /* Dark verification — same panel size + purple edge; solid steps over sharp amber veins */
+    /* Dark verification — purple neon edge matching user reference */
     html[data-theme="dark"] #gate-screen.gate-card {
-      background: #0e0e14 !important;
+      background: rgba(14, 14, 20, 0.88) !important;
       border: 2px solid #6d28d9 !important;
-      box-shadow: 0 0 24px rgba(109, 40, 217, 0.35), 0 16px 40px rgba(0,0,0,0.55) !important;
+      box-shadow: 0 0 28px rgba(109, 40, 217, 0.45), 0 16px 40px rgba(0,0,0,0.55) !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #f3f6fb !important;
       z-index: 2;
     }
     html[data-theme="dark"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-dark-fast.jpg?v=normal15');
+      background-image: url('assets/gate-card-vein-dark-fast.jpg?v=exact16');
       opacity: 0.88;
     }
     /* Dark theme: upper header TAB = purple; thin gold frames on each step */
@@ -1745,8 +1752,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=normal15">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=normal15">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=exact16">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=exact16">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
@@ -3144,7 +3151,7 @@ function initData() {
     // Prefetch the other theme image only after switch (idle)
     if (t === 'light') {
       var img = new Image();
-      img.src = 'assets/atlas-atm-light-fast.jpg?v=normal15';
+      img.src = 'assets/atlas-atm-light-fast.jpg?v=exact16';
     }
   }
 
