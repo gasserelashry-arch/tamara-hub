@@ -963,7 +963,7 @@
       background-image: url('assets/gate-card-vein-light.png?v=hires7');
       opacity: 0.80;
     }
-    /* Light theme: exact beige #e5e1ca header + tabs; title stays black */
+    /* Light theme: beige #e5e1ca header + tabs; title + verified steps share purple #2e1931 */
     html[data-theme="light"] #gate-screen .gate-header-block {
       background: #e5e1ca !important;
       border: 1.5px solid #d0cbb0;
@@ -975,7 +975,7 @@
     }
     html[data-theme="light"] #gate-screen .gate-header-block h1,
     html[data-theme="light"] #gate-screen h1 {
-      color: #000000 !important;
+      color: #2e1931 !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #5b4636 !important;
@@ -991,12 +991,20 @@
       border-color: #c4bea0 !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected {
-      background: linear-gradient(135deg, #f7f4e6 0%, #efe9d4 45%, #e5e1ca 100%) !important;
-      border-color: #f0ecd8 !important;
-      box-shadow: 0 0 0 1px rgba(245, 242, 230, 0.95), 0 0 18px rgba(229, 225, 202, 0.85) !important;
+      background: linear-gradient(135deg, #3d2442 0%, #2e1931 45%, #4a2a52 100%) !important;
+      border-color: #8b5cf6 !important;
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.55), 0 0 18px rgba(139, 92, 246, 0.45) !important;
+      color: #f5f0f7 !important;
+    }
+    html[data-theme="light"] #gate-screen .check-item.is-selected,
+    html[data-theme="light"] #gate-screen .check-item.is-selected * {
+      color: #f5f0f7 !important;
+    }
+    html[data-theme="light"] #gate-screen .check-item.is-selected div[style*="color:var(--text-muted)"] {
+      color: #d4c4e0 !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
-      background: linear-gradient(135deg, #fbfaf2 0%, #f3efdf 50%, #ebe7d4 100%) !important;
+      background: linear-gradient(135deg, #4a2a52 0%, #3d2442 50%, #5a3464 100%) !important;
     }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item * {
