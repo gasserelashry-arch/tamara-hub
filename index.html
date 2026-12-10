@@ -924,7 +924,45 @@
       background: none !important;
     }
 
-    /* Light verification — white card like photo 1; white framed steps */
+    /* Verification shell — vein pattern only in empty margins (not on text/steps) */
+    .gate-panel {
+      position: relative;
+      max-width: 980px;
+      margin: 10px auto 22px;
+      padding: 26px 20px 30px;
+      border-radius: 22px;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: #08050e;
+      background-image: url('assets/gate-vein-dark.png?v=gate1');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.22);
+    }
+    .gate-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(8,5,14,0.28) 0%, rgba(8,5,14,0.08) 55%, transparent 78%);
+    }
+    html[data-theme="light"] .gate-panel {
+      background-color: #f4ece4;
+      background-image: url('assets/gate-vein-light.png?v=gate1');
+      box-shadow: inset 0 0 0 1px rgba(75, 54, 95, 0.28);
+    }
+    html[data-theme="light"] .gate-panel::before {
+      background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(250,246,240,0.35) 0%, rgba(250,246,240,0.12) 55%, transparent 78%);
+    }
+    .gate-panel > #gate-screen {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+    }
+
+    /* Light verification — solid white card so words/steps stay clear over pattern */
     html[data-theme="light"] #gate-screen.gate-card {
       background: #ffffff !important;
       border: 2px solid #2a1a4a !important;
@@ -967,7 +1005,7 @@
       color: #1a120b !important;
     }
 
-    /* Dark verification — match photo 2 dark card + purple glow edge */
+    /* Dark verification — solid card + purple glow; pattern stays in .gate-panel margins only */
     html[data-theme="dark"] #gate-screen.gate-card {
       background: linear-gradient(165deg, #1a1a22 0%, #121218 100%) !important;
       border: 2px solid #6d28d9 !important;
@@ -976,7 +1014,7 @@
       z-index: 2;
     }
     html[data-theme="dark"] #gate-screen .check-item {
-      background: rgba(255,255,255,0.06) !important;
+      background: rgba(28, 28, 36, 0.96) !important;
       border: 1.5px solid rgba(197, 160, 89, 0.35) !important;
       color: #f3f6fb !important;
     }
@@ -1678,6 +1716,7 @@
 
   <!-- TAB 1: WORK FLOW -->
   <main id="tab-workflow" class="view-content active">
+    <div id="gate-panel" class="gate-panel" aria-hidden="false">
     <div id="gate-screen" class="gate-card"><div id="gate-data-loading" style="display:none;font-size:11px;color:var(--gold-metallic);margin-bottom:8px;font-weight:700;">Loading desk data…</div>
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
       <h1 style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
@@ -1720,6 +1759,7 @@
           🚀 Skip Verification &amp; Enter Workflow Directly
         </a>
       </div>
+    </div>
     </div>
 
     <div id="workflow-screen" style="display:none;" class="workflow-layout">
@@ -3713,9 +3753,11 @@ function initData() {
   function unlockWorkflow() {
     try {
       var gateScreen = document.getElementById('gate-screen');
+      var gatePanel = document.getElementById('gate-panel');
       var workflowScreen = document.getElementById('workflow-screen');
       var stage = document.getElementById('atlas-greek-stage');
       if (gateScreen) gateScreen.style.display = 'none';
+      if (gatePanel) gatePanel.style.display = 'none';
       if (workflowScreen) workflowScreen.style.display = 'grid';
       if (stage) stage.classList.add('is-blurred');
       renderSidebarTopics();
@@ -3735,8 +3777,10 @@ function initData() {
     validateGate();
     var workflowScreen = document.getElementById('workflow-screen');
     var gateScreen = document.getElementById('gate-screen');
+    var gatePanel = document.getElementById('gate-panel');
     var stage = document.getElementById('atlas-greek-stage');
     if (workflowScreen) workflowScreen.style.display = 'none';
+    if (gatePanel) gatePanel.style.display = 'block';
     if (gateScreen) gateScreen.style.display = 'block';
     if (stage) stage.classList.remove('is-blurred');
   }
