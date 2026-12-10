@@ -1070,9 +1070,16 @@
     html[data-theme="dark"] #gate-screen .check-item * {
       color: #f3f6fb !important;
     }
+    html[data-theme="dark"] #gate-main-title,
     html[data-theme="dark"] #gate-screen .gate-header-block h1,
     html[data-theme="dark"] #gate-screen h1 {
-      color: #c4b5fd !important; /* same purple family as verified/selected shine */
+      color: #f3f6fb !important; /* exact same as selected step text */
+      font-weight: 800 !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item.is-selected,
+    html[data-theme="dark"] #gate-screen .check-item.is-selected * {
+      color: #f3f6fb !important;
+      font-weight: 700 !important;
     }
     html[data-theme="dark"] #gate-screen > span {
       color: #c5a059 !important;
@@ -1770,7 +1777,7 @@
     <div id="gate-screen" class="gate-card"><div id="gate-data-loading" style="display:none;font-size:11px;color:var(--gold-metallic);margin-bottom:8px;font-weight:700;">Loading desk data…</div>
       <div class="gate-header-block">
       <span style="font-size:11px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;">Pre-Call Mandatory Verification Gate</span>
-      <h1 style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
+      <h1 id="gate-main-title" style="font-size:22px; font-weight:800; margin:6px 0 8px;">Customer Authentication &amp; Intent Verification</h1>
       <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:0;">Validate customer identity before accessing profiles or advice.</p>
       </div>
       <div class="checklist-stack">
@@ -3108,6 +3115,15 @@ function initData() {
       lightBtn.classList.toggle('active', t === 'light');
     }
     applyStageAtmosphere(t);
+    // Force gate title to match selected-step text color in dark mode
+    var gateTitle = document.getElementById('gate-main-title');
+    if (gateTitle) {
+      if (t === 'dark') {
+        gateTitle.style.setProperty('color', '#f3f6fb', 'important');
+      } else {
+        gateTitle.style.setProperty('color', '#904721', 'important');
+      }
+    }
     // Warm the other theme image only after a switch (keeps first load light).
     if (t === 'light' && !STAGE_ATM_READY.light) {
       var img = new Image();
@@ -9336,7 +9352,12 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     try { validateGate(); } catch (e) {}
     // Upgrade active theme to compressed full photo (light image loads only when needed).
     try {
-      applyStageAtmosphere(document.documentElement.getAttribute('data-theme') || 'dark');
+      var bootTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyStageAtmosphere(bootTheme);
+      var gateTitleBoot = document.getElementById('gate-main-title');
+      if (gateTitleBoot) {
+        gateTitleBoot.style.setProperty('color', bootTheme === 'dark' ? '#f3f6fb' : '#904721', 'important');
+      }
       var darkWeb = new Image();
       darkWeb.onload = function() {
         STAGE_ATM_READY.dark = true;
