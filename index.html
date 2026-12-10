@@ -966,29 +966,43 @@
     html[data-theme="light"] #gate-screen .gate-header-block {
       background: #ffffff;
     }
+    /* Light theme only: navy tabs for clear text; selected = shinier navy */
     html[data-theme="light"] #gate-screen .check-item {
-      /* Match panel mauve/vein surface — not solid white (light theme only) */
-      background: rgba(236, 224, 238, 0.42) !important;
-      border: 1.5px solid rgba(75, 54, 95, 0.55) !important;
-      color: #1a120b !important;
-      box-shadow: none;
-      backdrop-filter: blur(0px);
+      background: #0f2744 !important;
+      border: 1.5px solid #1a3a5c !important;
+      color: #f5f8fc !important;
+      box-shadow: 0 2px 10px rgba(15, 39, 68, 0.28);
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
-      background: rgba(236, 224, 238, 0.58) !important;
-      border-color: #2a1a4a !important;
+      background: #163556 !important;
+      border-color: #2a5080 !important;
     }
-    html[data-theme="light"] #gate-screen h1,
+    html[data-theme="light"] #gate-screen .check-item.is-selected {
+      background: linear-gradient(135deg, #1e4d7a 0%, #2563a8 55%, #2f7fd4 100%) !important;
+      border-color: #7eb6ff !important;
+      box-shadow: 0 0 0 1px rgba(126, 182, 255, 0.55), 0 0 18px rgba(47, 127, 212, 0.55) !important;
+    }
+    html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
+      background: linear-gradient(135deg, #245a8c 0%, #2d74bc 55%, #3a8fe6 100%) !important;
+    }
+    html[data-theme="light"] #gate-screen h1 {
+      color: #1a120b !important;
+    }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item * {
-      color: #1a120b !important;
+      color: #f5f8fc !important;
+    }
+    html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
+      color: #c5d4e8 !important;
     }
     html[data-theme="light"] #gate-screen > span {
       color: #3d2a1a !important;
       font-weight: 800;
     }
-    html[data-theme="light"] #gate-screen [style*="color:var(--text-muted)"],
-    html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
+    html[data-theme="light"] #gate-screen [style*="color:var(--text-muted)"] {
+      color: #5b4636 !important;
+    }
+    html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #5b4636 !important;
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter {
@@ -3735,6 +3749,16 @@ function initData() {
     var c3 = document.getElementById('gate-check-3');
     var c4 = document.getElementById('gate-check-4');
     var btn = document.getElementById('gate-submit-btn');
+    var checks = [c1, c2, c3, c4];
+    for (var i = 0; i < checks.length; i++) {
+      var c = checks[i];
+      if (!c) continue;
+      var row = c.closest ? c.closest('.check-item') : c.parentElement;
+      if (row && row.classList) {
+        if (c.checked) row.classList.add('is-selected');
+        else row.classList.remove('is-selected');
+      }
+    }
     var allChecked = Boolean(c1 && c1.checked && c2 && c2.checked && c3 && c3.checked && c4 && c4.checked);
     if (btn) {
       if (allChecked) {
