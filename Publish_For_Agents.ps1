@@ -49,7 +49,7 @@ try {
 } catch {}
 
 # Only publish hub files — ignore local helper scripts / reports (they are not the agent site).
-git add -- index.html data/hub_cms.json data/hub_macros.json data/hub_articles.json PUBLIC_LINK.txt Publish_For_Agents.ps1 Publish_For_Agents.bat assets/atlas-greek-option-b.jpg assets/atlas-greek-bg-plate.jpg assets/atlas-greek-option-light.jpg assets/atlas-atm-dark.jpg assets/atlas-atm-light.jpg assets/atlas-atm-dark-web.jpg assets/atlas-atm-light-web.jpg assets/atlas-atm-dark_step1.jpg assets/atlas-atm-light_step1.jpg assets/gate-card-vein-light.png assets/gate-card-vein-dark.png assets/gate-taupe-rib.png assets/gate-taupe-rib-wide.png assets/greek-meander-light.svg assets/greek-meander-dark.svg assets/greek-meander-nav.svg assets/greek-meander-banner-gold.svg 2>&1 | Out-Null
+git add -- index.html data/hub_cms.json data/hub_macros.json data/hub_articles.json PUBLIC_LINK.txt Publish_For_Agents.ps1 Publish_For_Agents.bat assets/atlas-greek-option-b.jpg assets/atlas-greek-bg-plate.jpg assets/atlas-greek-option-light.jpg assets/atlas-atm-dark.jpg assets/atlas-atm-light.jpg assets/atlas-atm-dark-web.jpg assets/atlas-atm-light-web.jpg assets/atlas-atm-dark_step1.jpg assets/atlas-atm-light_step1.jpg assets/gate-card-vein-light.png assets/gate-card-vein-dark.png assets/gate-card-vein-light-fast.jpg assets/gate-card-vein-dark-fast.jpg assets/atlas-atm-dark-fast.jpg assets/atlas-atm-light-fast.jpg assets/gate-taupe-rib.png assets/gate-taupe-rib-wide.png assets/greek-meander-light.svg assets/greek-meander-dark.svg assets/greek-meander-nav.svg assets/greek-meander-banner-gold.svg 2>&1 | Out-Null
 
 # One-off author for this commit only (does NOT change global git config).
 $gitAuthorName = 'gasser.elashry'

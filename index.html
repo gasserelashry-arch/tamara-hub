@@ -834,11 +834,19 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark_step1.jpg?v=full4');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=fast5');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
-      transition: filter 0.55s ease, transform 0.55s ease, background-color 0.35s ease;
+      transition: filter 0.35s ease, transform 0.35s ease, background-color 0.2s ease;
+    }
+    html[data-theme="dark"] #atlas-greek-stage {
+      background-color: #07030d !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=fast5') !important;
+    }
+    html[data-theme="light"] #atlas-greek-stage {
+      background-color: #efe4d4 !important;
+      background-image: url('assets/atlas-atm-light-fast.jpg?v=fast5') !important;
     }
     /* After verification — blur photo so focus stays on the workflow */
     #atlas-greek-stage.is-blurred {
@@ -846,20 +854,12 @@
       transform: scale(1.06);
     }
     html[data-theme="dark"] body { background-color: #07030d; background-image: none; }
-    html[data-theme="dark"] #atlas-greek-stage {
-      background-color: #07030d;
-    }
     #atlas-greek-stage::after {
       content: '';
       position: absolute;
       inset: 0;
       background: radial-gradient(ellipse 55% 52% at 50% 48%, rgba(7,3,13,0.55) 0%, rgba(7,3,13,0.2) 55%, transparent 78%);
       pointer-events: none;
-    }
-
-    html[data-theme="light"] #atlas-greek-stage {
-      display: block;
-      background-color: #efe4d4;
     }
     html[data-theme="light"] #atlas-greek-stage::after {
       background: radial-gradient(ellipse 48% 42% at 50% 42%, rgba(250,246,240,0.18) 0%, rgba(250,246,240,0.06) 50%, transparent 75%);
@@ -960,7 +960,7 @@
       z-index: 2;
     }
     html[data-theme="light"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-light.png?v=hires7');
+      background-image: url('assets/gate-card-vein-light-fast.jpg?v=fast5');
       opacity: 0.80;
     }
     /* Light theme: beige tabs + thin gold frames; font colors restored (no shine text) */
@@ -1052,7 +1052,7 @@
       z-index: 2;
     }
     html[data-theme="dark"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-dark.png?v=hires7');
+      background-image: url('assets/gate-card-vein-dark-fast.jpg?v=fast5');
       opacity: 0.88;
     }
     /* Dark theme: upper header TAB = purple; thin gold frames on each step */
@@ -1737,11 +1737,10 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark_step1.jpg?v=full4">
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-web.jpg?v=full4">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=fast5">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=fast5">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
-  <link rel="preload" as="fetch" href="data/hub_macros.json?v=1796831040391" crossorigin>
 </head>
 <body>
 <!-- Option B Greek temple backdrop (dark theme) -->
@@ -3110,20 +3109,12 @@ function initData() {
     }
   }
 
-  // One method: theme always drives the atmosphere image (compressed full photo).
-  // Dark → atlas-atm-dark-web.jpg | Light → atlas-atm-light-web.jpg
-  var STAGE_ATM_FULL = {
-    dark: "url('assets/atlas-atm-dark-web.jpg?v=full4')",
-    light: "url('assets/atlas-atm-light-web.jpg?v=full4')"
-  };
-  var STAGE_ATM_READY = { dark: false, light: false };
-
+  // Theme switch is CSS-driven (fast JPGs). Clear any leftover inline stage styles.
   function applyStageAtmosphere(t) {
     var stage = document.getElementById('atlas-greek-stage');
     if (!stage) return;
-    var theme = (t === 'light') ? 'light' : 'dark';
-    stage.style.backgroundImage = STAGE_ATM_FULL[theme];
-    stage.style.backgroundColor = theme === 'light' ? '#efe4d4' : '#07030d';
+    stage.style.backgroundImage = '';
+    stage.style.backgroundColor = '';
   }
 
   function setTheme(t) {
@@ -3142,11 +3133,10 @@ function initData() {
       gateTitle.style.removeProperty('background-image');
       gateTitle.style.removeProperty('text-shadow');
     }
-    // Warm the other theme image only after a switch (keeps first load light).
-    if (t === 'light' && !STAGE_ATM_READY.light) {
+    // Prefetch the other theme image only after switch (idle)
+    if (t === 'light') {
       var img = new Image();
-      img.onload = function() { STAGE_ATM_READY.light = true; };
-      img.src = 'assets/atlas-atm-light-web.jpg?v=full4';
+      img.src = 'assets/atlas-atm-light-fast.jpg?v=fast5';
     }
   }
 
@@ -9368,23 +9358,14 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.addEventListener('DOMContentLoaded', function() {
     // Show verification gate immediately; defer heavy JSON/UI work so the panel is responsive.
     try { validateGate(); } catch (e) {}
-    // Upgrade active theme to compressed full photo (light image loads only when needed).
+    // Theme art is CSS-only (fast JPGs) — no heavy Image() upgrade on boot.
     try {
-      var bootTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyStageAtmosphere(bootTheme);
+      applyStageAtmosphere(document.documentElement.getAttribute('data-theme') || 'dark');
       var gateTitleBoot = document.getElementById('gate-main-title');
       if (gateTitleBoot) {
         gateTitleBoot.style.removeProperty('color');
         gateTitleBoot.style.removeProperty('-webkit-text-fill-color');
       }
-      var darkWeb = new Image();
-      darkWeb.onload = function() {
-        STAGE_ATM_READY.dark = true;
-        if ((document.documentElement.getAttribute('data-theme') || 'dark') !== 'light') {
-          applyStageAtmosphere('dark');
-        }
-      };
-      darkWeb.src = 'assets/atlas-atm-dark-web.jpg?v=full4';
     } catch (e) {}
 
     function hubDataRev() {
@@ -9428,12 +9409,12 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
           };
         }
         var q = '?v=' + encodeURIComponent(rev);
+        // Core desk only first (skip articles until idle) — faster gate unlock
         return Promise.all([
           fetchJson(['data/hub_cms.json' + q, cdnBase + 'hub_cms.json' + q, rawBase + 'hub_cms.json' + q]),
-          fetchJson(['data/hub_macros.json' + q, cdnBase + 'hub_macros.json' + q, rawBase + 'hub_macros.json' + q]),
-          fetchJson(['data/hub_articles.json' + q, cdnBase + 'hub_articles.json' + q, rawBase + 'hub_articles.json' + q]).catch(function() { return []; })
+          fetchJson(['data/hub_macros.json' + q, cdnBase + 'hub_macros.json' + q, rawBase + 'hub_macros.json' + q])
         ]).then(function(pack) {
-          return { cmsData: pack[0], masterMacros: pack[1], articles: pack[2], revision: rev };
+          return { cmsData: pack[0], masterMacros: pack[1], articles: null, revision: rev };
         });
       }).then(function(pack) {
         if (tip) tip.style.display = 'none';
@@ -9447,10 +9428,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     function applyHubPack(pack) {
       cmsData = pack.cmsData || cmsData;
       masterMacros = pack.masterMacros || masterMacros || [];
-      if (pack.articles && pack.articles.length) masterArticles = pack.articles;
       if (pack.revision) CURRENT_HUB_REVISION = String(pack.revision);
-      try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
-      try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
       try { initMacrosData(); } catch (e) {}
       try { initData(); } catch (e) {}
       if (!cmsData || !cmsData.nodes || !Object.keys(cmsData.nodes).length) {
@@ -9459,13 +9437,30 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       if (!masterMacros || !masterMacros.length) {
         masterMacros = pack.masterMacros || [];
       }
-      try { initMacrosLibrary(); } catch (e) {}
-      try { enhanceAllDropdownsWithSearch(); } catch (e) {}
-      try { renderArticles(); } catch (e) {}
-      try { initDecisionStepChain(); } catch (e) {}
-      try { populateAgentDropdowns(); } catch (e) {}
       try { validateGate(); } catch (e) {}
       window.__hubDataReady = true;
+      // Defer heavy UI + localStorage write so the gate stays snappy
+      setTimeout(function() {
+        try { initMacrosLibrary(); } catch (e) {}
+        try { enhanceAllDropdownsWithSearch(); } catch (e) {}
+        try { initDecisionStepChain(); } catch (e) {}
+        try { populateAgentDropdowns(); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
+      }, 0);
+      setTimeout(function() {
+        var rev = hubDataRev();
+        var q = '?v=' + encodeURIComponent(rev);
+        var cdnBase = 'https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/';
+        fetch('data/hub_articles.json' + q).then(function(r) { return r.ok ? r.json() : null; })
+          .catch(function() { return fetch(cdnBase + 'hub_articles.json' + q).then(function(r) { return r.ok ? r.json() : null; }); })
+          .then(function(arts) {
+            if (arts && arts.length) {
+              masterArticles = arts;
+              try { renderArticles(); } catch (e) {}
+            }
+          }).catch(function() {});
+      }, 1200);
     }
 
     function bootHeavy() {
