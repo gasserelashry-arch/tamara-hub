@@ -834,7 +834,7 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkexact21');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=goldpanel22');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -843,7 +843,7 @@
     /* --- 3. DARK MOOD VERIFICATION GATE (EXACT MATCH TO REFERENCE PHOTO) --- */
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #05030a !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkexact21') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=goldpanel22') !important;
       background-size: cover !important;
       background-position: center center !important;
       filter: none;
@@ -1077,14 +1077,14 @@
       background-image: none !important;
       opacity: 0 !important;
     }
-    /* Vivid Translucent Purple Header Block */
+    /* Header panel — purple fill + thin gold frame (per panel refs) */
     html[data-theme="dark"] #gate-screen .gate-header-block {
       background: linear-gradient(180deg, rgba(107, 33, 168, 0.62) 0%, rgba(59, 7, 100, 0.42) 100%) !important;
-      border: 1px solid rgba(192, 132, 252, 0.35) !important;
+      border: 1.5px solid #c5a059 !important;
       border-radius: 12px !important;
       padding: 14px 18px !important;
       margin-bottom: 14px !important;
-      box-shadow: none !important;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28) !important;
     }
     html[data-theme="dark"] #gate-screen .gate-header-block > span {
       color: #f59e0b !important;
@@ -1108,25 +1108,26 @@
     html[data-theme="dark"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #e2d8f0 !important;
     }
-    /* Translucent Charcoal Checklist Rows */
+    /* Checklist panels — dark charcoal + thin golden-yellow frame (exact panel refs) */
     html[data-theme="dark"] #gate-screen .check-item {
-      background: rgba(30, 29, 38, 0.74) !important;
-      border: 1px solid rgba(161, 161, 170, 0.38) !important;
-      border-radius: 10px !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
+      background: #1a1a24 !important;
+      border: 1.5px solid #c5a059 !important;
+      border-radius: 12px !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       transition: all 0.2s ease !important;
       color: #ffffff !important;
-      box-shadow: none;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.22);
     }
     html[data-theme="dark"] #gate-screen .check-item:hover {
-      background: rgba(42, 38, 56, 0.84) !important;
-      border-color: rgba(212, 175, 55, 0.75) !important;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.22) !important;
+      background: #22222e !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.4), 0 0 12px rgba(212, 175, 55, 0.22) !important;
     }
     html[data-theme="dark"] #gate-screen .check-item.is-selected {
-      background: rgba(46, 38, 66, 0.88) !important;
-      border-color: rgba(192, 132, 252, 0.75) !important;
+      background: #1e1e2a !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45), 0 0 14px rgba(212, 175, 55, 0.28) !important;
     }
     html[data-theme="dark"] #gate-screen .check-item,
     html[data-theme="dark"] #gate-screen .check-item *,
@@ -1138,7 +1139,12 @@
       color: #ffffff !important;
     }
     html[data-theme="dark"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
-      color: #d4d4d8 !important;
+      color: #c8c8d0 !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item input[type="checkbox"] {
+      accent-color: #d4af37;
+      width: 18px;
+      height: 18px;
     }
     /* Warm Matte-Gold CTA Button */
     html[data-theme="dark"] #gate-screen .btn-gate-enter {
@@ -1792,8 +1798,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=darkexact21">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=darkexact21">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldpanel22">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldpanel22">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
