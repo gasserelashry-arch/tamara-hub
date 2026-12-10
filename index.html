@@ -834,7 +834,7 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=nocloud11');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=nocloud12');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -842,13 +842,13 @@
     }
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #07030d !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=nocloud11') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=nocloud12') !important;
       filter: none;
     }
     /* Light atmosphere: clear colors + smooth (no fade wash — different from dark) */
     html[data-theme="light"] #atlas-greek-stage {
       background-color: #e8dcc8 !important;
-      background-image: url('assets/atlas-atm-light-fast.jpg?v=nocloud11') !important;
+      background-image: url('assets/atlas-atm-light-fast.jpg?v=nocloud12') !important;
       filter: saturate(1.03) contrast(1.04) brightness(0.96);
     }
     /* After verification — theme-specific blur (dark dims; light stays soft/bright) */
@@ -968,7 +968,7 @@
       z-index: 2;
     }
     html[data-theme="light"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-light-fast.jpg?v=nocloud11');
+      background-image: url('assets/gate-card-vein-light-fast.jpg?v=nocloud12');
       opacity: 0.78;
       filter: saturate(1.05) contrast(1.02);
     }
@@ -1061,7 +1061,7 @@
       z-index: 2;
     }
     html[data-theme="dark"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-dark-fast.jpg?v=nocloud11');
+      background-image: url('assets/gate-card-vein-dark-fast.jpg?v=nocloud12');
       opacity: 0.88;
     }
     /* Dark theme: upper header TAB = purple; thin gold frames on each step */
@@ -1746,8 +1746,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=nocloud11">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=nocloud11">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=nocloud12">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=nocloud12">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
@@ -3145,7 +3145,7 @@ function initData() {
     // Prefetch the other theme image only after switch (idle)
     if (t === 'light') {
       var img = new Image();
-      img.src = 'assets/atlas-atm-light-fast.jpg?v=nocloud11';
+      img.src = 'assets/atlas-atm-light-fast.jpg?v=nocloud12';
     }
   }
 
