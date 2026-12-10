@@ -975,7 +975,7 @@
     }
     html[data-theme="light"] #gate-screen .gate-header-block h1,
     html[data-theme="light"] #gate-screen h1 {
-      color: #000000 !important;
+      color: #904721 !important; /* checkbox brown */
       font-weight: 800 !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
@@ -984,7 +984,7 @@
     html[data-theme="light"] #gate-screen .check-item {
       background: #e5e1ca !important;
       border: 1.5px solid #d0cbb0 !important;
-      color: #1a120b !important;
+      color: #904721 !important;
       box-shadow: 0 2px 10px rgba(140, 130, 90, 0.10);
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
@@ -996,24 +996,28 @@
       border-color: #b5ae8e !important;
       box-shadow: 0 0 0 1px rgba(250, 248, 239, 0.95), 0 0 16px rgba(184, 176, 140, 0.55) !important;
     }
+    html[data-theme="light"] #gate-screen .check-item,
+    html[data-theme="light"] #gate-screen .check-item *,
     html[data-theme="light"] #gate-screen .check-item.is-selected,
     html[data-theme="light"] #gate-screen .check-item.is-selected * {
-      color: #000000 !important;
+      color: #904721 !important; /* checkbox brown — stays when selected */
       font-weight: 700 !important;
     }
+    html[data-theme="light"] #gate-screen .check-item div[style*="font-weight:700"],
+    html[data-theme="light"] #gate-screen .check-item.is-selected div[style*="font-weight:700"] {
+      font-weight: 800 !important;
+    }
+    html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"],
     html[data-theme="light"] #gate-screen .check-item.is-selected div[style*="color:var(--text-muted)"] {
-      color: #000000 !important;
+      color: #904721 !important;
       font-weight: 700 !important;
+      opacity: 0.9;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
       background: linear-gradient(135deg, #fffdf6 0%, #e8e3cc 45%, #c4bd9c 100%) !important;
     }
-    html[data-theme="light"] #gate-screen .check-item,
-    html[data-theme="light"] #gate-screen .check-item * {
-      color: #1a120b !important;
-    }
-    html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"] {
-      color: #4a372e !important;
+    html[data-theme="light"] #gate-screen .check-item input[type="checkbox"] {
+      accent-color: #904721;
     }
     html[data-theme="light"] #gate-screen > span {
       color: #3d2a1a !important;
