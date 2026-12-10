@@ -48,9 +48,9 @@
     }
 
     html[data-theme="light"] .top-nav {
-      background: linear-gradient(135deg, #3b0764 0%, #5300BA 45%, #6415C2 100%);
-      border-color: #6415C2;
-      box-shadow: 0 6px 22px rgba(100, 21, 194, 0.28);
+      background: #3b125c;
+      border-color: #581c87;
+      box-shadow: 0 8px 18px rgba(59, 18, 92, 0.35);
     }
     html[data-theme="light"] .top-nav::before {
       background: linear-gradient(90deg, transparent, #f5d061, transparent);
@@ -834,7 +834,7 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkui18');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=both19');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -843,15 +843,17 @@
     /* Dark hero — blueprint: cover + amber veil over Greco-Roman backdrop */
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #0d0915 !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkui18') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=both19') !important;
       background-size: cover !important;
       background-position: center center !important;
       filter: none;
     }
-    /* Light atmosphere: user exact warm temple/bridge backdrop */
+    /* Light hero — blueprint: cover + warm purple-tinted veil */
     html[data-theme="light"] #atlas-greek-stage {
-      background-color: #e8d8c4 !important;
-      background-image: url('assets/atlas-atm-light-fast.jpg?v=darkui18') !important;
+      background-color: #f5f0fc !important;
+      background-image: url('assets/atlas-atm-light-fast.jpg?v=both19') !important;
+      background-size: cover !important;
+      background-position: center center !important;
       filter: none;
     }
     /* After verification — theme-specific blur */
@@ -876,9 +878,10 @@
       background: linear-gradient(to bottom, rgba(13, 9, 21, 0.45), rgba(8, 5, 13, 0.75));
     }
     html[data-theme="light"] #atlas-greek-stage::after {
-      background: radial-gradient(ellipse 40% 36% at 50% 44%, rgba(255,250,244,0.08) 0%, transparent 72%);
+      /* Blueprint light-hero-bg veil */
+      background: linear-gradient(to bottom, rgba(255, 250, 245, 0.15), rgba(245, 240, 252, 0.35));
     }
-    html[data-theme="light"] body { background-color: #e8d8c4; background-image: none; }
+    html[data-theme="light"] body { background-color: #f5f0fc; background-image: none; }
 
     /* No Greek strips / flower overlays — photo only */
     html[data-theme="light"] #atlas-greek-stage::before,
@@ -895,11 +898,12 @@
       display: none !important;
     }
 
-    /* Atlas banner — size unchanged; only shifted slightly up */
+    /* Light nav — blueprint: #3b125c / border #581c87 */
     html[data-theme="light"] .top-nav {
-      background: linear-gradient(180deg, #12121f 0%, #050510 48%, #0c0c18 100%) !important;
-      border: 1.5px solid rgba(197, 160, 89, 0.55) !important;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important;
+      background: #3b125c !important;
+      border: none !important;
+      border-bottom: 1px solid #581c87 !important;
+      box-shadow: 0 8px 18px rgba(59, 18, 92, 0.35) !important;
       padding-top: 14px !important;
       margin-top: 0 !important;
       margin-bottom: 16px !important;
@@ -910,7 +914,7 @@
       min-width: 0 !important;
       position: relative;
       overflow: hidden !important;
-      border-radius: 18px !important;
+      border-radius: 14px !important;
     }
     /* Dark nav — blueprint: deep violet-black #0e0a1a / #100b1d */
     html[data-theme="dark"] .top-nav {
@@ -966,14 +970,14 @@
       margin-bottom: 2px;
     }
 
-    /* Light verification — glassmorphism panel matching user reference 100% */
+    /* Light verification — white-mood blueprint glassmorphism */
     html[data-theme="light"] #gate-screen.gate-card {
-      background: rgba(255, 252, 248, 0.78) !important;
-      border: 1px solid rgba(255, 255, 255, 0.65) !important;
-      box-shadow: 0 20px 50px rgba(60, 40, 20, 0.18), 0 0 0 1px rgba(180, 150, 110, 0.12) !important;
-      backdrop-filter: blur(18px) saturate(1.15);
-      -webkit-backdrop-filter: blur(18px) saturate(1.15);
-      color: #1a120b !important;
+      background: rgba(247, 244, 252, 0.85) !important; /* #f7f4fc/85 */
+      border: 1px solid rgba(192, 132, 252, 0.40) !important; /* #c084fc/40 */
+      box-shadow: 0 18px 40px rgba(74, 21, 75, 0.14), 0 0 0 1px rgba(216, 180, 254, 0.2) !important;
+      backdrop-filter: blur(14px) saturate(1.1);
+      -webkit-backdrop-filter: blur(14px) saturate(1.1);
+      color: #4a154b !important;
       position: relative;
       z-index: 2;
     }
@@ -988,45 +992,46 @@
       padding: 4px 4px 8px !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block > span {
-      color: #6b5b4f !important;
+      color: #6b5876 !important;
       font-weight: 700;
       letter-spacing: 0.06em;
     }
     html[data-theme="light"] #gate-screen .gate-header-block h1,
     html[data-theme="light"] #gate-screen h1,
     html[data-theme="light"] #gate-main-title {
-      color: #6b2a2a !important;
+      color: #4a154b !important;
       font-weight: 800 !important;
       text-shadow: none !important;
       background-image: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
-      -webkit-text-fill-color: #6b2a2a !important;
+      -webkit-text-fill-color: #4a154b !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
-      color: #6b5b4f !important;
+      color: #7c5d80 !important;
     }
     html[data-theme="light"] #gate-screen .check-item {
-      background: rgba(236, 228, 210, 0.92) !important;
-      border: 1px solid rgba(200, 180, 140, 0.45) !important;
-      color: #1a120b !important;
+      background: rgba(252, 249, 255, 0.90) !important; /* #fcf9ff/90 */
+      border: 1px solid rgba(216, 180, 254, 0.50) !important; /* #d8b4fe/50 */
+      color: #4a154b !important;
       border-radius: 12px !important;
-      box-shadow: 0 2px 8px rgba(80, 60, 30, 0.06);
+      box-shadow: 0 2px 8px rgba(74, 21, 75, 0.06);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
-      background: rgba(242, 234, 216, 0.98) !important;
-      border-color: rgba(197, 160, 89, 0.55) !important;
+      background: #f3ebfc !important;
+      border-color: rgba(192, 132, 252, 0.55) !important;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected {
-      background: rgba(245, 236, 214, 0.98) !important;
-      border-color: #c5a059 !important;
-      box-shadow: 0 0 0 1px rgba(197, 160, 89, 0.35), 0 4px 14px rgba(180, 140, 60, 0.18) !important;
+      background: rgba(253, 251, 247, 0.98) !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.2), 0 4px 14px rgba(180, 140, 60, 0.14) !important;
     }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item *,
     html[data-theme="light"] #gate-screen .check-item.is-selected,
     html[data-theme="light"] #gate-screen .check-item.is-selected * {
-      color: #1a120b !important;
+      color: #4a154b !important;
       font-weight: 700 !important;
     }
     html[data-theme="light"] #gate-screen .check-item div[style*="font-weight:700"],
@@ -1035,34 +1040,35 @@
     }
     html[data-theme="light"] #gate-screen .check-item div[style*="color:var(--text-muted)"],
     html[data-theme="light"] #gate-screen .check-item.is-selected div[style*="color:var(--text-muted)"] {
-      color: #4a3a2a !important;
+      color: #7c5d80 !important;
       font-weight: 600 !important;
-      opacity: 0.9;
+      opacity: 0.95;
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
-      background: rgba(248, 240, 220, 1) !important;
+      background: #f3ebfc !important;
     }
     html[data-theme="light"] #gate-screen .check-item input[type="checkbox"] {
-      accent-color: #8a6a2a;
+      accent-color: #7c3aed;
     }
     html[data-theme="light"] #gate-screen > span {
-      color: #3d2a1a !important;
+      color: #6b5876 !important;
       font-weight: 800;
     }
     html[data-theme="light"] #gate-screen [style*="color:var(--text-muted)"] {
-      color: #6b5b4f !important;
+      color: #7c5d80 !important;
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter {
-      background: linear-gradient(135deg, #e8d5a8, #d4c090) !important;
-      color: #1a120b !important;
-      border: 1px solid rgba(197, 160, 89, 0.45) !important;
+      background: linear-gradient(90deg, #d97706, #b45309) !important;
+      color: #ffffff !important;
+      border: none !important;
       border-radius: 12px !important;
-      box-shadow: 0 4px 14px rgba(160, 120, 40, 0.18);
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.28);
+      font-weight: 800 !important;
     }
     html[data-theme="light"] #gate-screen .btn-gate-enter.ready,
     html[data-theme="light"] #gate-screen .btn-gate-enter:hover {
-      background: linear-gradient(135deg, #d4af37, #c49a2a) !important;
-      color: #1a120b !important;
+      background: linear-gradient(90deg, #f59e0b, #d97706) !important;
+      color: #ffffff !important;
     }
 
     /* Dark verification — blueprint glassmorphism */
@@ -1726,17 +1732,18 @@
     }
     .article-link { color: var(--gold-metallic); font-weight: 700; text-decoration: none; font-size: 12px; }
   
-    /* Light Mode Upper Header in Tamara Royal Purple with High-Contrast Clear Text */
+    /* Light Mode Upper Header — white-mood blueprint (#3b125c) */
     html[data-theme="light"] .top-nav {
-      background: linear-gradient(135deg, #5300BA 0%, #7100D3 50%, #9600F1 100%) !important;
-      border: 2px solid #d4af37 !important;
-      box-shadow: 0 8px 28px rgba(83, 0, 186, 0.35) !important;
+      background: #3b125c !important;
+      border: none !important;
+      border-bottom: 1px solid #581c87 !important;
+      box-shadow: 0 8px 18px rgba(59, 18, 92, 0.35) !important;
       width: 100% !important;
       max-width: none !important;
       min-width: 0 !important;
       margin-left: 0 !important;
       margin-right: 0 !important;
-      border-radius: 18px !important;
+      border-radius: 14px !important;
     }
     html[data-theme="light"] .top-nav .brand-title,
     html[data-theme="light"] .top-nav .brand-sub span {
@@ -1787,8 +1794,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=darkui18">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=darkui18">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=both19">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=both19">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
@@ -3186,7 +3193,7 @@ function initData() {
     // Prefetch the other theme image only after switch (idle)
     if (t === 'light') {
       var img = new Image();
-      img.src = 'assets/atlas-atm-light-fast.jpg?v=darkui18';
+      img.src = 'assets/atlas-atm-light-fast.jpg?v=both19';
     }
   }
 
