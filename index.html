@@ -963,7 +963,7 @@
       background-image: url('assets/gate-card-vein-light.png?v=hires7');
       opacity: 0.80;
     }
-    /* Light theme only: cream/beige #f7dfb7 upper header + tabs; selected = shinier cream */
+    /* Light theme: beige header + tabs; title stays black */
     html[data-theme="light"] #gate-screen .gate-header-block {
       background: #f7dfb7 !important;
       border: 1.5px solid #e2c49a;
@@ -973,8 +973,9 @@
       color: #5c3a2e !important;
       font-weight: 800;
     }
-    html[data-theme="light"] #gate-screen .gate-header-block h1 {
-      color: #1a120b !important;
+    html[data-theme="light"] #gate-screen .gate-header-block h1,
+    html[data-theme="light"] #gate-screen h1 {
+      color: #000000 !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #5b4636 !important;
@@ -996,9 +997,6 @@
     }
     html[data-theme="light"] #gate-screen .check-item.is-selected:hover {
       background: linear-gradient(135deg, #fffaf0 0%, #ffefd0 50%, #fbe9c8 100%) !important;
-    }
-    html[data-theme="light"] #gate-screen h1 {
-      color: #1a120b !important;
     }
     html[data-theme="light"] #gate-screen .check-item,
     html[data-theme="light"] #gate-screen .check-item * {
@@ -1045,9 +1043,21 @@
       border: 1.5px solid rgba(197, 160, 89, 0.35) !important;
       color: #f3f6fb !important;
     }
-    html[data-theme="dark"] #gate-screen h1,
+    /* Dark theme: confirmed/selected steps light up with swatch purple #2e1931 */
+    html[data-theme="dark"] #gate-screen .check-item.is-selected {
+      background: linear-gradient(135deg, #3d2442 0%, #2e1931 45%, #4a2a52 100%) !important;
+      border-color: #8b5cf6 !important;
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.55), 0 0 22px rgba(139, 92, 246, 0.55) !important;
+    }
+    html[data-theme="dark"] #gate-screen .check-item.is-selected:hover {
+      background: linear-gradient(135deg, #4a2a52 0%, #3d2442 50%, #5a3464 100%) !important;
+    }
     html[data-theme="dark"] #gate-screen .check-item,
     html[data-theme="dark"] #gate-screen .check-item * {
+      color: #f3f6fb !important;
+    }
+    html[data-theme="dark"] #gate-screen .gate-header-block h1,
+    html[data-theme="dark"] #gate-screen h1 {
       color: #f3f6fb !important;
     }
     html[data-theme="dark"] #gate-screen > span {
