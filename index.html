@@ -963,7 +963,7 @@
       background-image: url('assets/gate-card-vein-light.png?v=hires7');
       opacity: 0.80;
     }
-    /* Light theme: beige tabs + thin gold frames; title shines more than other copy */
+    /* Light theme: beige tabs + thin gold frames; font colors restored (no shine text) */
     html[data-theme="light"] #gate-screen .gate-header-block {
       background: #e5e1ca !important;
       border: 1.5px solid #c5a059 !important;
@@ -976,17 +976,13 @@
     html[data-theme="light"] #gate-screen .gate-header-block h1,
     html[data-theme="light"] #gate-screen h1,
     html[data-theme="light"] #gate-main-title {
-      color: #aa8214 !important;
+      color: #904721 !important;
       font-weight: 800 !important;
-      letter-spacing: 0.01em;
-      text-shadow:
-        0 0 6px rgba(212, 175, 55, 0.75),
-        0 0 14px rgba(212, 175, 55, 0.45),
-        0 1px 0 rgba(255, 248, 220, 0.9);
-      background-image: linear-gradient(180deg, #f0d78c 0%, #d4af37 42%, #aa8214 78%, #8b6914 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      text-shadow: none !important;
+      background-image: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: #904721 !important;
     }
     html[data-theme="light"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #5b4636 !important;
@@ -1084,21 +1080,18 @@
     html[data-theme="dark"] #gate-screen .check-item * {
       color: #f3f6fb !important;
     }
-    /* Dark title shines gold more than the rest of the verification copy */
+    /* Dark title font restored — light readable text, no gold shine */
     html[data-theme="dark"] #gate-main-title,
     html[data-theme="dark"] #gate-screen .gate-header-block #gate-main-title,
     html[data-theme="dark"] #gate-screen .gate-header-block h1,
     html[data-theme="dark"] #gate-screen h1 {
-      color: #d4af37 !important;
+      color: #f3f6fb !important;
       font-weight: 800 !important;
-      text-shadow:
-        0 0 8px rgba(212, 175, 55, 0.85),
-        0 0 18px rgba(212, 175, 55, 0.45),
-        0 1px 0 rgba(0, 0, 0, 0.45);
-      background-image: linear-gradient(180deg, #ffe9a8 0%, #d4af37 45%, #aa8214 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      text-shadow: none !important;
+      background-image: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: #f3f6fb !important;
     }
     html[data-theme="dark"] #gate-screen .gate-header-block [style*="color:var(--text-muted)"] {
       color: #d4c4e0 !important;
@@ -3142,11 +3135,12 @@ function initData() {
       lightBtn.classList.toggle('active', t === 'light');
     }
     applyStageAtmosphere(t);
-    // Let CSS handle shining gold title (clear any leftover inline fill)
     var gateTitle = document.getElementById('gate-main-title');
     if (gateTitle) {
       gateTitle.style.removeProperty('color');
       gateTitle.style.removeProperty('-webkit-text-fill-color');
+      gateTitle.style.removeProperty('background-image');
+      gateTitle.style.removeProperty('text-shadow');
     }
     // Warm the other theme image only after a switch (keeps first load light).
     if (t === 'light' && !STAGE_ATM_READY.light) {
