@@ -833,7 +833,7 @@
       overflow: hidden;
       background-color: #07030d;
       /* Tiny first paint; JS upgrades to compressed full photo per theme */
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=selhover25');
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkgold26');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -842,7 +842,7 @@
     /* --- 3. DARK MOOD VERIFICATION GATE (EXACT MATCH TO REFERENCE PHOTO) --- */
     html[data-theme="dark"] #atlas-greek-stage {
       background-color: #05030a !important;
-      background-image: url('assets/atlas-atm-dark-fast.jpg?v=selhover25') !important;
+      background-image: url('assets/atlas-atm-dark-fast.jpg?v=darkgold26') !important;
       background-size: cover !important;
       background-position: center center !important;
       filter: none;
@@ -979,7 +979,7 @@
       z-index: 2;
     }
     html[data-theme="light"] #gate-screen.gate-card::before {
-      background-image: url('assets/gate-card-vein-light-fast.jpg?v=selhover25') !important;
+      background-image: url('assets/gate-card-vein-light-fast.jpg?v=darkgold26') !important;
       opacity: 0.55 !important;
       filter: none !important;
     }
@@ -1177,14 +1177,14 @@
       opacity: 1;
       transform: translateX(40%);
     }
-    /* Selected — lighted with title color (#ffffff) */
+    /* Selected — dark gold light (#a67c00 / #c5a059) */
     html[data-theme="dark"] #gate-screen .check-item.is-selected {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, #1e1e2a 40%, #1a1a24 100%) !important;
-      border-color: #ffffff !important;
+      background: linear-gradient(135deg, rgba(166, 124, 0, 0.22) 0%, #1e1e2a 42%, #1a1a24 100%) !important;
+      border-color: #a67c00 !important;
       box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.55),
-        0 0 18px rgba(255, 255, 255, 0.35),
-        0 0 28px rgba(255, 255, 255, 0.18) !important;
+        0 0 0 1px rgba(166, 124, 0, 0.55),
+        0 0 16px rgba(166, 124, 0, 0.4),
+        0 0 26px rgba(197, 160, 89, 0.22) !important;
     }
     html[data-theme="dark"] #gate-screen .check-item,
     html[data-theme="dark"] #gate-screen .check-item * {
@@ -1199,17 +1199,17 @@
     }
     html[data-theme="dark"] #gate-screen .check-item.is-selected,
     html[data-theme="dark"] #gate-screen .check-item.is-selected * {
-      color: #ffffff !important; /* same as title */
+      color: #c5a059 !important; /* dark gold */
       font-weight: 700 !important;
     }
     html[data-theme="dark"] #gate-screen .check-item.is-selected div[style*="font-weight:700"] {
-      color: #ffffff !important;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+      color: #c5a059 !important;
+      text-shadow: 0 0 10px rgba(166, 124, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.5) !important;
     }
     html[data-theme="dark"] #gate-screen .check-item.is-selected div[style*="color:var(--text-muted)"] {
-      color: #ffffff !important;
+      color: #a67c00 !important;
       opacity: 0.95;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+      text-shadow: 0 0 8px rgba(166, 124, 0, 0.35);
     }
     html[data-theme="dark"] #gate-screen .check-item input[type="checkbox"] {
       accent-color: #d4af37;
@@ -1217,7 +1217,7 @@
       height: 18px;
     }
     html[data-theme="dark"] #gate-screen .check-item.is-selected input[type="checkbox"] {
-      accent-color: #ffffff;
+      accent-color: #a67c00;
     }
     /* Warm Matte-Gold CTA Button */
     html[data-theme="dark"] #gate-screen .btn-gate-enter {
@@ -1906,8 +1906,8 @@
     }
 
   </style>
-  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=selhover25">
-  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=selhover25">
+  <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=darkgold26">
+  <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=darkgold26">
   <meta id="hub-lazy-rev" name="hub-revision" content="1796831040391">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
