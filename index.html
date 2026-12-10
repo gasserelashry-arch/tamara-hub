@@ -967,13 +967,15 @@
       background: #ffffff;
     }
     html[data-theme="light"] #gate-screen .check-item {
-      background: #ffffff !important;
-      border: 1.5px solid #4B365F !important;
+      /* Match panel mauve/vein surface — not solid white (light theme only) */
+      background: rgba(236, 224, 238, 0.42) !important;
+      border: 1.5px solid rgba(75, 54, 95, 0.55) !important;
       color: #1a120b !important;
-      box-shadow: 0 2px 8px rgba(20, 10, 40, 0.06);
+      box-shadow: none;
+      backdrop-filter: blur(0px);
     }
     html[data-theme="light"] #gate-screen .check-item:hover {
-      background: #faf8f5 !important;
+      background: rgba(236, 224, 238, 0.58) !important;
       border-color: #2a1a4a !important;
     }
     html[data-theme="light"] #gate-screen h1,
