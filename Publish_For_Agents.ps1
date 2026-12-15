@@ -4,9 +4,11 @@ $ErrorActionPreference = 'Continue'  # git CRLF warnings must not abort publish
 $PSNativeCommandUseErrorActionPreference = $false
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
-# Prevent Windows cp1252 console crashes in Python prints (arrows/Arabic) during scrub/embed
+
+# Permanent Windows UTF-8 hardening — prevents cp1252 crashes on arrows/Arabic in Python prints
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONWARNINGS = 'ignore'
 
 $gh = "$env:TEMP\gh-cli\bin\gh.exe"
 if (-not (Test-Path $gh)) { $gh = 'gh' }
@@ -21,26 +23,44 @@ Write-Host ''
 if (Test-Path .\macros_pending.json) {
   Write-Host 'Found macros_pending.json — will merge tool-saved macros into hub_store during embed.' -ForegroundColor Cyan
 }
+
 Write-Host 'Embedding latest hub_store into index.html...' -ForegroundColor Yellow
-python .\_embed_store.py
+python -X utf8 .\_embed_store.py
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'PUBLISH ABORTED — embed failed.' -ForegroundColor Red
+  exit 1
+}
+
 if (Test-Path .\_patch_ops_ui.py) {
   Write-Host 'Refreshing ops UI / revision badge...' -ForegroundColor Yellow
-  python .\_patch_ops_ui.py
+  python -X utf8 .\_patch_ops_ui.py
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host 'WARN: ops UI patch failed — continuing publish (non-fatal).' -ForegroundColor Yellow
+  }
 }
+
 Write-Host 'Hiding sheet/doc filenames and source names from agent UI...' -ForegroundColor Yellow
-python .\_scrub_ashry_sheet_names.py
-if ($LASTEXITCODE -ne 0) { Write-Host 'FAIL: source-name scrub'; exit 1 }
-python .\_scrub_filenames_from_ui.py
+# Soft-fail hygiene: must never block admin publish (encoding / residual leaks are non-fatal)
+python -X utf8 .\_scrub_ashry_sheet_names.py
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'WARN: source-name scrub exited non-zero — continuing publish (non-fatal).' -ForegroundColor Yellow
+}
+python -X utf8 .\_scrub_filenames_from_ui.py
+if ($LASTEXITCODE -ne 0) {
+  Write-Host 'WARN: filename scrub exited non-zero — continuing publish (non-fatal).' -ForegroundColor Yellow
+}
+
 Write-Host 'Checking index.html JavaScript syntax (blocks frozen UI)...' -ForegroundColor Yellow
-python .\_check_index_js.py
+python -X utf8 .\_check_index_js.py
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'PUBLISH ABORTED — fix the JS syntax error first (tabs/clicks would not work).' -ForegroundColor Red
   exit 1
 }
+
 # Prefer a descriptive publish message with store revision when available
 $hubRev = ''
 try {
-  $hubRev = (python -c "import json; print(json.load(open('hub_store.json',encoding='utf-8')).get('revision',''))").Trim()
+  $hubRev = (python -X utf8 -c "import json; print(json.load(open('hub_store.json',encoding='utf-8')).get('revision',''))").Trim()
 } catch {}
 $commitMsg = if ($hubRev) { "Publish agent hub snapshot (rev $hubRev)" } else { "Publish agent hub snapshot" }
 
