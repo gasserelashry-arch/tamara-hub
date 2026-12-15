@@ -4,6 +4,9 @@ $ErrorActionPreference = 'Continue'  # git CRLF warnings must not abort publish
 $PSNativeCommandUseErrorActionPreference = $false
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
+# Prevent Windows cp1252 console crashes in Python prints (arrows/Arabic) during scrub/embed
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
 
 $gh = "$env:TEMP\gh-cli\bin\gh.exe"
 if (-not (Test-Path $gh)) { $gh = 'gh' }
