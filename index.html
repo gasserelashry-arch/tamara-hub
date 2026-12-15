@@ -4097,13 +4097,13 @@ function initData() {
     var mismatch = ops ? ops.kbTransfersMismatchCount : (cmsData && cmsData.slaSources ? cmsData.slaSources.kbAshryMismatchCount : null);
     var catalogN = ops ? ops.transfersCatalogCount : ((cmsData && cmsData.transfersSlaCatalog) ? cmsData.transfersSlaCatalog.length : null);
     if (mm) {
-      mm.textContent = (mismatch == null ? 'Mismatch —' : ('KB↔Transfers SLA conflicts: ' + mismatch + ' (Transfers wins)'));
+      mm.textContent = (mismatch == null ? 'Mismatch —' : ('Policy↔Transfers SLA conflicts: ' + mismatch + ' (Transfers wins)'));
       mm.style.color = (mismatch && mismatch > 0) ? '#fbbf24' : 'var(--accent-green)';
     }
     if (cat) cat.textContent = (catalogN == null ? 'Transfers catalog —' : ('Transfers catalog: ' + catalogN));
     if (note) {
       var synced = ops && ops.generated_at ? ('Last ops sync: ' + ops.generated_at) : '';
-      note.textContent = 'Transfers SLA is escalation authority · KB = SOP only' + (synced ? (' · ' + synced) : '');
+      note.textContent = 'Transfers SLA is escalation authority · Work Flow = SOP only' + (synced ? (' · ' + synced) : '');
     }
   }
 

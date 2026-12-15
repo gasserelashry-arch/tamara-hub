@@ -24,7 +24,9 @@ if (Test-Path .\_patch_ops_ui.py) {
   Write-Host 'Refreshing ops UI / revision badge...' -ForegroundColor Yellow
   python .\_patch_ops_ui.py
 }
-Write-Host 'Hiding sheet/doc filenames from agent UI...' -ForegroundColor Yellow
+Write-Host 'Hiding sheet/doc filenames and source names from agent UI...' -ForegroundColor Yellow
+python .\_scrub_ashry_sheet_names.py
+if ($LASTEXITCODE -ne 0) { Write-Host 'FAIL: source-name scrub'; exit 1 }
 python .\_scrub_filenames_from_ui.py
 Write-Host 'Checking index.html JavaScript syntax (blocks frozen UI)...' -ForegroundColor Yellow
 python .\_check_index_js.py
