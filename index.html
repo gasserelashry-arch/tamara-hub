@@ -1908,7 +1908,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797339542094">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797341580972">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -2359,7 +2359,7 @@
             <button type="button" id="btn-publish-agents" class="btn-copy" style="padding:11px 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#10B981,#047857); color:#fff; border-color:#fff;" onclick="window.publishToAgentLink()">🚀 Publish to agent link</button>
           </div>
         </div>
-        <div style="margin-top:8px; font-size:10.5px; color:rgba(255,255,255,0.85);">1) Save writes <code>hub_store.json</code> + local <code>index.html</code> via <code>/api/save-hub</code>. 2) Publish runs the same pipeline as Publish_For_Agents.bat via <code>/api/publish-agents</code>.</div>
+        <div style="margin-top:8px; font-size:10.5px; color:rgba(255,255,255,0.85);">1) <b>Save to localhost</b> writes <code>hub_store.json</code> + <code>data/hub_cms.json</code> + <code>data/hub_macros.json</code> (same files Publish uses). 2) <b>Publish to agent link</b> OR <code>Publish_For_Agents.bat</code> both embed that snapshot and push Pages — bat always receives your latest localhost save.</div>
       </div>
 
       <!-- ADMIN ONLY: Ops health lives in AI Update Hub (not shown to agents) -->
@@ -3463,7 +3463,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797339542094";
+  var CURRENT_HUB_REVISION = "1797341580972";
 
 
   /* ==========================================================
@@ -9808,8 +9808,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
     pushLiveUpdateToServer('Save to localhost (UI button)').then(function(sync) {
       if (sync && sync.ok) {
-        setLocalhostPushStatus('Saved to localhost · rev ' + (sync.revision || CURRENT_HUB_REVISION) + '. Agents on Pages still need Publish.', true);
-        alert('✅ Saved to localhost hub_store / local index.\nRevision: ' + (sync.revision || CURRENT_HUB_REVISION) + '\n\nClick Publish to agent link when ready for GitHub Pages agents.');
+        setLocalhostPushStatus('Saved to localhost · rev ' + (sync.revision || CURRENT_HUB_REVISION) + '. Ready for Publish / Publish_For_Agents.bat.', true);
+        alert('✅ Saved to localhost.\nRevision: ' + (sync.revision || CURRENT_HUB_REVISION) + '\n\nWrote hub_store.json + data/ files.\nPublish_For_Agents.bat will pick up this exact save.\n\nClick Publish to agent link (or run the bat) when ready for Pages agents.');
       } else {
         var why = (sync && sync.error) ? sync.error : 'unknown';
         setLocalhostPushStatus('Localhost save FAILED: ' + why, false);

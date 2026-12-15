@@ -25,6 +25,7 @@ if (Test-Path .\macros_pending.json) {
 }
 
 Write-Host 'Embedding latest hub_store into index.html...' -ForegroundColor Yellow
+Write-Host 'Source of truth: .\hub_store.json (written by Save to localhost / Update Hub).' -ForegroundColor Cyan
 python -X utf8 .\_embed_store.py
 if ($LASTEXITCODE -ne 0) {
   Write-Host 'PUBLISH ABORTED — embed failed.' -ForegroundColor Red
