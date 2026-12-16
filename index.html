@@ -1908,7 +1908,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797341580972">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797426769241">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3463,7 +3463,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797341580972";
+  var CURRENT_HUB_REVISION = "1797426769241";
 
 
   /* ==========================================================
@@ -5428,11 +5428,6 @@ function initData() {
     "Order > Placing an Order > Order verification IVR call",
     "Order > Placing an Order > Pay Next Month",
     "Other > About Tamara (General) > Tamara's Wallet",
-    "Other > Dispute > Cancel dispute",
-    "Other > Dispute > Canceled by merchant but not reflected in Tamara",
-    "Other > Dispute > Item not as described",
-    "Other > Dispute > Item or order not delivered",
-    "Other > Dispute > Return/cancellation not processed",
     "Other > Feedback > Feedback about Tamara",
     "Other > Feedback > New feature or product request",
     "Other > Feedback > New merchant request",
@@ -5455,7 +5450,6 @@ function initData() {
     "Other > N/A > Customer feedback about merchant",
     "Other > N/A > Customer Processing Fees",
     "Other > N/A > Discount",
-    "Other > N/A > Dispute",
     "Other > N/A > Fraudulent / Misleading Ads",
     "Other > N/A > High Downpayment",
     "Other > N/A > How to return or cancel an order or item",
@@ -5471,7 +5465,6 @@ function initData() {
     "Other > N/A > Other",
     "Other > N/A > Outbound",
     "Other > N/A > Passcode",
-    "Other > N/A > Placing an Order",
     "Other > N/A > Postpone payment",
     "Other > N/A > Refund Blocked by Merchant",
     "Other > N/A > Registration & login",
@@ -5486,18 +5479,6 @@ function initData() {
     "Other > N/A > Unable to pay pending dues",
     "Other > N/A > Wallet refund",
     "Other > Outbound > Outbound calling campaign",
-    "Other > Placing an Order > Can't see a specific split payment option (SiX)",
-    "Other > Placing an Order > Can't see split payment options (only PIF)",
-    "Other > Placing an Order > Can't see Tamara as a payment option",
-    "Other > Placing an Order > Cannot see order (expired order)",
-    "Other > Placing an Order > Cannot see order (stuck order)",
-    "Other > Placing an Order > Chose the wrong installment plan",
-    "Other > Placing an Order > Declined order",
-    "Other > Placing an Order > Didn't receive the order OTP",
-    "Other > Placing an Order > Instore - did not receive the payment link SMS",
-    "Other > Placing an Order > Link Bank Account",
-    "Other > Placing an Order > Maximum / minimum purchase limit",
-    "Other > Placing an Order > Order verification IVR call",
     "Other > Vulnerable Customer > Customer with total financial disability",
     "Other > Vulnerable Customer > Customer with total physical disability",
     "Other > Vulnerable Customer > Deceased Customer Case",
@@ -5552,8 +5533,7 @@ function initData() {
     "Tamara Card > Tamara Card Payment > Tamara Card OTP not received",
     "Tamara Card > Tamara Card Payment > Tamara Card Refund Not Received",
     "Tamara Card > Tamara Card Payment > Tamara Card Transaction Declined",
-    "Tamara Card > Tamara Card Payment > Unauthorized Charge"
-];
+    "Tamara Card > Tamara Card Payment > Unauthorized Charge"];
 var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function normalizeIssueTypePath(raw) {
