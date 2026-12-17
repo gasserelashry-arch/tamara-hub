@@ -2065,7 +2065,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797523067032">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797523457379">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3385,8 +3385,14 @@ function stripEscalationSourceLine(text) {
   var isAtlasCompanionMode = isAtlasCompanionEnabled && /(?:^|[?&])companion=1(?:&|$)/.test(String(location.search || ''));
   var atlasCompanionApplyingRemote = false;
   var atlasCompanionWin = null;
+  var atlasPipWin = null;
   if (isAtlasCompanionMode) {
     try { document.documentElement.classList.add('atlas-companion-mode'); } catch (e) {}
+  }
+
+  function atlasCompanionLogoUrl() {
+    try { return new URL('assets/atlas-companion-circle.jpg', location.href).href; }
+    catch (e) { return 'assets/atlas-companion-circle.jpg'; }
   }
 
   
@@ -3699,7 +3705,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797523067032";
+  var CURRENT_HUB_REVISION = "1797523457379";
 
 
   /* ==========================================================
@@ -9977,7 +9983,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     var label = document.getElementById('atlas-companion-launch-label');
     if (btn && isAtlasCompanionEnabled && !isAtlasCompanionMode) {
       btn.classList.add('is-enabled');
-      if (label) label.textContent = on ? 'Companion ON (click to close circle)' : 'Float for other tools';
+      if (label) label.textContent = on ? 'Circle ON — click to close' : 'Float for other tools';
     }
   }
 
@@ -10006,6 +10012,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     };
     try { localStorage.setItem(COMPANION_STATE_KEY, JSON.stringify(state)); } catch (e) {}
     renderAtlasCompanionPanel();
+    if (typeof renderAtlasPipNav === 'function') renderAtlasPipNav();
   }
 
   function applyCompanionState(state) {
@@ -10068,73 +10075,272 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function onCompanionTopicPicked(topicId) {
     if (!topicId) return;
     selectTopic(topicId);
-    if (isAtlasCompanionMode) expandAtlasCompanionSquare();
+    renderAtlasPipNav();
   }
 
-  function resizeCompanionWindow(mode) {
-    if (!isAtlasCompanionMode) return;
-    try {
-      if (mode === 'circle') {
-        // Tall enough for Windows title bar + ATLAS logo circle
-        window.resizeTo(130, 170);
-      } else {
-        window.resizeTo(400, 620);
-      }
-    } catch (e) {}
-  }
-
-  function expandAtlasCompanionSquare() {
-    if (!isAtlasCompanionMode) return;
-    document.documentElement.classList.add('companion-expanded');
-    resizeCompanionWindow('square');
-    fillCompanionTopicSelect();
-    renderAtlasCompanionPanel();
-  }
-
-  function collapseAtlasCompanionCircle() {
-    if (!isAtlasCompanionMode) return;
-    document.documentElement.classList.remove('companion-expanded');
-    resizeCompanionWindow('circle');
-  }
-
-  function showAtlasCompanionBubble() { /* no in-page bubble — circle is external only */ }
+  function showAtlasCompanionBubble() { /* PiP circle only */ }
 
   function openAtlasCompanionPanel() {
-    if (isAtlasCompanionMode) expandAtlasCompanionSquare();
+    expandAtlasCompanionSquare();
   }
 
   function closeAtlasCompanionPanel() {
-    if (isAtlasCompanionMode) collapseAtlasCompanionCircle();
+    collapseAtlasCompanionCircle();
+  }
+
+  function getAtlasPipDoc() {
+    try {
+      if (atlasPipWin && atlasPipWin.document) return atlasPipWin.document;
+      if (window.documentPictureInPicture && documentPictureInPicture.window) {
+        atlasPipWin = documentPictureInPicture.window;
+        return atlasPipWin.document;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function injectAtlasPipStyles(doc) {
+    if (!doc || doc.getElementById('atlas-pip-css')) return;
+    var style = doc.createElement('style');
+    style.id = 'atlas-pip-css';
+    style.textContent =
+      'html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b0910;font-family:Segoe UI,system-ui,sans-serif;color:#f5f0e6;}' +
+      '#atlas-pip-root{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}' +
+      '#atlas-pip-circle{width:88px;height:88px;border:none;border-radius:50%;padding:0;cursor:pointer;overflow:hidden;' +
+      'background:linear-gradient(145deg,#f5d061,#d4af37 45%,#8a6410);box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 2px rgba(245,208,97,.4);' +
+      'animation:atlasPipPulse 2.4s ease-in-out infinite;}' +
+      '#atlas-pip-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none;}' +
+      '@keyframes atlasPipPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}' +
+      '#atlas-pip-panel{display:none;flex-direction:column;width:100%;height:100%;box-sizing:border-box;background:#16121c;color:#f5f0e6;}' +
+      '#atlas-pip-root.is-expanded #atlas-pip-circle{display:none;}' +
+      '#atlas-pip-root.is-expanded #atlas-pip-panel{display:flex;}' +
+      '.pip-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(212,175,55,.35);background:rgba(0,0,0,.28);flex-shrink:0;}' +
+      '.pip-head img{width:28px;height:28px;border-radius:50%;object-fit:cover;}' +
+      '.pip-head strong{font-size:12px;font-weight:800;letter-spacing:.02em;}' +
+      '.pip-body{padding:8px 10px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;}' +
+      '.pip-label{font-size:9.5px;font-weight:800;color:#d4af37;text-transform:uppercase;}' +
+      '.pip-select,.pip-btn{width:100%;box-sizing:border-box;border-radius:8px;border:1px solid rgba(212,175,55,.45);background:#0f0c14;color:#f5f0e6;font-weight:700;}' +
+      '.pip-select{padding:7px 8px;font-size:11.5px;}' +
+      '.pip-crumb{font-size:10.5px;font-weight:700;color:#d4af37;line-height:1.35;}' +
+      '.pip-prompt{font-size:12px;font-weight:700;white-space:pre-line;line-height:1.45;}' +
+      '.pip-opts{display:flex;flex-direction:column;gap:6px;}' +
+      '.pip-opt{text-align:left;padding:8px 10px;font-size:11.5px;cursor:pointer;}' +
+      '.pip-opt:hover{border-color:#f5d061;}' +
+      '.pip-out{display:none;flex-direction:column;gap:6px;padding:8px;border-radius:8px;border:1px solid rgba(212,175,55,.3);background:rgba(0,0,0,.22);}' +
+      '.pip-out.is-on{display:flex;}' +
+      '.pip-val{font-size:11.5px;font-weight:700;white-space:pre-wrap;line-height:1.4;}' +
+      '.pip-foot{display:flex;gap:6px;padding:8px 10px;border-top:1px solid rgba(212,175,55,.3);background:rgba(0,0,0,.22);flex-shrink:0;}' +
+      '.pip-foot .pip-btn{padding:7px 8px;font-size:10.5px;cursor:pointer;}' +
+      '.pip-btn-gold{background:linear-gradient(135deg,#d4af37,#a67c00);color:#111;border-color:#f5d061;font-weight:800;}' +
+      '.pip-head .pip-btn{width:auto;padding:4px 8px;font-size:10px;cursor:pointer;}';
+    doc.head.appendChild(style);
+  }
+
+  function buildAtlasPipShell(doc) {
+    var logo = atlasCompanionLogoUrl();
+    doc.body.innerHTML =
+      '<div id="atlas-pip-root">' +
+        '<button type="button" id="atlas-pip-circle" title="Atlas — open workflow">' +
+          '<img src="' + logo + '" alt="Atlas">' +
+        '</button>' +
+        '<div id="atlas-pip-panel">' +
+          '<div class="pip-head">' +
+            '<img src="' + logo + '" alt="">' +
+            '<strong>ATLAS</strong>' +
+            '<button type="button" class="pip-btn" id="atlas-pip-to-circle" style="margin-left:auto;">Circle</button>' +
+          '</div>' +
+          '<div class="pip-body">' +
+            '<div><div class="pip-label">Topic</div>' +
+            '<select id="atlas-pip-topic" class="pip-select"></select></div>' +
+            '<div class="pip-crumb" id="atlas-pip-crumb">Start</div>' +
+            '<div class="pip-prompt" id="atlas-pip-prompt"></div>' +
+            '<div class="pip-opts" id="atlas-pip-opts"></div>' +
+            '<div class="pip-out" id="atlas-pip-out">' +
+              '<div><div class="pip-label">Issue Type</div><div class="pip-val" id="atlas-pip-issue"></div></div>' +
+              '<div><div class="pip-label">Macro</div><div class="pip-val" id="atlas-pip-macro"></div></div>' +
+              '<div><div class="pip-label">Case Comment</div><div class="pip-val" id="atlas-pip-comment"></div></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pip-foot">' +
+            '<button type="button" class="pip-btn" id="atlas-pip-restart">Restart</button>' +
+            '<button type="button" class="pip-btn pip-btn-gold" id="atlas-pip-collapse">Back to circle</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderAtlasPipNav() {
+    var doc = getAtlasPipDoc();
+    if (!doc) return;
+    var topicSel = doc.getElementById('atlas-pip-topic');
+    var crumb = doc.getElementById('atlas-pip-crumb');
+    var prompt = doc.getElementById('atlas-pip-prompt');
+    var opts = doc.getElementById('atlas-pip-opts');
+    var out = doc.getElementById('atlas-pip-out');
+    if (!topicSel || !opts) return;
+
+    var html = '';
+    ((cmsData && cmsData.topics) || []).forEach(function(t) {
+      var label = (t.tag ? t.tag + ' · ' : '') + (t.name || t.id);
+      html += '<option value="' + String(t.id).replace(/"/g, '&quot;') + '"' +
+        (t.id === activeTopic ? ' selected' : '') + '>' +
+        String(label).replace(/</g, '&lt;') + '</option>';
+    });
+    topicSel.innerHTML = html || '<option value="">No topics</option>';
+    if (activeTopic) topicSel.value = activeTopic;
+    if (crumb) crumb.textContent = (currentStepPath && currentStepPath.length) ? currentStepPath.join(' > ') : 'Start';
+
+    if (currentOutcomeNodeId && cmsData && cmsData.nodes && cmsData.nodes[currentOutcomeNodeId]) {
+      var node = cmsData.nodes[currentOutcomeNodeId];
+      if (prompt) prompt.textContent = node.headline || 'Resolution';
+      opts.innerHTML = '';
+      if (out) {
+        out.classList.add('is-on');
+        var issue = doc.getElementById('atlas-pip-issue');
+        var mac = doc.getElementById('atlas-pip-macro');
+        var com = doc.getElementById('atlas-pip-comment');
+        if (issue) issue.textContent = node.issueType || '—';
+        if (mac) mac.textContent = pickCountryField(node, 'macro') || node.macro || '—';
+        if (com) com.textContent = pickCountryField(node, 'comment_template') || node.comment_template || '—';
+      }
+      return;
+    }
+    if (out) out.classList.remove('is-on');
+    var stepObj = (cmsData && activeTopic && cmsData.tree[activeTopic])
+      ? cmsData.tree[activeTopic][currentWorkflowStepKey || 'step1']
+      : null;
+    if (!stepObj) {
+      if (prompt) prompt.textContent = 'Choose a topic to start.';
+      opts.innerHTML = '';
+      return;
+    }
+    if (prompt) prompt.textContent = adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
+    opts.innerHTML = '';
+    var stepOpts = pickCountryField(stepObj, 'options');
+    if (!Array.isArray(stepOpts) || !stepOpts.length) stepOpts = stepObj.options || [];
+    var stepNum = currentWorkflowStepNum || 1;
+    (stepOpts || []).forEach(function(opt) {
+      var __lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+      if (!String(__lbl || '').trim()) return;
+      var __raw = String(pickCountryField(opt, 'text') || opt.text || '');
+      var __uae = String(currentCountry || 'KSA').toUpperCase() === 'UAE';
+      if (__uae && (/\[KSA-ONLY\]|\bKSA-only\b/i.test(__raw) || (/tawakkalna|absher/i.test(__raw) && !/not\s+required/i.test(__raw)))) return;
+      if (!__uae && /\[UAE-ONLY\]|\bUAE-only\b/i.test(__raw)) return;
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'pip-btn pip-opt';
+      b.textContent = __lbl;
+      b.onclick = function() {
+        advanceWorkflowFromOption(opt, stepNum);
+        renderAtlasPipNav();
+      };
+      opts.appendChild(b);
+    });
+  }
+
+  function bindAtlasPipEvents(doc) {
+    var root = doc.getElementById('atlas-pip-root');
+    var circle = doc.getElementById('atlas-pip-circle');
+    var toCircle = doc.getElementById('atlas-pip-to-circle');
+    var collapse = doc.getElementById('atlas-pip-collapse');
+    var restart = doc.getElementById('atlas-pip-restart');
+    var topicSel = doc.getElementById('atlas-pip-topic');
+    if (circle) {
+      circle.onclick = function() { expandAtlasCompanionSquare(); };
+    }
+    function toCircleMode() { collapseAtlasCompanionCircle(); }
+    if (toCircle) toCircle.onclick = toCircleMode;
+    if (collapse) collapse.onclick = toCircleMode;
+    if (restart) {
+      restart.onclick = function() {
+        resetWorkflowTopic();
+        renderAtlasPipNav();
+      };
+    }
+    if (topicSel) {
+      topicSel.onchange = function() {
+        if (topicSel.value) {
+          selectTopic(topicSel.value);
+          renderAtlasPipNav();
+        }
+      };
+    }
+    if (root) root.classList.remove('is-expanded');
+  }
+
+  function expandAtlasCompanionSquare() {
+    var pip = atlasPipWin || (window.documentPictureInPicture && documentPictureInPicture.window);
+    if (!pip) return;
+    atlasPipWin = pip;
+    try { pip.resizeTo(380, 600); } catch (e) {}
+    var doc = pip.document;
+    var root = doc.getElementById('atlas-pip-root');
+    if (root) root.classList.add('is-expanded');
+    renderAtlasPipNav();
+  }
+
+  function collapseAtlasCompanionCircle() {
+    var pip = atlasPipWin || (window.documentPictureInPicture && documentPictureInPicture.window);
+    if (!pip) return;
+    atlasPipWin = pip;
+    try { pip.resizeTo(110, 110); } catch (e) {}
+    var doc = pip.document;
+    var root = doc.getElementById('atlas-pip-root');
+    if (root) root.classList.remove('is-expanded');
   }
 
   function openCompanionCircleWindow() {
     if (!isAtlasCompanionEnabled || isAtlasCompanionMode) return;
     syncCompanionState();
-    var url = new URL(location.href);
-    // Strip hash; keep only companion flag for a clean float window
-    url.search = '?companion=1';
-    url.hash = '';
-    var features = 'popup=yes,width=130,height=170,left=60,top=100,resizable=yes,scrollbars=no';
-    try {
-      if (atlasCompanionWin && !atlasCompanionWin.closed) {
-        try { atlasCompanionWin.focus(); } catch (e0) {}
-        postCompanionCmd('show-circle');
-        return;
-      }
-    } catch (e) {}
-    atlasCompanionWin = window.open(url.toString(), 'atlas_companion', features);
-    if (!atlasCompanionWin) {
-      alert('Allow pop-ups for this Atlas site once — then click Float for other tools again.\nThe ATLAS circle will stay on screen while you use Salesforce.');
+
+    if (!('documentPictureInPicture' in window)) {
+      alert('Floating ATLAS circle needs Chrome or Edge.\nOpen the published Atlas site in Chrome/Edge, then click Float for other tools.');
       return;
     }
-    try { atlasCompanionWin.focus(); } catch (e2) {}
+
+    // Already open → keep circle mode
+    if (documentPictureInPicture.window) {
+      atlasPipWin = documentPictureInPicture.window;
+      collapseAtlasCompanionCircle();
+      return Promise.resolve(atlasPipWin);
+    }
+
+    return documentPictureInPicture.requestWindow({
+      width: 110,
+      height: 110,
+      disallowReturnToOpener: true,
+      preferInitialWindowPlacement: true
+    }).then(function(pip) {
+      atlasPipWin = pip;
+      var doc = pip.document;
+      injectAtlasPipStyles(doc);
+      buildAtlasPipShell(doc);
+      bindAtlasPipEvents(doc);
+      renderAtlasPipNav();
+      pip.addEventListener('pagehide', function() {
+        atlasPipWin = null;
+        setCompanionArmed(false);
+      });
+      return pip;
+    }).catch(function(err) {
+      console.error('Atlas PiP failed', err);
+      alert('Could not open the floating ATLAS circle.\nUse Chrome/Edge and allow the Picture-in-Picture window.');
+    });
   }
 
   function hideCompanionCircleWindow() {
-    postCompanionCmd('hide');
+    try {
+      if (atlasPipWin && !atlasPipWin.closed) atlasPipWin.close();
+    } catch (e) {}
+    try {
+      if (window.documentPictureInPicture && documentPictureInPicture.window) {
+        documentPictureInPicture.window.close();
+      }
+    } catch (e2) {}
+    atlasPipWin = null;
     try {
       if (atlasCompanionWin && !atlasCompanionWin.closed) atlasCompanionWin.close();
-    } catch (e) {}
+    } catch (e3) {}
     atlasCompanionWin = null;
   }
 
@@ -10143,29 +10349,26 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       alert('Atlas Companion is available on the published agent website only — not on localhost.');
       return;
     }
-    if (isCompanionArmed()) {
+    if (isCompanionArmed() && (atlasPipWin || (window.documentPictureInPicture && documentPictureInPicture.window))) {
       setCompanionArmed(false);
       hideCompanionCircleWindow();
       if (typeof showAtlasToast === 'function') showAtlasToast('Companion off');
-      else alert('Companion off.');
       return;
     }
     setCompanionArmed(true);
     syncCompanionState();
-    // Open the ATLAS circle immediately — keep it open beside Salesforce / other tools
-    openCompanionCircleWindow();
-    if (typeof showAtlasToast === 'function') {
-      showAtlasToast('ATLAS circle is open — keep it beside Salesforce. Click the circle for topics & steps.');
+    var opened = openCompanionCircleWindow();
+    if (opened && typeof opened.then === 'function') {
+      opened.then(function(pip) {
+        if (pip && typeof showAtlasToast === 'function') {
+          showAtlasToast('ATLAS circle is floating — keep Atlas tab open, use Salesforce beside it. Click the circle for navigation.');
+        }
+      });
     }
   }
 
   function popOutAtlasCompanion() {
-    if (!isAtlasCompanionEnabled) {
-      alert('Atlas Companion is available on the published agent website only — not on localhost.');
-      return;
-    }
-    setCompanionArmed(true);
-    openCompanionCircleWindow();
+    armAtlasCompanion();
   }
 
   function renderAtlasCompanionPanel() {
@@ -10277,58 +10480,13 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     setCompanionArmed(isCompanionArmed());
     var launch = document.getElementById('atlas-companion-launch');
     if (launch) launch.classList.add('is-enabled');
-    // Circle stays open once armed — do not auto-close when returning to Atlas.
-    // Re-open if it was closed while user is away from the hub tab.
-    document.addEventListener('visibilitychange', function() {
-      if (!isCompanionArmed()) return;
-      if (document.hidden) openCompanionCircleWindow();
-    });
+    // PiP stays on top while Atlas tab remains open in the background.
   }
 
   function bootAtlasCompanionMode() {
-    if (!isAtlasCompanionEnabled) {
-      initAtlasCompanionPresence();
-      return;
-    }
+    // Primary companion is Document Picture-in-Picture (floating circle).
+    // Legacy ?companion=1 popup is no longer used for agents.
     initAtlasCompanionPresence();
-    if (!isAtlasCompanionMode) return;
-
-    document.title = 'Atlas';
-    document.documentElement.classList.add('atlas-companion-mode');
-    document.documentElement.classList.remove('companion-expanded');
-    resizeCompanionWindow('circle');
-
-    var shell = document.getElementById('atlas-float-shell');
-    if (shell) {
-      shell.style.display = 'block';
-      shell.style.position = 'fixed';
-      shell.style.inset = '0';
-      shell.style.zIndex = '100000';
-      shell.style.background = '#0d0a12';
-    }
-    var circle = document.getElementById('atlas-float-circle');
-    if (circle) {
-      circle.style.display = 'block';
-      circle.style.opacity = '1';
-    }
-
-    var saved = readCompanionState();
-    if (window.__atlasCompanionBooted) {
-      if (saved && saved.topicId) applyCompanionState(saved);
-      collapseAtlasCompanionCircle();
-      return;
-    }
-    window.__atlasCompanionBooted = true;
-    for (var i = 1; i <= 4; i++) {
-      var c = document.getElementById('gate-check-' + i);
-      if (c) c.checked = true;
-    }
-    validateGate();
-    unlockWorkflow({ skipSelect: true, skipCompanionSync: true });
-    if (saved && saved.topicId) applyCompanionState(saved);
-    else if (cmsData && cmsData.topics && cmsData.topics.length) selectTopic(cmsData.topics[0].id);
-    if (typeof showTopTab === 'function') showTopTab('workflow');
-    collapseAtlasCompanionCircle();
   }
 
   window.setTheme = setTheme;
