@@ -2063,7 +2063,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797520500609">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797520604506">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3374,7 +3374,13 @@ function stripEscalationSourceLine(text) {
   var workflowUnlocked = false;
   var COMPANION_STATE_KEY = 'tamara_companion_state_v1';
   var COMPANION_POS_KEY = 'tamara_companion_bubble_pos_v1';
-  var isAtlasCompanionMode = /(?:^|[?&])companion=1(?:&|$)/.test(String(location.search || ''));
+  function isLocalHubHostForCompanion() {
+    var h = String(location.hostname || '').toLowerCase();
+    return h === '127.0.0.1' || h === 'localhost' || h === '0.0.0.0' || h === '';
+  }
+  // Companion is agent-website only (GitHub Pages) — never on localhost admin desk
+  var isAtlasCompanionEnabled = !isLocalHubHostForCompanion();
+  var isAtlasCompanionMode = isAtlasCompanionEnabled && /(?:^|[?&])companion=1(?:&|$)/.test(String(location.search || ''));
   var atlasCompanionApplyingRemote = false;
   if (isAtlasCompanionMode) {
     try { document.documentElement.classList.add('atlas-companion-mode'); } catch (e) {}
@@ -3690,7 +3696,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797520500609";
+  var CURRENT_HUB_REVISION = "1797520604506";
 
 
   /* ==========================================================
@@ -9955,6 +9961,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function syncCompanionState() {
+    if (!isAtlasCompanionEnabled) return;
     if (atlasCompanionApplyingRemote) {
       renderAtlasCompanionPanel();
       return;
@@ -10019,7 +10026,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function showAtlasCompanionBubble(visible) {
-    if (isAtlasCompanionMode) return;
+    if (!isAtlasCompanionEnabled || isAtlasCompanionMode) {
+      var hideBubble = document.getElementById('atlas-companion-bubble');
+      if (hideBubble) hideBubble.classList.remove('is-visible');
+      return;
+    }
     var bubble = document.getElementById('atlas-companion-bubble');
     if (!bubble) return;
     if (visible) bubble.classList.add('is-visible');
@@ -10027,6 +10038,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function openAtlasCompanionPanel() {
+    if (!isAtlasCompanionEnabled) return;
     var panel = document.getElementById('atlas-companion-panel');
     if (!panel) return;
     panel.classList.add('is-open');
@@ -10046,6 +10058,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function popOutAtlasCompanion() {
+    if (!isAtlasCompanionEnabled) {
+      alert('Atlas Companion is available on the published agent website only — not on localhost.');
+      return;
+    }
     syncCompanionState();
     var url = new URL(location.href);
     url.searchParams.set('companion', '1');
@@ -10143,6 +10159,19 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function initAtlasCompanionBubble() {
+    if (!isAtlasCompanionEnabled) {
+      var bubbleOff = document.getElementById('atlas-companion-bubble');
+      var panelOff = document.getElementById('atlas-companion-panel');
+      if (bubbleOff) {
+        bubbleOff.classList.remove('is-visible');
+        bubbleOff.style.display = 'none';
+      }
+      if (panelOff) {
+        panelOff.classList.remove('is-open');
+        panelOff.style.display = 'none';
+      }
+      return;
+    }
     var bubble = document.getElementById('atlas-companion-bubble');
     if (!bubble || bubble._atlasBound) return;
     bubble._atlasBound = true;
@@ -10215,6 +10244,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function bootAtlasCompanionMode() {
+    if (!isAtlasCompanionEnabled) {
+      initAtlasCompanionBubble();
+      return;
+    }
     initAtlasCompanionBubble();
     if (!isAtlasCompanionMode) {
       if (workflowUnlocked) showAtlasCompanionBubble(true);
