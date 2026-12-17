@@ -86,12 +86,12 @@
     var panel = document.createElement('div');
     panel.id = PANEL_ID;
     panel.style.cssText =
-      'display:none;position:fixed;right:18px;bottom:110px;width:min(380px,calc(100vw - 24px));' +
-      'height:min(560px,calc(100vh - 130px));z-index:2147483647!important;border-radius:16px;' +
-      'overflow:hidden;border:2px solid #d4af37;box-shadow:0 18px 48px rgba(0,0,0,0.55);background:#120e18;' +
-      'pointer-events:auto;';
+      'display:none;flex-direction:column;position:fixed;right:12px;bottom:12px;top:12px;' +
+      'width:min(420px,calc(100vw - 24px));height:auto;max-height:calc(100vh - 24px);' +
+      'z-index:2147483647!important;border-radius:16px;overflow:hidden;border:2px solid #d4af37;' +
+      'box-shadow:0 18px 48px rgba(0,0,0,0.55);background:#120e18;pointer-events:auto;';
     panel.innerHTML =
-      '<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(0,0,0,0.45);' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;flex:0 0 auto;background:rgba(0,0,0,0.45);' +
       'border-bottom:1px solid rgba(212,175,55,0.35);color:#f5f0e6;font-size:11px;font-weight:800;">' +
       '<span>ATLAS</span>' +
       '<button type="button" id="atlas-ext-panel-circle" style="margin-left:auto;border:1px solid rgba(212,175,55,0.5);' +
@@ -99,7 +99,7 @@
       '<button type="button" id="atlas-ext-panel-close" style="border:1px solid rgba(212,175,55,0.5);' +
       'background:#1a1520;color:#f5d061;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:800;cursor:pointer;">Close</button>' +
       '</div><iframe id="atlas-ext-frame" title="Atlas workflow" allow="clipboard-read; clipboard-write" ' +
-      'style="width:100%;height:100%;border:0;background:#120e18;"></iframe>';
+      'style="flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;background:#120e18;"></iframe>';
     (document.documentElement || document.body).appendChild(panel);
 
     closeBtn.addEventListener('click', function (ev) {
@@ -108,13 +108,21 @@
       try { chrome.storage.local.set({ atlasCompanionArmed: false }); } catch (e2) {}
       removeUi();
     });
+    function setPanelOpen(on) {
+      try {
+        document.documentElement.classList.toggle('atlas-ext-panel-open', !!on);
+        if (document.body) document.body.classList.toggle('atlas-ext-panel-open', !!on);
+      } catch (eCls) {}
+    }
     panel.querySelector('#atlas-ext-panel-close').addEventListener('click', function () {
       try { chrome.runtime.sendMessage({ type: 'ATLAS_COMPANION_DISARM' }); } catch (e) {}
       try { chrome.storage.local.set({ atlasCompanionArmed: false }); } catch (e2) {}
+      setPanelOpen(false);
       removeUi();
     });
     panel.querySelector('#atlas-ext-panel-circle').addEventListener('click', function () {
       panel.style.display = 'none';
+      setPanelOpen(false);
     });
 
     var drag = { active: false, moved: false, ox: 0, oy: 0, startX: 0, startY: 0 };
@@ -149,7 +157,8 @@
         var base = String(data.atlasHubUrl || DEFAULT_HUB).replace(/\?.*$/, '').replace(/\/?$/, '/');
         var frame = document.getElementById('atlas-ext-frame');
         if (frame) frame.src = base + '?companion=1&ext=1';
-        panel.style.display = 'block';
+        panel.style.display = 'flex';
+        setPanelOpen(true);
       });
     });
   }

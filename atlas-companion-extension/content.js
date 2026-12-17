@@ -91,9 +91,17 @@
     if (!on) collapseToCircle();
   }
 
+  function setPanelOpenClass(on) {
+    try {
+      document.documentElement.classList.toggle('atlas-ext-panel-open', !!on);
+      if (document.body) document.body.classList.toggle('atlas-ext-panel-open', !!on);
+    } catch (e) {}
+  }
+
   function collapseToCircle() {
     var panel = document.getElementById(PANEL_ID);
     if (panel) panel.classList.remove('atlas-ext-open');
+    setPanelOpenClass(false);
   }
 
   function expandPanel(hubUrl) {
@@ -105,9 +113,11 @@
     var src = base + '?companion=1&ext=1';
     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
     panel.classList.add('atlas-ext-open');
+    setPanelOpenClass(true);
   }
 
   function disarm() {
+    collapseToCircle();
     showCircle(false);
     try {
       chrome.runtime.sendMessage({ type: 'ATLAS_COMPANION_DISARM' });

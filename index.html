@@ -1318,6 +1318,8 @@
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
+      height: 100% !important;
+      width: 100% !important;
     }
     html.atlas-companion-mode #atlas-greek-stage,
     html.atlas-companion-mode .container,
@@ -1327,11 +1329,15 @@
       display: none !important;
     }
     html.atlas-companion-mode #atlas-float-shell {
-      display: block !important;
+      display: flex !important;
+      flex-direction: column !important;
       position: fixed !important;
       inset: 0 !important;
       z-index: 100000 !important;
       background: #0d0a12;
+      min-height: 0 !important;
+      height: 100% !important;
+      width: 100% !important;
     }
     #atlas-float-circle {
       position: absolute;
@@ -1409,33 +1415,47 @@
     }
     html.atlas-companion-mode.companion-expanded #atlas-float-square {
       display: flex !important;
+      flex-direction: column !important;
       width: 100% !important;
       height: 100% !important;
+      max-height: 100% !important;
       left: 0 !important;
       top: 0 !important;
       margin: 0 !important;
       border-radius: 0 !important;
       opacity: 1 !important;
       pointer-events: auto !important;
+      overflow: hidden !important;
+      min-height: 0 !important;
     }
     #atlas-float-square .afs-head {
       display: flex; align-items: center; gap: 8px;
       padding: 8px 10px;
       border-bottom: 1px solid var(--border-soft);
       background: rgba(0,0,0,0.25);
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
     #atlas-float-square .afs-head img {
       width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
     }
     #atlas-float-square .afs-head strong { font-size: 12px; font-weight: 800; }
     #atlas-float-square .afs-body {
-      padding: 8px 10px;
-      overflow: auto;
-      flex: 1;
+      padding: 8px 10px 16px;
+      overflow-x: hidden;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+      min-height: 0 !important;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #d4af37 rgba(0,0,0,0.25);
+    }
+    #atlas-float-square .afs-body::-webkit-scrollbar { width: 8px; }
+    #atlas-float-square .afs-body::-webkit-scrollbar-thumb {
+      background: #d4af37; border-radius: 8px;
     }
     #atlas-float-square .afs-label {
       font-size: 9.5px; font-weight: 800; color: var(--gold-metallic); text-transform: uppercase;
@@ -1467,7 +1487,7 @@
       display: flex; gap: 6px; padding: 8px 10px;
       border-top: 1px solid var(--border-soft);
       background: rgba(0,0,0,0.2);
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
     #atlas-float-square .afs-foot .btn-copy { flex: 1; padding: 7px 8px; font-size: 10.5px; }
     .brand-pill {
