@@ -2088,7 +2088,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797524272227">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797524384709">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -2214,7 +2214,7 @@
             <div id="hub-revision-badge" style="display:none;"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-            <button type="button" id="atlas-companion-launch" title="Shows the ATLAS circle on Salesforce (install companion extension once)" onclick="window.armAtlasCompanion()">
+            <button type="button" id="atlas-companion-launch" title="Requires Atlas Companion extension — shows ONLY the circle (no square window)" onclick="window.armAtlasCompanion()">
               <img src="assets/atlas-companion-circle.jpg" alt="">
               <span id="atlas-companion-launch-label">Float for other tools</span>
             </button>
@@ -3748,7 +3748,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797524272227";
+  var CURRENT_HUB_REVISION = "1797524384709";
 
 
   /* ==========================================================
@@ -10478,10 +10478,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
 
+    // ONLY the Chrome extension can show a real circle (no square browser window).
+    // Do NOT open PiP/popup fallback — that always looks like "circle inside a square".
     setCompanionArmed(true);
     syncCompanionState();
 
-    // Prefer Chrome extension → true circle (no square window) on Salesforce & other pages
     var gotExt = false;
     function onExtReply(ev) {
       if (!ev.data || ev.data.source !== 'atlas-ext') return;
@@ -10489,7 +10490,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         gotExt = true;
         window.removeEventListener('message', onExtReply);
         if (typeof showAtlasToast === 'function') {
-          showAtlasToast('ATLAS circle is on — × closes it. Click the circle for navigation on any page.');
+          showAtlasToast('ATLAS circle is on — only the circle, with × above it. Click it for navigation.');
         }
       }
     }
@@ -10501,16 +10502,17 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     setTimeout(function () {
       window.removeEventListener('message', onExtReply);
       if (gotExt) return;
-      // Extension not installed — fallback float + install tip
-      openCompanionCircleWindow();
+      setCompanionArmed(false);
       alert(
-        'For a real circle (not inside a square window), install the Atlas Companion extension once:\n\n' +
-        '1) chrome://extensions → Developer mode ON\n' +
-        '2) Load unpacked → select folder atlas-companion-extension\n\n' +
-        'Then click Float for other tools again.\n\n' +
-        'A temporary float was opened until the extension is installed.'
+        'To show ONLY the ATLAS circle (not inside a square), install the companion extension once:\n\n' +
+        '1) Open chrome://extensions  (or edge://extensions)\n' +
+        '2) Turn ON Developer mode\n' +
+        '3) Load unpacked → choose folder:\n' +
+        '   Tamara_Hub_Local_Server_Package\\atlas-companion-extension\n\n' +
+        '4) Hard refresh Atlas, then click Float for other tools again.\n\n' +
+        'Browsers cannot draw a lone circle over Salesforce without this extension.'
       );
-    }, 450);
+    }, 500);
   }
 
   function popOutAtlasCompanion() {
