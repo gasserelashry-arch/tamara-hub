@@ -18,6 +18,19 @@
     }
   }
 
+  /** Circle should float on other tools — not on the Atlas hub itself. */
+  function isAtlasHubPage() {
+    try {
+      var host = String(location.hostname || '').toLowerCase();
+      var path = String(location.pathname || '').toLowerCase();
+      if (/[?&]companion=1(?:&|$)/.test(location.search || '')) return true;
+      if (host.indexOf('gasserelashry-arch.github.io') !== -1 && path.indexOf('tamara-hub') !== -1) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function ensureUi() {
     if (document.getElementById(ROOT_ID)) return;
     var root = document.createElement('div');
@@ -59,6 +72,8 @@
   }
 
   function showCircle(on) {
+    // Never draw the floating circle on the Atlas hub page itself
+    if (isAtlasHubPage()) on = false;
     ensureUi();
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
@@ -95,7 +110,7 @@
 
   function arm(hubUrl) {
     ensureUi();
-    showCircle(true);
+    // Still save armed state from the hub page; circle appears on other tabs
     try {
       chrome.runtime.sendMessage({
         type: 'ATLAS_COMPANION_ARM',
@@ -108,6 +123,24 @@
         atlasHubUrl: hubUrl || DEFAULT_HUB
       });
     } catch (e2) {}
+    showCircle(true);
+  }
+
+  function applyArmedState(armed, hubUrl) {
+    if (hubUrl) {
+      try {
+        chrome.storage.local.set({ atlasHubUrl: hubUrl });
+      } catch (e) {}
+    }
+    showCircle(!!armed);
+  }
+
+  function refreshFromStorage() {
+    try {
+      chrome.storage.local.get({ atlasCompanionArmed: false }, function (data) {
+        showCircle(!!data.atlasCompanionArmed);
+      });
+    } catch (e) {}
   }
 
   function onPointerDown(ev) {
@@ -170,17 +203,24 @@
     }
   });
 
+  // Messages from background (arm from Atlas → show on Contact Center / Salesforce / etc.)
+  try {
+    chrome.runtime.onMessage.addListener(function (msg) {
+      if (!msg || msg.type !== 'ATLAS_COMPANION_SYNC') return;
+      applyArmedState(!!msg.armed, msg.hubUrl || '');
+    });
+  } catch (eMsg) {}
+
   chrome.storage.onChanged.addListener(function (changes, area) {
     if (area !== 'local' || !changes.atlasCompanionArmed) return;
     showCircle(!!changes.atlasCompanionArmed.newValue);
   });
 
-  chrome.storage.local.get({ atlasCompanionArmed: false }, function (data) {
-    if (data.atlasCompanionArmed) showCircle(true);
+  // Re-apply when tab becomes visible / restored from bfcache (SPA / tab switch)
+  window.addEventListener('pageshow', refreshFromStorage);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') refreshFromStorage();
   });
 
-  // Hide extension circle on the companion iframe page itself (avoid nested circles)
-  if (/[?&]companion=1(?:&|$)/.test(location.search || '')) {
-    showCircle(false);
-  }
+  refreshFromStorage();
 })();
