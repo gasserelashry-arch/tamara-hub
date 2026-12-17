@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Segoe UI, system-ui, sans-serif; margin: 12px; width: 240px; background: #120e18; color: #f5f0e6; }
+    h1 { font-size: 13px; margin: 0 0 8px; color: #d4af37; }
+    p { font-size: 11px; line-height: 1.45; margin: 0 0 10px; color: #cfc6b8; }
+    button { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #d4af37; background: linear-gradient(135deg,#d4af37,#a67c00); color: #111; font-weight: 800; cursor: pointer; }
+    button.secondary { background: #1a1520; color: #f5d061; margin-top: 6px; }
+    #status { font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Atlas Companion</h1>
+  <div id="status">Checking…</div>
+  <p>Shows a floating ATLAS circle on Salesforce and other pages (not a browser square).</p>
+  <button id="btn-arm" type="button">Show circle</button>
+  <button id="btn-disarm" class="secondary" type="button">Hide circle</button>
+  <script src="popup.js"></script>
+</body>
+</html>

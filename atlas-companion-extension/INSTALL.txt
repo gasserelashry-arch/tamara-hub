@@ -1,0 +1,23 @@
+Atlas Companion Circle — install (once)
+
+Why: browsers cannot draw a chrome-less circle over Salesforce from a normal web page.
+This tiny Chrome/Edge extension injects ONLY the ATLAS circle (with × above it).
+
+Install:
+1. Open Chrome or Edge
+2. Go to: chrome://extensions   (or edge://extensions)
+3. Turn ON "Developer mode"
+4. Click "Load unpacked"
+5. Select this folder:
+   atlas-companion-extension
+6. Keep the extension enabled
+
+Use:
+- On the published Atlas site, click "Float for other tools"
+  OR open the extension popup → "Show circle"
+- The ATLAS circle appears on Salesforce / other tabs
+- × above the circle closes it
+- Click the circle to open workflow navigation
+- "Circle" in the panel returns to logo-only
+
+Keep the Atlas site available; workflow opens inside the floating panel.

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Atlas Companion Circle",
+  "version": "1.0.0",
+  "description": "Floating ATLAS circle over Salesforce and other tools — no square browser window.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://gasserelashry-arch.github.io/*", "https://*.salesforce.com/*", "https://*.force.com/*", "https://*.lightning.force.com/*", "http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/atlas-circle.jpg", "panel.html"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "action": {
+    "default_title": "Atlas Companion",
+    "default_popup": "popup.html"
+  }
+}
