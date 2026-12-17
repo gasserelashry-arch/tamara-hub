@@ -4,6 +4,12 @@
   var DEFAULT_HUB = 'https://gasserelashry-arch.github.io/tamara-hub/';
   var drag = { active: false, moved: false, ox: 0, oy: 0, startX: 0, startY: 0 };
 
+  // Let the Atlas page detect that the extension is installed
+  try {
+    document.documentElement.setAttribute('data-atlas-ext', '1');
+    window.postMessage({ source: 'atlas-ext', type: 'ready' }, '*');
+  } catch (eReady) {}
+
   function logoUrl() {
     try {
       return chrome.runtime.getURL('icons/atlas-circle.jpg');

@@ -2088,7 +2088,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797524384709">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797524551674">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -2219,6 +2219,20 @@
               <span id="atlas-companion-launch-label">Float for other tools</span>
             </button>
             <button class="btn-copy" style="background:#000; color:#fff;" onclick="relockGate()">🔒 Reset Gate</button>
+          </div>
+        </div>
+        <div id="atlas-ext-install-panel" style="display:none; margin-bottom:14px; padding:12px 14px; border-radius:12px; border:2px solid var(--gold-metallic); background:rgba(212,175,55,0.12);">
+          <div style="font-size:12px; font-weight:800; color:var(--gold-metallic); margin-bottom:6px;">Install Atlas Companion extension (once) — required for the circle</div>
+          <ol style="margin:0 0 10px 18px; padding:0; font-size:12px; font-weight:700; line-height:1.55; color:var(--text-bright);">
+            <li>Open a new tab: <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>)</li>
+            <li>Turn <strong>Developer mode</strong> ON (top right)</li>
+            <li>Click <strong>Load unpacked</strong></li>
+            <li>Select folder: <code id="atlas-ext-folder-path">atlas-companion-extension</code></li>
+            <li>Come back here → hard refresh (Ctrl+F5) → click <strong>Float for other tools</strong> again</li>
+          </ol>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.copyAtlasExtFolderPath()">Copy folder path</button>
+            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="document.getElementById('atlas-ext-install-panel').style.display='none'">Dismiss</button>
           </div>
         </div>
         <div class="policy-panel" id="topic-policy-banner" style="display:none; margin-bottom:16px;">
@@ -3748,7 +3762,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797524384709";
+  var CURRENT_HUB_REVISION = "1797524551674";
 
 
   /* ==========================================================
@@ -10461,6 +10475,36 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     atlasCompanionWin = null;
   }
 
+  function atlasExtFolderPath() {
+    return 'C:\\Users\\gasser.elashry\\Downloads\\Tamara_Hub_Local_Server_Package\\atlas-companion-extension';
+  }
+
+  function copyAtlasExtFolderPath() {
+    var path = atlasExtFolderPath();
+    var pathEl = document.getElementById('atlas-ext-folder-path');
+    if (pathEl) pathEl.textContent = path;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(path).then(function () {
+        if (typeof showAtlasToast === 'function') showAtlasToast('Folder path copied — paste it in Load unpacked');
+      }).catch(function () {
+        window.prompt('Copy this folder path:', path);
+      });
+    } else {
+      window.prompt('Copy this folder path:', path);
+    }
+  }
+
+  function showAtlasExtInstallPanel() {
+    var panel = document.getElementById('atlas-ext-install-panel');
+    var pathEl = document.getElementById('atlas-ext-folder-path');
+    if (pathEl) pathEl.textContent = atlasExtFolderPath();
+    if (panel) panel.style.display = 'block';
+  }
+
+  function isAtlasExtensionPresent() {
+    return document.documentElement.getAttribute('data-atlas-ext') === '1';
+  }
+
   function armAtlasCompanion() {
     if (!isAtlasCompanionEnabled) {
       alert('Atlas Companion is available on the published agent website only — not on localhost.');
@@ -10474,23 +10518,32 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       setCompanionArmed(false);
       try { window.postMessage({ source: 'atlas-hub', type: 'atlas-companion-disarm' }, '*'); } catch (e0) {}
       hideCompanionCircleWindow();
+      var hidePanel = document.getElementById('atlas-ext-install-panel');
+      if (hidePanel) hidePanel.style.display = 'none';
       if (typeof showAtlasToast === 'function') showAtlasToast('Companion off');
       return;
     }
 
-    // ONLY the Chrome extension can show a real circle (no square browser window).
-    // Do NOT open PiP/popup fallback — that always looks like "circle inside a square".
+    // Extension required for a real circle (no square window)
+    if (!isAtlasExtensionPresent()) {
+      setCompanionArmed(false);
+      showAtlasExtInstallPanel();
+      copyAtlasExtFolderPath();
+      return;
+    }
+
     setCompanionArmed(true);
     syncCompanionState();
-
     var gotExt = false;
     function onExtReply(ev) {
       if (!ev.data || ev.data.source !== 'atlas-ext') return;
       if (ev.data.type === 'armed') {
         gotExt = true;
         window.removeEventListener('message', onExtReply);
+        var okPanel = document.getElementById('atlas-ext-install-panel');
+        if (okPanel) okPanel.style.display = 'none';
         if (typeof showAtlasToast === 'function') {
-          showAtlasToast('ATLAS circle is on — only the circle, with × above it. Click it for navigation.');
+          showAtlasToast('ATLAS circle is on — only the circle, with × above it.');
         }
       }
     }
@@ -10503,16 +10556,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       window.removeEventListener('message', onExtReply);
       if (gotExt) return;
       setCompanionArmed(false);
-      alert(
-        'To show ONLY the ATLAS circle (not inside a square), install the companion extension once:\n\n' +
-        '1) Open chrome://extensions  (or edge://extensions)\n' +
-        '2) Turn ON Developer mode\n' +
-        '3) Load unpacked → choose folder:\n' +
-        '   Tamara_Hub_Local_Server_Package\\atlas-companion-extension\n\n' +
-        '4) Hard refresh Atlas, then click Float for other tools again.\n\n' +
-        'Browsers cannot draw a lone circle over Salesforce without this extension.'
-      );
-    }, 500);
+      showAtlasExtInstallPanel();
+    }, 600);
   }
 
   function popOutAtlasCompanion() {
@@ -10754,6 +10799,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.closeAtlasCompanionPanel = closeAtlasCompanionPanel;
   window.popOutAtlasCompanion = popOutAtlasCompanion;
   window.armAtlasCompanion = armAtlasCompanion;
+  window.copyAtlasExtFolderPath = copyAtlasExtFolderPath;
+  window.showAtlasExtInstallPanel = showAtlasExtInstallPanel;
   window.expandAtlasCompanionSquare = expandAtlasCompanionSquare;
   window.collapseAtlasCompanionCircle = collapseAtlasCompanionCircle;
   window.onCompanionTopicPicked = onCompanionTopicPicked;
