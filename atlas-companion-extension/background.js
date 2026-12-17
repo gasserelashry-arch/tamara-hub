@@ -1,20 +1,59 @@
-/* Atlas Companion — keep armed state across tabs and push to every open page */
+/* Atlas Companion — arm once on Atlas; inject circle into open tabs (no refresh) */
+
+function canInject(tab) {
+  if (!tab || tab.id == null) return false;
+  var url = String(tab.url || '');
+  if (!url || !/^https?:\/\//i.test(url)) return false;
+  if (/^https?:\/\/chrome\.google\.com\//i.test(url)) return false;
+  if (/^https?:\/\/chromewebstore\.google\.com\//i.test(url)) return false;
+  return true;
+}
+
+function injectIntoTab(tabId, done) {
+  chrome.scripting.insertCSS(
+    { target: { tabId: tabId }, files: ['content.css'] },
+    function () {
+      void chrome.runtime.lastError;
+      chrome.scripting.executeScript(
+        { target: { tabId: tabId }, files: ['content.js'] },
+        function () {
+          void chrome.runtime.lastError;
+          if (typeof done === 'function') done();
+        }
+      );
+    }
+  );
+}
+
+function syncTab(tabId, armed, hubUrl) {
+  try {
+    chrome.tabs.sendMessage(
+      tabId,
+      { type: 'ATLAS_COMPANION_SYNC', armed: !!armed, hubUrl: hubUrl || '' },
+      function () {
+        void chrome.runtime.lastError;
+      }
+    );
+  } catch (e) {}
+}
+
+function pushToTab(tab, armed, hubUrl) {
+  if (!canInject(tab)) return;
+  var tabId = tab.id;
+  injectIntoTab(tabId, function () {
+    // Small delay so the content script can register its listener
+    setTimeout(function () {
+      syncTab(tabId, armed, hubUrl);
+    }, 50);
+  });
+}
+
 function broadcastArmed(armed, hubUrl) {
   try {
     chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] }, function (tabs) {
       if (!tabs || !tabs.length) return;
       tabs.forEach(function (tab) {
-        if (!tab || tab.id == null) return;
-        try {
-          chrome.tabs.sendMessage(
-            tab.id,
-            { type: 'ATLAS_COMPANION_SYNC', armed: !!armed, hubUrl: hubUrl || '' },
-            function () {
-              // Ignore tabs without a content script yet
-              void chrome.runtime.lastError;
-            }
-          );
-        } catch (eSend) {}
+        pushToTab(tab, armed, hubUrl);
       });
     });
   } catch (eQuery) {}
@@ -53,19 +92,23 @@ chrome.runtime.onMessage.addListener(function (msg, _sender, sendResponse) {
   }
 });
 
-// When a tab finishes loading while armed, remind that tab to show the circle
+// New page load while armed → inject + show (no manual refresh)
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.status !== 'complete') return;
   chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
     if (!data.atlasCompanionArmed) return;
-    try {
-      chrome.tabs.sendMessage(
-        tabId,
-        { type: 'ATLAS_COMPANION_SYNC', armed: true, hubUrl: data.atlasHubUrl || '' },
-        function () {
-          void chrome.runtime.lastError;
-        }
-      );
-    } catch (e) {}
+    pushToTab(tab || { id: tabId, url: (tab && tab.url) || '' }, true, data.atlasHubUrl || '');
+  });
+});
+
+// Switching to another tab while armed → show circle immediately
+chrome.tabs.onActivated.addListener(function (activeInfo) {
+  chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
+    if (!data.atlasCompanionArmed) return;
+    chrome.tabs.get(activeInfo.tabId, function (tab) {
+      void chrome.runtime.lastError;
+      if (!tab) return;
+      pushToTab(tab, true, data.atlasHubUrl || '');
+    });
   });
 });

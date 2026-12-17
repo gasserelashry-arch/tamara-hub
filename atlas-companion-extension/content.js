@@ -1,4 +1,13 @@
 (function () {
+  // Allow background to re-inject without duplicating listeners
+  if (window.__atlasExtBooted) {
+    try {
+      if (typeof window.__atlasExtRefresh === 'function') window.__atlasExtRefresh();
+    } catch (eRe) {}
+    return;
+  }
+  window.__atlasExtBooted = true;
+
   var ROOT_ID = 'atlas-ext-root';
   var PANEL_ID = 'atlas-ext-panel';
   var DEFAULT_HUB = 'https://gasserelashry-arch.github.io/tamara-hub/';
@@ -222,5 +231,6 @@
     if (document.visibilityState === 'visible') refreshFromStorage();
   });
 
+  window.__atlasExtRefresh = refreshFromStorage;
   refreshFromStorage();
 })();

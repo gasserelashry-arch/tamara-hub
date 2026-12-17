@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Atlas Companion Circle",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Floating ATLAS circle over Salesforce and other tools — no square browser window.",
-  "permissions": ["storage", "tabs"],
+  "permissions": ["storage", "tabs", "scripting"],
   "host_permissions": ["https://gasserelashry-arch.github.io/*", "https://*.salesforce.com/*", "https://*.force.com/*", "https://*.lightning.force.com/*", "http://*/*", "https://*/*"],
   "background": {
     "service_worker": "background.js"
