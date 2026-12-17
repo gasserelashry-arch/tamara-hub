@@ -1327,18 +1327,19 @@
       display: none !important;
     }
     html.atlas-companion-mode #atlas-float-shell {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
+      display: block !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 100000 !important;
+      background: #0d0a12;
     }
     #atlas-float-circle {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 72px;
-      height: 72px;
-      margin: -36px 0 0 -36px;
+      width: 88px;
+      height: 88px;
+      margin: -44px 0 0 -44px;
       padding: 0;
       border: none;
       border-radius: 50%;
@@ -2064,7 +2065,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797521177599">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797523067032">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -2190,7 +2191,7 @@
             <div id="hub-revision-badge" style="display:none;"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-            <button type="button" id="atlas-companion-launch" title="Circle appears when you switch to Salesforce / another tool" onclick="window.armAtlasCompanion()">
+            <button type="button" id="atlas-companion-launch" title="Opens the ATLAS circle — keep it beside Salesforce" onclick="window.armAtlasCompanion()">
               <img src="assets/atlas-companion-circle.jpg" alt="">
               <span id="atlas-companion-launch-label">Float for other tools</span>
             </button>
@@ -3207,7 +3208,9 @@
     </div>
   </section>
 
-  <!-- Companion float shell (only used in ?companion=1 pop-out window) -->
+</div>
+
+  <!-- Companion float shell MUST be outside .container (companion mode hides .container) -->
   <div id="atlas-float-shell" aria-label="Atlas Companion">
     <button type="button" id="atlas-float-circle" title="Open Atlas workflow" onclick="window.expandAtlasCompanionSquare()">
       <img src="assets/atlas-companion-circle.jpg" alt="Atlas">
@@ -3252,7 +3255,6 @@
       </div>
     </div>
   </div>
-</div>
 
 
   <script id="tamara-db-data" type="application/json">
@@ -3697,7 +3699,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797521177599";
+  var CURRENT_HUB_REVISION = "1797523067032";
 
 
   /* ==========================================================
@@ -9975,7 +9977,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     var label = document.getElementById('atlas-companion-launch-label');
     if (btn && isAtlasCompanionEnabled && !isAtlasCompanionMode) {
       btn.classList.add('is-enabled');
-      if (label) label.textContent = on ? 'Companion ON — leave Atlas to show circle' : 'Float for other tools';
+      if (label) label.textContent = on ? 'Companion ON (click to close circle)' : 'Float for other tools';
     }
   }
 
@@ -10073,9 +10075,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (!isAtlasCompanionMode) return;
     try {
       if (mode === 'circle') {
-        window.resizeTo(96, 110);
+        // Tall enough for Windows title bar + ATLAS logo circle
+        window.resizeTo(130, 170);
       } else {
-        window.resizeTo(380, 580);
+        window.resizeTo(400, 620);
       }
     } catch (e) {}
   }
@@ -10108,19 +10111,23 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (!isAtlasCompanionEnabled || isAtlasCompanionMode) return;
     syncCompanionState();
     var url = new URL(location.href);
-    url.searchParams.set('companion', '1');
-    var features = 'popup=yes,width=96,height=110,left=40,top=120,resizable=yes,scrollbars=no';
+    // Strip hash; keep only companion flag for a clean float window
+    url.search = '?companion=1';
+    url.hash = '';
+    var features = 'popup=yes,width=130,height=170,left=60,top=100,resizable=yes,scrollbars=no';
     try {
       if (atlasCompanionWin && !atlasCompanionWin.closed) {
-        atlasCompanionWin.focus();
+        try { atlasCompanionWin.focus(); } catch (e0) {}
         postCompanionCmd('show-circle');
         return;
       }
     } catch (e) {}
     atlasCompanionWin = window.open(url.toString(), 'atlas_companion', features);
     if (!atlasCompanionWin) {
-      alert('Allow pop-ups for Atlas so the companion circle can appear on other tools.');
+      alert('Allow pop-ups for this Atlas site once — then click Float for other tools again.\nThe ATLAS circle will stay on screen while you use Salesforce.');
+      return;
     }
+    try { atlasCompanionWin.focus(); } catch (e2) {}
   }
 
   function hideCompanionCircleWindow() {
@@ -10139,17 +10146,26 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (isCompanionArmed()) {
       setCompanionArmed(false);
       hideCompanionCircleWindow();
-      alert('Companion off. The circle will no longer appear when you leave Atlas.');
+      if (typeof showAtlasToast === 'function') showAtlasToast('Companion off');
+      else alert('Companion off.');
       return;
     }
     setCompanionArmed(true);
     syncCompanionState();
-    alert('Companion armed.\n\nWhen you switch to Salesforce / another tool, the Atlas circle appears.\nWhen you return to Atlas, it disappears.\nClick the circle to open the square workflow (and change topic).');
+    // Open the ATLAS circle immediately — keep it open beside Salesforce / other tools
+    openCompanionCircleWindow();
+    if (typeof showAtlasToast === 'function') {
+      showAtlasToast('ATLAS circle is open — keep it beside Salesforce. Click the circle for topics & steps.');
+    }
   }
 
   function popOutAtlasCompanion() {
-    armAtlasCompanion();
-    if (isCompanionArmed()) openCompanionCircleWindow();
+    if (!isAtlasCompanionEnabled) {
+      alert('Atlas Companion is available on the published agent website only — not on localhost.');
+      return;
+    }
+    setCompanionArmed(true);
+    openCompanionCircleWindow();
   }
 
   function renderAtlasCompanionPanel() {
@@ -10230,6 +10246,15 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
     if (isAtlasCompanionMode) {
+      // Force shell visible even if CSS race happens
+      var shell = document.getElementById('atlas-float-shell');
+      if (shell) {
+        shell.style.display = 'block';
+        shell.style.position = 'fixed';
+        shell.style.inset = '0';
+        shell.style.zIndex = '100000';
+        shell.style.background = '#0d0a12';
+      }
       window.addEventListener('storage', function(ev) {
         if (ev.key === COMPANION_STATE_KEY && ev.newValue) {
           try { applyCompanionState(JSON.parse(ev.newValue)); } catch (e) {}
@@ -10252,22 +10277,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     setCompanionArmed(isCompanionArmed());
     var launch = document.getElementById('atlas-companion-launch');
     if (launch) launch.classList.add('is-enabled');
-
-    function onHubVisibility() {
+    // Circle stays open once armed — do not auto-close when returning to Atlas.
+    // Re-open if it was closed while user is away from the hub tab.
+    document.addEventListener('visibilitychange', function() {
       if (!isCompanionArmed()) return;
       if (document.hidden) openCompanionCircleWindow();
-      else hideCompanionCircleWindow();
-    }
-    document.addEventListener('visibilitychange', onHubVisibility);
-    window.addEventListener('blur', function() {
-      if (!isCompanionArmed()) return;
-      setTimeout(function() {
-        if (document.hidden || !document.hasFocus()) openCompanionCircleWindow();
-      }, 180);
-    });
-    window.addEventListener('focus', function() {
-      if (!isCompanionArmed()) return;
-      if (!document.hidden) hideCompanionCircleWindow();
     });
   }
 
@@ -10280,12 +10294,28 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (!isAtlasCompanionMode) return;
 
     document.title = 'Atlas';
+    document.documentElement.classList.add('atlas-companion-mode');
     document.documentElement.classList.remove('companion-expanded');
     resizeCompanionWindow('circle');
+
+    var shell = document.getElementById('atlas-float-shell');
+    if (shell) {
+      shell.style.display = 'block';
+      shell.style.position = 'fixed';
+      shell.style.inset = '0';
+      shell.style.zIndex = '100000';
+      shell.style.background = '#0d0a12';
+    }
+    var circle = document.getElementById('atlas-float-circle');
+    if (circle) {
+      circle.style.display = 'block';
+      circle.style.opacity = '1';
+    }
 
     var saved = readCompanionState();
     if (window.__atlasCompanionBooted) {
       if (saved && saved.topicId) applyCompanionState(saved);
+      collapseAtlasCompanionCircle();
       return;
     }
     window.__atlasCompanionBooted = true;
