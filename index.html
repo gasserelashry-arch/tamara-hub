@@ -1382,18 +1382,41 @@
                   opacity 0.22s ease;
       z-index: 1;
     }
+    /* Circle mode: ONLY the logo. Expanded: ONLY the nav panel (never both). */
+    html.atlas-companion-mode:not(.companion-expanded) #atlas-float-circle {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      animation: atlas-companion-pulse 2.4s ease-in-out infinite;
+    }
+    html.atlas-companion-mode:not(.companion-expanded) #atlas-float-square {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
     html.atlas-companion-mode.companion-expanded #atlas-float-circle {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.4);
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      animation: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      margin: 0 !important;
     }
     html.atlas-companion-mode.companion-expanded #atlas-float-square {
-      width: min(340px, 96vw);
-      height: min(520px, 94vh);
-      margin: calc(min(520px, 94vh) / -2) 0 0 calc(min(340px, 96vw) / -2);
-      border-radius: 16px;
-      opacity: 1;
-      pointer-events: auto;
+      display: flex !important;
+      width: 100% !important;
+      height: 100% !important;
+      left: 0 !important;
+      top: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
     #atlas-float-square .afs-head {
       display: flex; align-items: center; gap: 8px;
@@ -2065,7 +2088,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797523457379">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797523822255">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3705,7 +3728,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797523457379";
+  var CURRENT_HUB_REVISION = "1797523822255";
 
 
   /* ==========================================================
@@ -10112,8 +10135,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       '#atlas-pip-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none;}' +
       '@keyframes atlasPipPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}' +
       '#atlas-pip-panel{display:none;flex-direction:column;width:100%;height:100%;box-sizing:border-box;background:#16121c;color:#f5f0e6;}' +
-      '#atlas-pip-root.is-expanded #atlas-pip-circle{display:none;}' +
-      '#atlas-pip-root.is-expanded #atlas-pip-panel{display:flex;}' +
+      '#atlas-pip-root:not(.is-expanded) #atlas-pip-panel{display:none!important;}' +
+      '#atlas-pip-root.is-expanded #atlas-pip-circle{display:none!important;visibility:hidden!important;width:0!important;height:0!important;}' +
+      '#atlas-pip-root.is-expanded #atlas-pip-panel{display:flex!important;}' +
+      '#atlas-pip-root:not(.is-expanded){background:transparent;}' +
+      '#atlas-pip-root:not(.is-expanded) #atlas-pip-circle{width:min(96px,92vw);height:min(96px,92vw);}' +
       '.pip-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(212,175,55,.35);background:rgba(0,0,0,.28);flex-shrink:0;}' +
       '.pip-head img{width:28px;height:28px;border-radius:50%;object-fit:cover;}' +
       '.pip-head strong{font-size:12px;font-weight:800;letter-spacing:.02em;}' +
@@ -10269,36 +10295,89 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function expandAtlasCompanionSquare() {
+    // Prefer floating PiP (always-on-top circle → nav)
     var pip = atlasPipWin || (window.documentPictureInPicture && documentPictureInPicture.window);
-    if (!pip) return;
-    atlasPipWin = pip;
-    try { pip.resizeTo(380, 600); } catch (e) {}
-    var doc = pip.document;
-    var root = doc.getElementById('atlas-pip-root');
-    if (root) root.classList.add('is-expanded');
-    renderAtlasPipNav();
+    if (pip) {
+      atlasPipWin = pip;
+      try { pip.resizeTo(380, 600); } catch (e) {}
+      var doc = pip.document;
+      var root = doc.getElementById('atlas-pip-root');
+      if (root) root.classList.add('is-expanded');
+      renderAtlasPipNav();
+      return;
+    }
+    // Fallback: companion popup window — open NAV from circle (hide circle completely)
+    if (isAtlasCompanionMode) {
+      document.documentElement.classList.add('companion-expanded');
+      var cEl = document.getElementById('atlas-float-circle');
+      var sEl = document.getElementById('atlas-float-square');
+      if (cEl) {
+        cEl.style.display = 'none';
+        cEl.style.visibility = 'hidden';
+      }
+      if (sEl) sEl.style.display = 'flex';
+      try { window.resizeTo(400, 640); } catch (e2) {}
+      fillCompanionTopicSelect();
+      renderAtlasCompanionPanel();
+    }
   }
 
   function collapseAtlasCompanionCircle() {
     var pip = atlasPipWin || (window.documentPictureInPicture && documentPictureInPicture.window);
-    if (!pip) return;
-    atlasPipWin = pip;
-    try { pip.resizeTo(110, 110); } catch (e) {}
-    var doc = pip.document;
-    var root = doc.getElementById('atlas-pip-root');
-    if (root) root.classList.remove('is-expanded');
+    if (pip) {
+      atlasPipWin = pip;
+      var doc = pip.document;
+      var root = doc.getElementById('atlas-pip-root');
+      if (root) root.classList.remove('is-expanded');
+      try { pip.resizeTo(108, 108); } catch (e) {}
+      return;
+    }
+    if (isAtlasCompanionMode) {
+      document.documentElement.classList.remove('companion-expanded');
+      var cEl2 = document.getElementById('atlas-float-circle');
+      var sEl2 = document.getElementById('atlas-float-square');
+      if (sEl2) sEl2.style.display = 'none';
+      if (cEl2) {
+        cEl2.style.display = 'block';
+        cEl2.style.visibility = 'visible';
+        cEl2.style.opacity = '1';
+      }
+      try { window.resizeTo(120, 140); } catch (e2) {}
+    }
   }
 
   function openCompanionCircleWindow() {
-    if (!isAtlasCompanionEnabled || isAtlasCompanionMode) return;
+    if (!isAtlasCompanionEnabled) return;
+    if (isAtlasCompanionMode) {
+      // Already inside circle window — stay on circle
+      collapseAtlasCompanionCircle();
+      return Promise.resolve(window);
+    }
     syncCompanionState();
 
-    if (!('documentPictureInPicture' in window)) {
-      alert('Floating ATLAS circle needs Chrome or Edge.\nOpen the published Atlas site in Chrome/Edge, then click Float for other tools.');
-      return;
+    function openCirclePopupFallback() {
+      var url = new URL(location.href);
+      url.search = '?companion=1';
+      url.hash = '';
+      var features = 'popup=yes,width=120,height=140,left=48,top=96,resizable=yes,scrollbars=no';
+      try {
+        if (atlasCompanionWin && !atlasCompanionWin.closed) {
+          atlasCompanionWin.focus();
+          postCompanionCmd('show-circle');
+          return atlasCompanionWin;
+        }
+      } catch (e0) {}
+      atlasCompanionWin = window.open(url.toString(), 'atlas_companion', features);
+      if (!atlasCompanionWin) {
+        alert('Allow pop-ups once for Atlas, then click Float for other tools again.');
+      }
+      return atlasCompanionWin;
     }
 
-    // Already open → keep circle mode
+    if (!('documentPictureInPicture' in window)) {
+      return Promise.resolve(openCirclePopupFallback());
+    }
+
     if (documentPictureInPicture.window) {
       atlasPipWin = documentPictureInPicture.window;
       collapseAtlasCompanionCircle();
@@ -10306,8 +10385,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     return documentPictureInPicture.requestWindow({
-      width: 110,
-      height: 110,
+      width: 108,
+      height: 108,
       disallowReturnToOpener: true,
       preferInitialWindowPlacement: true
     }).then(function(pip) {
@@ -10317,14 +10396,18 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       buildAtlasPipShell(doc);
       bindAtlasPipEvents(doc);
       renderAtlasPipNav();
+      // Start as CIRCLE only — never open already expanded
+      var root = doc.getElementById('atlas-pip-root');
+      if (root) root.classList.remove('is-expanded');
+      try { pip.resizeTo(108, 108); } catch (eR) {}
       pip.addEventListener('pagehide', function() {
         atlasPipWin = null;
         setCompanionArmed(false);
       });
       return pip;
     }).catch(function(err) {
-      console.error('Atlas PiP failed', err);
-      alert('Could not open the floating ATLAS circle.\nUse Chrome/Edge and allow the Picture-in-Picture window.');
+      console.warn('Atlas PiP unavailable, using circle popup', err);
+      return openCirclePopupFallback();
     });
   }
 
@@ -10484,9 +10567,59 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function bootAtlasCompanionMode() {
-    // Primary companion is Document Picture-in-Picture (floating circle).
-    // Legacy ?companion=1 popup is no longer used for agents.
     initAtlasCompanionPresence();
+    if (!isAtlasCompanionMode) return;
+
+    // Companion popup fallback: CIRCLE ONLY until clicked (never show hub page)
+    document.title = 'Atlas';
+    document.documentElement.classList.add('atlas-companion-mode');
+    document.documentElement.classList.remove('companion-expanded');
+    try { window.resizeTo(120, 140); } catch (e) {}
+
+    var shell = document.getElementById('atlas-float-shell');
+    if (shell) {
+      shell.style.display = 'block';
+      shell.style.position = 'fixed';
+      shell.style.inset = '0';
+      shell.style.zIndex = '100000';
+      shell.style.background = '#0b0910';
+    }
+    var circle = document.getElementById('atlas-float-circle');
+    if (circle) {
+      circle.style.display = 'block';
+      circle.onclick = function() { expandAtlasCompanionSquare(); };
+    }
+    var square = document.getElementById('atlas-float-square');
+    if (square) square.style.display = 'none';
+
+    var saved = readCompanionState();
+    function finishBoot() {
+      if (saved && saved.topicId) applyCompanionState(saved);
+      else if (cmsData && cmsData.topics && cmsData.topics.length && !activeTopic) {
+        selectTopic(cmsData.topics[0].id);
+      }
+      // Force circle-only after any state apply
+      document.documentElement.classList.remove('companion-expanded');
+      if (square) square.style.display = 'none';
+      if (circle) {
+        circle.style.display = 'block';
+        circle.style.opacity = '1';
+      }
+      try { window.resizeTo(120, 140); } catch (e2) {}
+    }
+
+    if (window.__atlasCompanionBooted) {
+      finishBoot();
+      return;
+    }
+    window.__atlasCompanionBooted = true;
+    for (var i = 1; i <= 4; i++) {
+      var c = document.getElementById('gate-check-' + i);
+      if (c) c.checked = true;
+    }
+    try { validateGate(); } catch (e3) {}
+    unlockWorkflow({ skipSelect: true, skipCompanionSync: true });
+    finishBoot();
   }
 
   window.setTheme = setTheme;
