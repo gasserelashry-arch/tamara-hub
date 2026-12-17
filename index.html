@@ -1908,7 +1908,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797426769241">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797513518512">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3199,6 +3199,10 @@ function initData() {
           var parsedPatch = JSON.parse(savedPatch);
           if (parsedPatch && parsedPatch.topics && parsedPatch.tree) {
             var baseTopics = cmsData.topics || [];
+            // Published taxonomy always wins — stale cache kept wrong Other > Placing / Dispute rows
+            var baseOfficialIssueTypes = Array.isArray(cmsData.officialIssueTypes)
+              ? cmsData.officialIssueTypes.slice()
+              : [];
             var savedById = {};
             parsedPatch.topics.forEach(function(st) { savedById[st.id] = st; });
             var mergedTopics = [];
@@ -3255,6 +3259,9 @@ function initData() {
             if (cmsData.beforeEscalatingTemplates) {
               parsedPatch.beforeEscalatingTemplates = cmsData.beforeEscalatingTemplates;
             if (cmsData.transfersTopSituations) parsedPatch.transfersTopSituations = cmsData.transfersTopSituations;
+            }
+            if (baseOfficialIssueTypes.length) {
+              parsedPatch.officialIssueTypes = baseOfficialIssueTypes;
             }
             if (!parsedPatch.slaSources && cmsData.slaSources) {
               parsedPatch.slaSources = cmsData.slaSources;
@@ -3463,7 +3470,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797426769241";
+  var CURRENT_HUB_REVISION = "1797513518512";
 
 
   /* ==========================================================
@@ -4055,6 +4062,8 @@ function initData() {
       try { localStorage.setItem('tamara_live_hub_data_v66', JSON.stringify(cmsData)); } catch (e2) {}
       try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e3) {}
     } catch (e) {}
+    if (typeof initOfficialIssueTypes === 'function') initOfficialIssueTypes();
+    if (typeof refreshOfficialIssueTypeDropdowns === 'function') refreshOfficialIssueTypeDropdowns();
     if (typeof initMacrosData === 'function') initMacrosData();
     if (typeof initMacrosLibrary === 'function') initMacrosLibrary();
     if (typeof renderSidebarTopics === 'function') renderSidebarTopics();
@@ -5240,7 +5249,7 @@ function initData() {
 
     // issueType is the SINGLE source of truth for the classification path.
     // Never prefer stale issue_category / issue_sub_category / issue_type_leaf over issueType.
-    var rawIssueType = String(pickCountryField(node, 'issueType') || node.issueType || 'Other > N/A > About Tamara (General)').trim();
+    var rawIssueType = normalizeIssueTypePath(pickCountryField(node, 'issueType') || node.issueType || 'Other > N/A > About Tamara (General)');
     var pathParts = rawIssueType.split('>').map(function(s) { return s.trim(); }).filter(Boolean);
     var resolvedCat = pathParts[0] || 'Other';
     var resolvedSub = (pathParts.length >= 3) ? pathParts[1] : 'N/A';
@@ -5537,10 +5546,16 @@ function initData() {
 var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function normalizeIssueTypePath(raw) {
-    return String(raw || '')
+    var path = String(raw || '')
       .replace(/\s*>\s*/g, ' > ')
       .replace(/\s+/g, ' ')
       .trim();
+    // Auto-correct wrong Other > Placing/Dispute paths to Order > …
+    var lower = path.toLowerCase();
+    if (lower.indexOf('other > placing an order >') === 0 || lower.indexOf('other > dispute >') === 0) {
+      path = path.replace(/^Other\s*>\s*/i, 'Order > ');
+    }
+    return path;
   }
 
   function buildIssueTypePathFromParts() {
@@ -5548,6 +5563,21 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     var sub = ((document.getElementById('taxonomy-upd-subcategory') || {}).value || '').trim();
     var leaf = ((document.getElementById('taxonomy-upd-leaf') || {}).value || '').trim();
     return normalizeIssueTypePath([cat, sub, leaf].filter(Boolean).join(' > '));
+  }
+
+  function isWrongOtherOrderSubcategory(path) {
+    // Wrong taxonomy: Placing an Order / Dispute belong under Order, never Other
+    var p = String(path || '').trim().toLowerCase();
+    if (!p) return false;
+    return p.indexOf('other > placing an order >') === 0 || p.indexOf('other > dispute >') === 0;
+  }
+
+  function remapWrongOtherOrderIssueType(path) {
+    var raw = String(path || '').trim();
+    if (!isWrongOtherOrderSubcategory(raw)) return raw;
+    // Other > Placing an Order > X  ->  Order > Placing an Order > X
+    // Other > Dispute > X           ->  Order > Dispute > X
+    return raw.replace(/^Other\s*>\s*/i, 'Order > ');
   }
 
   function initOfficialIssueTypes() {
@@ -5563,12 +5593,15 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     officialIssueTypes = [];
     source.forEach(function(it) {
       var path = normalizeIssueTypePath(it);
-      if (!path || seen[path.toLowerCase()]) return;
+      if (!path || isWrongOtherOrderSubcategory(path)) return;
+      if (seen[path.toLowerCase()]) return;
       seen[path.toLowerCase()] = true;
       officialIssueTypes.push(path);
     });
     if (!officialIssueTypes.length && defaults.length) {
-      officialIssueTypes = defaults.slice();
+      officialIssueTypes = defaults.filter(function(it) {
+        return !isWrongOtherOrderSubcategory(it);
+      }).slice();
     }
     officialIssueTypes.sort(function(a, b) { return a.localeCompare(b); });
     if (cmsData) cmsData.officialIssueTypes = officialIssueTypes.slice();
@@ -5663,6 +5696,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     var parts = path.split(' > ').filter(Boolean);
     if (parts.length < 3) {
       alert('Please fill Category, Sub-Category, and Issue Type.');
+      return;
+    }
+    if (isWrongOtherOrderSubcategory(path)) {
+      alert('Wrong Sub-Category: use Order > Placing an Order / Order > Dispute — not Other.');
       return;
     }
     var lower = path.toLowerCase();
