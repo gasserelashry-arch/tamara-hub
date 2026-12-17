@@ -110,8 +110,9 @@
     var frame = document.getElementById('atlas-ext-frame');
     if (!panel || !frame) return;
     var base = (hubUrl || DEFAULT_HUB).replace(/\?.*$/, '').replace(/\/?$/, '/');
-    var src = base + '?companion=1&ext=1';
-    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    // Always reload with cache-buster so circle panel picks up latest organized layout
+    var src = base + '?companion=1&ext=1&cb=' + Date.now();
+    frame.setAttribute('src', src);
     panel.classList.add('atlas-ext-open');
     setPanelOpenClass(true);
   }

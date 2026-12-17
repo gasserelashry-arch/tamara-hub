@@ -156,7 +156,7 @@
       chrome.storage.local.get({ atlasHubUrl: DEFAULT_HUB }, function (data) {
         var base = String(data.atlasHubUrl || DEFAULT_HUB).replace(/\?.*$/, '').replace(/\/?$/, '/');
         var frame = document.getElementById('atlas-ext-frame');
-        if (frame) frame.src = base + '?companion=1&ext=1';
+        if (frame) frame.src = base + '?companion=1&ext=1&cb=' + Date.now();
         panel.style.display = 'flex';
         setPanelOpen(true);
       });

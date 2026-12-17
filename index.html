@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797524551674">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797529117676">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3876,7 +3876,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797524551674";
+  var CURRENT_HUB_REVISION = "1797529117676";
 
 
   /* ==========================================================
@@ -10710,6 +10710,50 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     };
   }
 
+  function ensureCompanionOutcomeLayout(outcomeEl) {
+    if (!outcomeEl) return;
+    // Always rebuild so circle panel matches main Atlas cards (ignores stale iframe HTML)
+    outcomeEl.innerHTML =
+      '<div class="afs-card">' +
+        '<div class="afs-card-h blue">📌 1. Resolution &amp; Explanation</div>' +
+        '<div class="afs-card-b">' +
+          '<div class="afs-val" id="atlas-companion-headline" style="font-weight:800;color:var(--gold-metallic);margin-bottom:2px;"></div>' +
+          '<div><div class="afs-part-a-title">Part A: Agent Explanation</div><p class="afs-val" id="atlas-companion-ask"></p></div>' +
+          '<div class="afs-part-b-box"><div class="afs-part-b-title">Part B: What to Inform Customer</div><p class="afs-val script" id="atlas-companion-script"></p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="afs-card">' +
+        '<div class="afs-card-h amber">🛠 2. System Action (CS Panel &amp; Salesforce)</div>' +
+        '<div class="afs-card-b">' +
+          '<p class="afs-val" id="atlas-companion-action"></p>' +
+          '<div class="afs-part-b-box" style="border-left-color:#f59e0b;"><div class="afs-part-b-title" style="color:#fbbf24;">Salesforce Case Comment</div><p class="afs-val" id="atlas-companion-comment"></p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="afs-card">' +
+        '<div class="afs-card-h purple">🚀 3. Escalation &amp; SLA</div>' +
+        '<div class="afs-card-b">' +
+          '<div class="afs-meta-row">' +
+            '<div class="afs-meta-box"><span>Team</span><strong id="atlas-companion-team">—</strong></div>' +
+            '<div class="afs-meta-box"><span>SLA</span><strong id="atlas-companion-sla">—</strong></div>' +
+            '<div class="afs-meta-box"><span>Status</span><strong id="atlas-companion-status">—</strong></div>' +
+          '</div>' +
+          '<p class="afs-val" id="atlas-companion-team-sla" style="display:none;"></p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="afs-card">' +
+        '<div class="afs-card-h green">🏷 4. Macro &amp; Issue Type</div>' +
+        '<div class="afs-card-b">' +
+          '<div><div class="afs-label" style="color:#34d399;">Macro</div><p class="afs-val" id="atlas-companion-macro" style="color:var(--gold-metallic);font-weight:800;"></p></div>' +
+          '<div><div class="afs-label" style="color:#34d399;">Issue Type</div><p class="afs-val" id="atlas-companion-issue"></p></div>' +
+          '<div class="afs-copy-row">' +
+            '<button type="button" class="btn-copy" onclick="window.copyIssueType()">Issue Type</button>' +
+            '<button type="button" class="btn-copy" onclick="window.copyMacro()">Macro</button>' +
+            '<button type="button" class="btn-copy" onclick="window.copyCaseComment()">Comment</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
   function renderAtlasCompanionPanel() {
     if (!isAtlasCompanionMode && !document.getElementById('atlas-companion-options')) return;
     fillCompanionTopicSelect();
@@ -10729,6 +10773,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       if (promptEl) promptEl.textContent = guide.headline;
       optionsEl.innerHTML = '';
       if (outcomeEl) {
+        ensureCompanionOutcomeLayout(outcomeEl);
         outcomeEl.classList.add('is-visible');
         var setVal = function(id, val) {
           var el = document.getElementById(id);
