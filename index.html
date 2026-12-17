@@ -1290,6 +1290,161 @@
       background: #d6c4a8;
       border: 1.5px solid #c4a574;
     }
+
+    /* ATLAS companion bubble — floating logo for cross-tool workflow */
+    #atlas-companion-bubble {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99980;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      cursor: grab;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #f5d061 0%, #d4af37 45%, #8a6410 100%);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 0 2px rgba(245,208,97,0.35);
+      overflow: hidden;
+      animation: atlas-companion-pulse 2.4s ease-in-out infinite;
+      touch-action: none;
+    }
+    #atlas-companion-bubble.is-visible { display: flex; }
+    #atlas-companion-bubble:active { cursor: grabbing; }
+    #atlas-companion-bubble img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      pointer-events: none;
+    }
+    @keyframes atlas-companion-pulse {
+      0%, 100% { box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 0 2px rgba(245,208,97,0.3); transform: scale(1); }
+      50% { box-shadow: 0 10px 34px rgba(212,175,55,0.55), 0 0 0 5px rgba(245,208,97,0.18); transform: scale(1.04); }
+    }
+    #atlas-companion-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 98px;
+      z-index: 99981;
+      width: min(400px, calc(100vw - 28px));
+      max-height: min(72vh, 640px);
+      display: none;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 2px solid var(--gold-border);
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    #atlas-companion-panel.is-open { display: flex; }
+    #atlas-companion-panel .ac-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.22);
+    }
+    #atlas-companion-panel .ac-head img {
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      box-shadow: 0 0 0 2px rgba(212,175,55,0.45);
+    }
+    #atlas-companion-panel .ac-head strong {
+      font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+    }
+    #atlas-companion-panel .ac-head span {
+      display: block; font-size: 10.5px; color: var(--text-muted); font-weight: 700;
+    }
+    #atlas-companion-panel .ac-actions {
+      margin-left: auto; display: flex; gap: 6px;
+    }
+    #atlas-companion-panel .ac-body {
+      padding: 12px;
+      overflow: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #atlas-companion-panel .ac-topic {
+      font-size: 14px; font-weight: 800; color: var(--text-bright);
+    }
+    #atlas-companion-panel .ac-crumb {
+      font-size: 11px; font-weight: 700; color: var(--gold-metallic); line-height: 1.4;
+    }
+    #atlas-companion-panel .ac-prompt {
+      font-size: 13px; font-weight: 700; white-space: pre-line; line-height: 1.55;
+    }
+    #atlas-companion-panel .ac-options {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    #atlas-companion-panel .ac-options .opt-card {
+      width: 100%; text-align: left; font-size: 12.5px; padding: 10px 12px;
+    }
+    #atlas-companion-panel .ac-outcome {
+      display: none; flex-direction: column; gap: 8px;
+      padding: 10px; border-radius: 10px;
+      border: 1px solid var(--border-soft); background: rgba(0,0,0,0.18);
+    }
+    #atlas-companion-panel .ac-outcome.is-visible { display: flex; }
+    #atlas-companion-panel .ac-outcome .ac-label {
+      font-size: 10px; font-weight: 800; color: var(--gold-metallic); text-transform: uppercase;
+    }
+    #atlas-companion-panel .ac-outcome .ac-val {
+      font-size: 12.5px; font-weight: 700; white-space: pre-wrap; line-height: 1.45;
+    }
+    #atlas-companion-panel .ac-foot {
+      display: flex; gap: 8px; padding: 10px 12px;
+      border-top: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.18);
+    }
+    #atlas-companion-panel .ac-foot .btn-copy { flex: 1; }
+
+    /* Companion pop-out window: slim workflow chrome */
+    html.atlas-companion-mode .top-nav .nav-tabs,
+    html.atlas-companion-mode .top-nav .btn-group,
+    html.atlas-companion-mode #gate-screen,
+    html.atlas-companion-mode .topics-sidebar,
+    html.atlas-companion-mode #tab-macros,
+    html.atlas-companion-mode #tab-agent,
+    html.atlas-companion-mode #tab-articles,
+    html.atlas-companion-mode #tab-cms,
+    html.atlas-companion-mode #atlas-companion-bubble,
+    html.atlas-companion-mode #atlas-companion-panel,
+    html.atlas-companion-mode .greek-corner,
+    html.atlas-companion-mode .greek-meander-light-bottom,
+    html.atlas-companion-mode .greek-meander-dark-bottom {
+      display: none !important;
+    }
+    html.atlas-companion-mode .container { padding: 10px; max-width: 100%; }
+    html.atlas-companion-mode .top-nav { margin-bottom: 10px; padding: 10px 14px; }
+    html.atlas-companion-mode #workflow-screen {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 0;
+    }
+    html.atlas-companion-mode .decision-display button[onclick="relockGate()"] { display: none !important; }
+    html.atlas-companion-mode #atlas-companion-banner {
+      display: flex !important;
+    }
+    #atlas-companion-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: rgba(212,175,55,0.12);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #atlas-companion-banner img {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+    }
     .brand-pill {
       background: #000; color: #FFF; font-weight: 800; font-size: 14px; padding: 5px 14px;
       border-radius: var(--radius-sm); border: 1.5px solid var(--gold-metallic); letter-spacing: -0.5px;
@@ -1908,7 +2063,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797513518512">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797520500609">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -2025,6 +2180,13 @@
         <div class="topic-list-scroll" id="sidebar-topics-render"></div>
       </aside>
       <section class="decision-display">
+        <div id="atlas-companion-banner">
+          <img src="assets/atlas-logo.png" alt="Atlas">
+          <div>
+            <strong style="display:block; font-size:13px;">Atlas Companion</strong>
+            <span style="color:var(--text-muted);">Keep this window beside CS Hub / Salesforce while you navigate the workflow.</span>
+          </div>
+        </div>
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
           <div>
             <div style="font-size:10.5px; font-weight:800; color:var(--gold-metallic); text-transform:uppercase;" id="disp-topic-tag">Topic</div>
@@ -3044,6 +3206,53 @@
       </table>
     </div>
   </section>
+
+  <!-- ATLAS companion: floating logo bubble + compact workflow panel -->
+  <button type="button" id="atlas-companion-bubble" class="" title="Atlas Companion — open workflow" aria-label="Open Atlas Companion">
+    <img src="assets/atlas-logo.png" alt="Atlas">
+  </button>
+  <div id="atlas-companion-panel" role="dialog" aria-label="Atlas Companion workflow">
+    <div class="ac-head">
+      <img src="assets/atlas-logo.png" alt="">
+      <div>
+        <strong>Atlas Companion</strong>
+        <span id="atlas-companion-head-sub">Verify topic, then navigate while on other tools</span>
+      </div>
+      <div class="ac-actions">
+        <button type="button" class="btn-copy" style="padding:4px 8px; font-size:10px;" onclick="window.popOutAtlasCompanion()">Pop out</button>
+        <button type="button" class="btn-copy" style="padding:4px 8px; font-size:10px;" onclick="window.closeAtlasCompanionPanel()">Close</button>
+      </div>
+    </div>
+    <div class="ac-body">
+      <div class="ac-topic" id="atlas-companion-topic">Select a topic in Work Flow</div>
+      <div class="ac-crumb" id="atlas-companion-crumb">Start</div>
+      <div class="ac-prompt" id="atlas-companion-prompt"></div>
+      <div class="ac-options" id="atlas-companion-options"></div>
+      <div class="ac-outcome" id="atlas-companion-outcome">
+        <div>
+          <div class="ac-label">Issue Type</div>
+          <div class="ac-val" id="atlas-companion-issue"></div>
+        </div>
+        <div>
+          <div class="ac-label">Macro</div>
+          <div class="ac-val" id="atlas-companion-macro"></div>
+        </div>
+        <div>
+          <div class="ac-label">Case Comment</div>
+          <div class="ac-val" id="atlas-companion-comment"></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-copy" style="padding:6px 8px; font-size:10px;" onclick="window.copyIssueType()">Copy Issue Type</button>
+          <button type="button" class="btn-copy" style="padding:6px 8px; font-size:10px;" onclick="window.copyMacro()">Copy Macro</button>
+          <button type="button" class="btn-copy" style="padding:6px 8px; font-size:10px;" onclick="window.copyCaseComment()">Copy Comment</button>
+        </div>
+      </div>
+    </div>
+    <div class="ac-foot">
+      <button type="button" class="btn-copy" onclick="window.resetWorkflowTopic(); window.renderAtlasCompanionPanel();">Restart topic</button>
+      <button type="button" class="btn-copy" style="background:linear-gradient(135deg,#d4af37,#a67c00); color:#111; border-color:#f5d061; font-weight:800;" onclick="window.popOutAtlasCompanion()">Open beside other tools</button>
+    </div>
+  </div>
 </div>
 
 
@@ -3159,6 +3368,17 @@ function stripEscalationSourceLine(text) {
   var masterArticles = null;
   var activeTopic = null;
   var currentStepPath = [];
+  var currentWorkflowStepKey = 'step1';
+  var currentWorkflowStepNum = 1;
+  var currentOutcomeNodeId = null;
+  var workflowUnlocked = false;
+  var COMPANION_STATE_KEY = 'tamara_companion_state_v1';
+  var COMPANION_POS_KEY = 'tamara_companion_bubble_pos_v1';
+  var isAtlasCompanionMode = /(?:^|[?&])companion=1(?:&|$)/.test(String(location.search || ''));
+  var atlasCompanionApplyingRemote = false;
+  if (isAtlasCompanionMode) {
+    try { document.documentElement.classList.add('atlas-companion-mode'); } catch (e) {}
+  }
 
   
   // initData is deferred until after gate paint (see DOMContentLoaded bootHeavy)
@@ -3470,7 +3690,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797513518512";
+  var CURRENT_HUB_REVISION = "1797520500609";
 
 
   /* ==========================================================
@@ -4011,7 +4231,8 @@ function initData() {
     unlockWorkflow();
   }
 
-  function unlockWorkflow() {
+  function unlockWorkflow(opts) {
+    opts = opts || {};
     try {
       var gateScreen = document.getElementById('gate-screen');
       var workflowScreen = document.getElementById('workflow-screen');
@@ -4019,10 +4240,13 @@ function initData() {
       if (gateScreen) gateScreen.style.display = 'none';
       if (workflowScreen) workflowScreen.style.display = 'grid';
       if (stage) stage.classList.add('is-blurred');
+      workflowUnlocked = true;
       renderSidebarTopics();
-      if (cmsData && cmsData.topics && cmsData.topics.length > 0) {
+      if (!opts.skipSelect && cmsData && cmsData.topics && cmsData.topics.length > 0) {
         selectTopic(cmsData.topics[0].id);
       }
+      if (typeof showAtlasCompanionBubble === 'function') showAtlasCompanionBubble(true);
+      if (!opts.skipCompanionSync && typeof syncCompanionState === 'function') syncCompanionState();
     } catch(err) {
       console.error("Unlock error:", err);
     }
@@ -4040,6 +4264,11 @@ function initData() {
     if (workflowScreen) workflowScreen.style.display = 'none';
     if (gateScreen) gateScreen.style.display = 'block';
     if (stage) stage.classList.remove('is-blurred');
+    workflowUnlocked = false;
+    currentOutcomeNodeId = null;
+    if (typeof showAtlasCompanionBubble === 'function') showAtlasCompanionBubble(false);
+    if (typeof closeAtlasCompanionPanel === 'function') closeAtlasCompanionPanel();
+    if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
 
@@ -4715,6 +4944,9 @@ function initData() {
     if (!cmsData) return;
     activeTopic = topicId;
     currentStepPath = ['Start'];
+    currentOutcomeNodeId = null;
+    currentWorkflowStepKey = 'step1';
+    currentWorkflowStepNum = 1;
     renderSidebarTopics();
     var meta = cmsData.topics.find(function(t) { return t.id === topicId; });
     if (!meta) return;
@@ -4736,12 +4968,14 @@ function initData() {
       resetWorkflowTopic();
       renderRelatedTopics('transfers_sla');
       updateHubRevisionBadge();
+      if (typeof syncCompanionState === 'function') syncCompanionState();
       return;
     }
     showTransfersSlaPanel(false);
     resetWorkflowTopic();
     renderRelatedTopics(topicId);
     updateHubRevisionBadge();
+    if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
   var POLICY_SECTION_ORDER = [
@@ -4979,7 +5213,11 @@ function initData() {
     });
     showTransfersSlaPanel(false);
     currentStepPath = ['Start'];
+    currentOutcomeNodeId = null;
+    currentWorkflowStepKey = 'step1';
+    currentWorkflowStepNum = 1;
     renderWorkflowStep('step1', 1);
+    if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
   function normalizePaymentReasonCode(raw) {
@@ -5101,14 +5339,46 @@ function initData() {
     setTimeout(function() { try { input.focus(); } catch (e) {} }, 30);
   }
 
+  function advanceWorkflowFromOption(opt, stepNum) {
+    currentStepPath.push('Step ' + stepNum);
+    currentOutcomeNodeId = null;
+    var nxt = opt.next;
+    if (nxt === 'TRF_OPEN_PANEL') {
+      showTransfersSlaPanel(true);
+      if (typeof syncCompanionState === 'function') syncCompanionState();
+      return;
+    }
+    if (typeof nxt === 'string' && nxt.indexOf('TRF_TOP::') === 0) {
+      showTransfersSlaPanel(true);
+      selectTransfersCatalogItem(nxt.slice('TRF_TOP::'.length));
+      if (typeof syncCompanionState === 'function') syncCompanionState();
+      return;
+    }
+    if (opt._transfersTopId) {
+      showTransfersSlaPanel(true);
+      selectTransfersCatalogItem(opt._transfersTopId);
+      if (typeof syncCompanionState === 'function') syncCompanionState();
+      return;
+    }
+    if (cmsData.nodes[nxt]) {
+      presentFinalOutcome(cmsData.nodes[nxt], nxt);
+    } else {
+      renderWorkflowStep(nxt, stepNum + 1);
+    }
+  }
+
   function renderWorkflowStep(stepKey, stepNum) {
     if (!cmsData) return;
+    currentWorkflowStepKey = stepKey;
+    currentWorkflowStepNum = stepNum;
+    currentOutcomeNodeId = null;
     var stepObj = cmsData.tree[activeTopic] && cmsData.tree[activeTopic][stepKey];
     var promptElem = document.getElementById('step-prompt-text');
     var optionsBox = document.getElementById('step-options-container');
     if (!stepObj) {
       if (promptElem) promptElem.innerText = 'Workflow logic in configuration.';
       if (optionsBox) optionsBox.innerHTML = '';
+      if (typeof syncCompanionState === 'function') syncCompanionState();
       return;
     }
 
@@ -5122,6 +5392,7 @@ function initData() {
       optionsBox.innerHTML = '';
       if (stepObj.input && stepObj.input.kind === 'payment_reason_code') {
         renderPaymentReasonCodeInput(stepObj, stepNum, optionsBox);
+        if (typeof syncCompanionState === 'function') syncCompanionState();
         return;
       }
       var stepOpts = pickCountryField(stepObj, 'options');
@@ -5141,38 +5412,26 @@ function initData() {
           btn.style.boxShadow = 'inset 0 0 0 1px rgba(212,175,55,0.25)';
         }
         btn.onclick = function() {
-          currentStepPath.push('Step ' + stepNum);
-          var nxt = opt.next;
-          if (nxt === 'TRF_OPEN_PANEL') {
-            showTransfersSlaPanel(true);
-            return;
-          }
-          if (typeof nxt === 'string' && nxt.indexOf('TRF_TOP::') === 0) {
-            showTransfersSlaPanel(true);
-            selectTransfersCatalogItem(nxt.slice('TRF_TOP::'.length));
-            return;
-          }
-          if (opt._transfersTopId) {
-            showTransfersSlaPanel(true);
-            selectTransfersCatalogItem(opt._transfersTopId);
-            return;
-          }
-          if (cmsData.nodes[nxt]) {
-            presentFinalOutcome(cmsData.nodes[nxt]);
-          } else {
-            renderWorkflowStep(nxt, stepNum + 1);
-          }
+          advanceWorkflowFromOption(opt, stepNum);
         };
         optionsBox.appendChild(btn);
       });
     }
+    if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
-  function presentFinalOutcome(node) {
+  function presentFinalOutcome(node, nodeIdHint) {
     var stepBox = document.getElementById('step-container');
     var outcomeBox = document.getElementById('outcome-container');
     if (stepBox) stepBox.style.display = 'none';
     if (outcomeBox) outcomeBox.style.display = 'flex';
+    currentOutcomeNodeId = nodeIdHint || (node && (node.id || node.nodeId)) || currentOutcomeNodeId;
+    if (!currentOutcomeNodeId && node && cmsData && cmsData.nodes) {
+      Object.keys(cmsData.nodes).some(function(k) {
+        if (cmsData.nodes[k] === node) { currentOutcomeNodeId = k; return true; }
+        return false;
+      });
+    }
 
     var explEl = document.getElementById('out-agent-expl');
     var custMsgEl = document.getElementById('out-cust-msg');
@@ -5267,6 +5526,7 @@ function initData() {
     if (leafEl) leafEl.innerText = resolvedLeaf;
     if (pathEl) pathEl.innerText = resolvedFull;
     if (closureEl) closureEl.value = '2-Resolved';
+    if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
   function onWorkflowInteractionChanged(val) {
@@ -9625,6 +9885,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       }
       try { validateGate(); } catch (e) {}
       window.__hubDataReady = true;
+      try { if (typeof bootAtlasCompanionMode === 'function') bootAtlasCompanionMode(); } catch (e) {}
       // Defer heavy UI + localStorage write so the gate stays snappy
       setTimeout(function() {
         try { initMacrosLibrary(); } catch (e) {}
@@ -9665,6 +9926,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
             try { initMacrosData(); initData(); validateGate(); } catch (e3) {}
             if (tip) tip.style.display = 'none';
             window.__hubDataReady = true;
+            try { if (typeof bootAtlasCompanionMode === 'function') bootAtlasCompanionMode(); } catch (e4) {}
           }
         }
       } catch (e) {}
@@ -9675,6 +9937,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       }).catch(function(err) {
         console.error('lazy hub load failed', err);
         try { initMacrosData(); initData(); validateGate(); } catch (e) {}
+        try { if (typeof bootAtlasCompanionMode === 'function') bootAtlasCompanionMode(); } catch (e2) {}
         if (tip && !window.__hubDataReady) tip.textContent = 'Desk data failed to load — refresh once.';
       });
     }
@@ -9683,6 +9946,301 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   });
 
   
+  /* ========== ATLAS Companion bubble + pop-out ========== */
+  function readCompanionState() {
+    try {
+      var raw = localStorage.getItem(COMPANION_STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function syncCompanionState() {
+    if (atlasCompanionApplyingRemote) {
+      renderAtlasCompanionPanel();
+      return;
+    }
+    var state = {
+      topicId: activeTopic,
+      stepKey: currentWorkflowStepKey || 'step1',
+      stepNum: currentWorkflowStepNum || 1,
+      path: (currentStepPath || []).slice(),
+      outcomeNodeId: currentOutcomeNodeId || null,
+      country: currentCountry || 'KSA',
+      theme: document.documentElement.getAttribute('data-theme') || 'dark',
+      unlocked: !!workflowUnlocked,
+      ts: Date.now()
+    };
+    try { localStorage.setItem(COMPANION_STATE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderAtlasCompanionPanel();
+  }
+
+  function applyCompanionState(state) {
+    if (!state || !cmsData) return;
+    atlasCompanionApplyingRemote = true;
+    try {
+      if (state.theme && typeof setTheme === 'function') setTheme(state.theme);
+      if (state.country && typeof setCountry === 'function') setCountry(state.country);
+      if (state.unlocked && !workflowUnlocked) {
+        unlockWorkflow({ skipSelect: true, skipCompanionSync: true });
+      }
+      if (state.topicId && state.topicId !== activeTopic) {
+        activeTopic = state.topicId;
+        var meta = (cmsData.topics || []).find(function(t) { return t.id === state.topicId; });
+        if (meta) {
+          var tagEl = document.getElementById('disp-topic-tag');
+          var nameEl = document.getElementById('disp-topic-name');
+          var descEl = document.getElementById('disp-topic-desc');
+          if (tagEl) tagEl.innerText = meta.tag;
+          if (nameEl) nameEl.innerText = meta.name;
+          if (descEl) descEl.innerText = meta.desc;
+          if (typeof renderPolicyPanel === 'function') renderPolicyPanel(state.topicId);
+          if (typeof renderBeforeEscalatingPanel === 'function') renderBeforeEscalatingPanel(state.topicId);
+          if (typeof renderRelatedTopics === 'function') renderRelatedTopics(state.topicId);
+          if (typeof renderSidebarTopics === 'function') renderSidebarTopics();
+        }
+      }
+      currentStepPath = Array.isArray(state.path) && state.path.length ? state.path.slice() : ['Start'];
+      currentWorkflowStepKey = state.stepKey || 'step1';
+      currentWorkflowStepNum = state.stepNum || 1;
+      currentOutcomeNodeId = state.outcomeNodeId || null;
+      if (state.outcomeNodeId && cmsData.nodes && cmsData.nodes[state.outcomeNodeId]) {
+        presentFinalOutcome(cmsData.nodes[state.outcomeNodeId], state.outcomeNodeId);
+      } else if (activeTopic) {
+        var outcomeBox = document.getElementById('outcome-container');
+        var stepBox = document.getElementById('step-container');
+        if (outcomeBox) outcomeBox.style.display = 'none';
+        if (stepBox) stepBox.style.display = 'block';
+        renderWorkflowStep(currentWorkflowStepKey, currentWorkflowStepNum);
+      }
+    } finally {
+      atlasCompanionApplyingRemote = false;
+      renderAtlasCompanionPanel();
+    }
+  }
+
+  function showAtlasCompanionBubble(visible) {
+    if (isAtlasCompanionMode) return;
+    var bubble = document.getElementById('atlas-companion-bubble');
+    if (!bubble) return;
+    if (visible) bubble.classList.add('is-visible');
+    else bubble.classList.remove('is-visible');
+  }
+
+  function openAtlasCompanionPanel() {
+    var panel = document.getElementById('atlas-companion-panel');
+    if (!panel) return;
+    panel.classList.add('is-open');
+    renderAtlasCompanionPanel();
+  }
+
+  function closeAtlasCompanionPanel() {
+    var panel = document.getElementById('atlas-companion-panel');
+    if (panel) panel.classList.remove('is-open');
+  }
+
+  function toggleAtlasCompanionPanel() {
+    var panel = document.getElementById('atlas-companion-panel');
+    if (!panel) return;
+    if (panel.classList.contains('is-open')) closeAtlasCompanionPanel();
+    else openAtlasCompanionPanel();
+  }
+
+  function popOutAtlasCompanion() {
+    syncCompanionState();
+    var url = new URL(location.href);
+    url.searchParams.set('companion', '1');
+    var features = 'popup=yes,width=440,height=760,left=80,top=60,resizable=yes,scrollbars=yes';
+    var win = window.open(url.toString(), 'atlas_companion', features);
+    if (!win) {
+      alert('Pop-out blocked. Allow pop-ups for Atlas, then try again.');
+      return;
+    }
+    try { win.focus(); } catch (e) {}
+  }
+
+  function renderAtlasCompanionPanel() {
+    var topicEl = document.getElementById('atlas-companion-topic');
+    var crumbEl = document.getElementById('atlas-companion-crumb');
+    var promptEl = document.getElementById('atlas-companion-prompt');
+    var optionsEl = document.getElementById('atlas-companion-options');
+    var outcomeEl = document.getElementById('atlas-companion-outcome');
+    if (!topicEl || !optionsEl) return;
+
+    var meta = (cmsData && cmsData.topics)
+      ? cmsData.topics.find(function(t) { return t.id === activeTopic; })
+      : null;
+    topicEl.textContent = meta
+      ? ((meta.tag ? meta.tag + ' · ' : '') + (meta.name || activeTopic))
+      : (workflowUnlocked ? 'Select a topic in Work Flow' : 'Complete gate, then select a topic');
+    if (crumbEl) crumbEl.textContent = (currentStepPath && currentStepPath.length)
+      ? currentStepPath.join(' > ')
+      : 'Start';
+
+    if (currentOutcomeNodeId && cmsData && cmsData.nodes && cmsData.nodes[currentOutcomeNodeId]) {
+      var node = cmsData.nodes[currentOutcomeNodeId];
+      if (promptEl) promptEl.textContent = node.headline || 'Resolution';
+      optionsEl.innerHTML = '';
+      if (outcomeEl) {
+        outcomeEl.classList.add('is-visible');
+        var issueEl = document.getElementById('atlas-companion-issue');
+        var macroEl = document.getElementById('atlas-companion-macro');
+        var commentEl = document.getElementById('atlas-companion-comment');
+        if (issueEl) issueEl.textContent = node.issueType || '—';
+        if (macroEl) {
+          var mName = pickCountryField(node, 'macro') || node.macro || '—';
+          macroEl.textContent = mName;
+        }
+        if (commentEl) {
+          commentEl.textContent = pickCountryField(node, 'comment_template') || node.comment_template || '—';
+        }
+      }
+      return;
+    }
+
+    if (outcomeEl) outcomeEl.classList.remove('is-visible');
+    var stepObj = (cmsData && activeTopic && cmsData.tree[activeTopic])
+      ? cmsData.tree[activeTopic][currentWorkflowStepKey || 'step1']
+      : null;
+    if (!stepObj) {
+      if (promptEl) promptEl.textContent = workflowUnlocked
+        ? 'Open Work Flow and choose a topic to begin.'
+        : 'Unlock the workflow first, verify the topic, then use this companion beside other tools.';
+      optionsEl.innerHTML = '';
+      return;
+    }
+
+    if (promptEl) {
+      promptEl.textContent = adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
+    }
+    optionsEl.innerHTML = '';
+    if (stepObj.input && stepObj.input.kind === 'payment_reason_code') {
+      var note = document.createElement('div');
+      note.style.cssText = 'font-size:12px;font-weight:700;color:var(--text-muted);';
+      note.textContent = 'Enter the payment reason code in the main Work Flow panel (or Pop out window).';
+      optionsEl.appendChild(note);
+      return;
+    }
+    var stepOpts = pickCountryField(stepObj, 'options');
+    if (!Array.isArray(stepOpts) || !stepOpts.length) stepOpts = stepObj.options || [];
+    var stepNum = currentWorkflowStepNum || 1;
+    (stepOpts || []).forEach(function(opt) {
+      var __lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+      if (!String(__lbl || '').trim()) return;
+      var __raw = String(pickCountryField(opt, 'text') || opt.text || '');
+      var __uae = String(currentCountry || 'KSA').toUpperCase() === 'UAE';
+      if (__uae && (/\[KSA-ONLY\]|\bKSA-only\b/i.test(__raw) || (/tawakkalna|absher/i.test(__raw) && !/not\s+required/i.test(__raw)))) return;
+      if (!__uae && /\[UAE-ONLY\]|\bUAE-only\b/i.test(__raw)) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-card' + (opt.safeDefault ? ' opt-card-safe-default' : '');
+      btn.innerText = __lbl;
+      btn.onclick = function() {
+        advanceWorkflowFromOption(opt, stepNum);
+        openAtlasCompanionPanel();
+      };
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function initAtlasCompanionBubble() {
+    var bubble = document.getElementById('atlas-companion-bubble');
+    if (!bubble || bubble._atlasBound) return;
+    bubble._atlasBound = true;
+
+    try {
+      var saved = localStorage.getItem(COMPANION_POS_KEY);
+      if (saved) {
+        var pos = JSON.parse(saved);
+        if (pos && typeof pos.left === 'number' && typeof pos.top === 'number') {
+          bubble.style.left = Math.max(8, pos.left) + 'px';
+          bubble.style.top = Math.max(8, pos.top) + 'px';
+          bubble.style.right = 'auto';
+          bubble.style.bottom = 'auto';
+        }
+      }
+    } catch (e) {}
+
+    var drag = { active: false, moved: false, ox: 0, oy: 0, startX: 0, startY: 0 };
+    bubble.addEventListener('pointerdown', function(ev) {
+      if (ev.button != null && ev.button !== 0) return;
+      drag.active = true;
+      drag.moved = false;
+      drag.startX = ev.clientX;
+      drag.startY = ev.clientY;
+      var rect = bubble.getBoundingClientRect();
+      drag.ox = ev.clientX - rect.left;
+      drag.oy = ev.clientY - rect.top;
+      bubble.setPointerCapture(ev.pointerId);
+    });
+    bubble.addEventListener('pointermove', function(ev) {
+      if (!drag.active) return;
+      if (Math.abs(ev.clientX - drag.startX) + Math.abs(ev.clientY - drag.startY) > 6) drag.moved = true;
+      if (!drag.moved) return;
+      var left = Math.min(window.innerWidth - 56, Math.max(8, ev.clientX - drag.ox));
+      var top = Math.min(window.innerHeight - 56, Math.max(8, ev.clientY - drag.oy));
+      bubble.style.left = left + 'px';
+      bubble.style.top = top + 'px';
+      bubble.style.right = 'auto';
+      bubble.style.bottom = 'auto';
+      var panel = document.getElementById('atlas-companion-panel');
+      if (panel && panel.classList.contains('is-open')) {
+        panel.style.left = Math.min(window.innerWidth - 320, Math.max(8, left - 320)) + 'px';
+        panel.style.top = Math.min(window.innerHeight - 200, Math.max(8, top - 420)) + 'px';
+        panel.style.right = 'auto';
+        panel.style.bottom = 'auto';
+      }
+    });
+    bubble.addEventListener('pointerup', function(ev) {
+      if (!drag.active) return;
+      drag.active = false;
+      try { bubble.releasePointerCapture(ev.pointerId); } catch (e2) {}
+      if (drag.moved) {
+        try {
+          localStorage.setItem(COMPANION_POS_KEY, JSON.stringify({
+            left: parseFloat(bubble.style.left) || 0,
+            top: parseFloat(bubble.style.top) || 0
+          }));
+        } catch (e3) {}
+        return;
+      }
+      toggleAtlasCompanionPanel();
+    });
+
+    window.addEventListener('storage', function(ev) {
+      if (ev.key !== COMPANION_STATE_KEY || !ev.newValue) return;
+      try {
+        applyCompanionState(JSON.parse(ev.newValue));
+      } catch (e4) {}
+    });
+  }
+
+  function bootAtlasCompanionMode() {
+    initAtlasCompanionBubble();
+    if (!isAtlasCompanionMode) {
+      if (workflowUnlocked) showAtlasCompanionBubble(true);
+      return;
+    }
+    document.title = 'Atlas Companion';
+    var saved = readCompanionState();
+    if (window.__atlasCompanionBooted) {
+      if (saved && saved.topicId) applyCompanionState(saved);
+      return;
+    }
+    window.__atlasCompanionBooted = true;
+    for (var i = 1; i <= 4; i++) {
+      var c = document.getElementById('gate-check-' + i);
+      if (c) c.checked = true;
+    }
+    validateGate();
+    unlockWorkflow({ skipSelect: true, skipCompanionSync: true });
+    if (saved && saved.topicId) {
+      applyCompanionState(saved);
+    } else if (cmsData && cmsData.topics && cmsData.topics.length) {
+      selectTopic(cmsData.topics[0].id);
+    }
+    if (typeof showTopTab === 'function') showTopTab('workflow');
+  }
+
   window.setTheme = setTheme;
   window.setCountry = setCountry;
   window.showTopTab = showTopTab;
@@ -9692,6 +10250,14 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.unlockWorkflow = unlockWorkflow;
   window.relockGate = relockGate;
   window.selectTopic = selectTopic;
+  window.showAtlasCompanionBubble = showAtlasCompanionBubble;
+  window.openAtlasCompanionPanel = openAtlasCompanionPanel;
+  window.closeAtlasCompanionPanel = closeAtlasCompanionPanel;
+  window.toggleAtlasCompanionPanel = toggleAtlasCompanionPanel;
+  window.popOutAtlasCompanion = popOutAtlasCompanion;
+  window.renderAtlasCompanionPanel = renderAtlasCompanionPanel;
+  window.syncCompanionState = syncCompanionState;
+  window.bootAtlasCompanionMode = bootAtlasCompanionMode;
   window.copyMacro = copyMacro;
   window.copyIssueType = copyIssueType;
   window.copyCaseComment = copyCaseComment;
