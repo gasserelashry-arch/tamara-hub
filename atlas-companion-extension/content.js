@@ -118,21 +118,31 @@
   }
 
   function arm(hubUrl) {
-    ensureUi();
-    // Still save armed state from the hub page; circle appears on other tabs
+    var url = hubUrl || DEFAULT_HUB;
+    // Persist first, then ask background to inject into EVERY open tab (no refresh)
     try {
-      chrome.runtime.sendMessage({
-        type: 'ATLAS_COMPANION_ARM',
-        hubUrl: hubUrl || DEFAULT_HUB
-      });
-    } catch (e) {}
-    try {
-      chrome.storage.local.set({
-        atlasCompanionArmed: true,
-        atlasHubUrl: hubUrl || DEFAULT_HUB
-      });
-    } catch (e2) {}
-    showCircle(true);
+      chrome.storage.local.set(
+        { atlasCompanionArmed: true, atlasHubUrl: url },
+        function () {
+          try {
+            chrome.runtime.sendMessage({ type: 'ATLAS_COMPANION_ARM', hubUrl: url }, function () {
+              void chrome.runtime.lastError;
+              try {
+                chrome.runtime.sendMessage({ type: 'ATLAS_COMPANION_PULSE' }, function () {
+                  void chrome.runtime.lastError;
+                });
+              } catch (ePulse) {}
+            });
+          } catch (eArm) {}
+        }
+      );
+    } catch (e2) {
+      try {
+        chrome.runtime.sendMessage({ type: 'ATLAS_COMPANION_ARM', hubUrl: url });
+      } catch (e3) {}
+    }
+    // Hub page itself stays circle-free; other tabs get the inject from background
+    showCircle(false);
   }
 
   function applyArmedState(armed, hubUrl) {
@@ -231,6 +241,9 @@
     if (document.visibilityState === 'visible') refreshFromStorage();
   });
 
+  window.__atlasExtApply = function (armed) {
+    showCircle(!!armed);
+  };
   window.__atlasExtRefresh = refreshFromStorage;
   refreshFromStorage();
 })();

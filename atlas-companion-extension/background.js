@@ -1,28 +1,39 @@
-/* Atlas Companion — arm once on Atlas; inject circle into open tabs (no refresh) */
+/* Atlas Companion — push circle into open tabs immediately (no refresh) */
 
-function canInject(tab) {
-  if (!tab || tab.id == null) return false;
-  var url = String(tab.url || '');
-  if (!url || !/^https?:\/\//i.test(url)) return false;
+function isInjectableUrl(url) {
+  url = String(url || '');
+  if (!url) return true; // try anyway when URL not yet known
+  if (!/^https?:\/\//i.test(url)) return false;
   if (/^https?:\/\/chrome\.google\.com\//i.test(url)) return false;
   if (/^https?:\/\/chromewebstore\.google\.com\//i.test(url)) return false;
   return true;
 }
 
-function injectIntoTab(tabId, done) {
-  chrome.scripting.insertCSS(
-    { target: { tabId: tabId }, files: ['content.css'] },
-    function () {
-      void chrome.runtime.lastError;
-      chrome.scripting.executeScript(
-        { target: { tabId: tabId }, files: ['content.js'] },
-        function () {
-          void chrome.runtime.lastError;
-          if (typeof done === 'function') done();
+function injectForceShow(tabId) {
+  return new Promise(function (resolve) {
+    chrome.scripting.executeScript(
+      {
+        target: { tabId: tabId, allFrames: false },
+        files: ['force-show.js'],
+        world: 'ISOLATED'
+      },
+      function () {
+        var err = chrome.runtime.lastError;
+        if (err) {
+          // Retry once without world (older Chrome)
+          chrome.scripting.executeScript(
+            { target: { tabId: tabId }, files: ['force-show.js'] },
+            function () {
+              void chrome.runtime.lastError;
+              resolve(false);
+            }
+          );
+          return;
         }
-      );
-    }
-  );
+        resolve(true);
+      }
+    );
+  });
 }
 
 function syncTab(tabId, armed, hubUrl) {
@@ -38,25 +49,60 @@ function syncTab(tabId, armed, hubUrl) {
 }
 
 function pushToTab(tab, armed, hubUrl) {
-  if (!canInject(tab)) return;
+  if (!tab || tab.id == null) return;
+  if (!isInjectableUrl(tab.url)) return;
+
   var tabId = tab.id;
-  injectIntoTab(tabId, function () {
-    // Small delay so the content script can register its listener
-    setTimeout(function () {
-      syncTab(tabId, armed, hubUrl);
-    }, 50);
+  if (!armed) {
+    // Hide: inject a tiny remover + sync
+    chrome.scripting.executeScript(
+      {
+        target: { tabId: tabId },
+        func: function () {
+          try {
+            if (typeof window.__atlasExtApply === 'function') window.__atlasExtApply(false);
+          } catch (e) {}
+          var root = document.getElementById('atlas-ext-root');
+          if (root && root.parentNode) root.parentNode.removeChild(root);
+          var panel = document.getElementById('atlas-ext-panel');
+          if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+        }
+      },
+      function () {
+        void chrome.runtime.lastError;
+        syncTab(tabId, false, '');
+      }
+    );
+    return;
+  }
+
+  injectForceShow(tabId).then(function () {
+    syncTab(tabId, true, hubUrl || '');
+    // Second pass: call apply directly in case file inject raced
+    chrome.scripting.executeScript(
+      {
+        target: { tabId: tabId },
+        func: function () {
+          try {
+            if (typeof window.__atlasExtRefresh === 'function') window.__atlasExtRefresh();
+            else if (typeof window.__atlasExtApply === 'function') window.__atlasExtApply(true);
+          } catch (e) {}
+        }
+      },
+      function () {
+        void chrome.runtime.lastError;
+      }
+    );
   });
 }
 
 function broadcastArmed(armed, hubUrl) {
-  try {
-    chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] }, function (tabs) {
-      if (!tabs || !tabs.length) return;
-      tabs.forEach(function (tab) {
-        pushToTab(tab, armed, hubUrl);
-      });
+  chrome.tabs.query({}, function (tabs) {
+    if (!tabs || !tabs.length) return;
+    tabs.forEach(function (tab) {
+      pushToTab(tab, armed, hubUrl);
     });
-  } catch (eQuery) {}
+  });
 }
 
 chrome.runtime.onInstalled.addListener(function () {
@@ -90,25 +136,48 @@ chrome.runtime.onMessage.addListener(function (msg, _sender, sendResponse) {
     });
     return true;
   }
+  if (msg.type === 'ATLAS_COMPANION_PULSE') {
+    chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
+      if (data.atlasCompanionArmed) broadcastArmed(true, data.atlasHubUrl || '');
+      sendResponse({ ok: true });
+    });
+    return true;
+  }
 });
 
-// New page load while armed → inject + show (no manual refresh)
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
-  if (changeInfo.status !== 'complete') return;
+  if (changeInfo.status !== 'complete' && changeInfo.status !== 'loading') return;
+  if (changeInfo.status === 'loading' && !changeInfo.url) return;
   chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
     if (!data.atlasCompanionArmed) return;
-    pushToTab(tab || { id: tabId, url: (tab && tab.url) || '' }, true, data.atlasHubUrl || '');
+    if (tab && tab.id != null) {
+      pushToTab(tab, true, data.atlasHubUrl || '');
+    } else {
+      chrome.tabs.get(tabId, function (full) {
+        void chrome.runtime.lastError;
+        if (full) pushToTab(full, true, data.atlasHubUrl || '');
+      });
+    }
   });
 });
 
-// Switching to another tab while armed → show circle immediately
 chrome.tabs.onActivated.addListener(function (activeInfo) {
   chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
     if (!data.atlasCompanionArmed) return;
     chrome.tabs.get(activeInfo.tabId, function (tab) {
       void chrome.runtime.lastError;
-      if (!tab) return;
-      pushToTab(tab, true, data.atlasHubUrl || '');
+      if (tab) pushToTab(tab, true, data.atlasHubUrl || '');
+    });
+  });
+});
+
+// When any window focuses, re-push to the active tab
+chrome.windows.onFocusChanged.addListener(function (windowId) {
+  if (windowId === chrome.windows.WINDOW_ID_NONE) return;
+  chrome.storage.local.get({ atlasCompanionArmed: false, atlasHubUrl: '' }, function (data) {
+    if (!data.atlasCompanionArmed) return;
+    chrome.tabs.query({ active: true, windowId: windowId }, function (tabs) {
+      if (tabs && tabs[0]) pushToTab(tabs[0], true, data.atlasHubUrl || '');
     });
   });
 });
