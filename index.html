@@ -2088,7 +2088,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797524196425">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797524272227">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3254,6 +3254,26 @@
         <div class="afs-options" id="atlas-companion-options"></div>
         <div class="afs-outcome" id="atlas-companion-outcome">
           <div>
+            <div class="afs-label">Resolution</div>
+            <div class="afs-val" id="atlas-companion-headline"></div>
+          </div>
+          <div>
+            <div class="afs-label">Ask / Investigate</div>
+            <div class="afs-val" id="atlas-companion-ask"></div>
+          </div>
+          <div>
+            <div class="afs-label">Action to take</div>
+            <div class="afs-val" id="atlas-companion-action"></div>
+          </div>
+          <div>
+            <div class="afs-label">Customer script</div>
+            <div class="afs-val" id="atlas-companion-script"></div>
+          </div>
+          <div>
+            <div class="afs-label">Team · SLA · Status</div>
+            <div class="afs-val" id="atlas-companion-team-sla"></div>
+          </div>
+          <div>
             <div class="afs-label">Issue Type</div>
             <div class="afs-val" id="atlas-companion-issue"></div>
           </div>
@@ -3728,7 +3748,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797524196425";
+  var CURRENT_HUB_REVISION = "1797524272227";
 
 
   /* ==========================================================
@@ -10182,6 +10202,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
             '<div class="pip-prompt" id="atlas-pip-prompt"></div>' +
             '<div class="pip-opts" id="atlas-pip-opts"></div>' +
             '<div class="pip-out" id="atlas-pip-out">' +
+              '<div><div class="pip-label">Resolution</div><div class="pip-val" id="atlas-pip-headline"></div></div>' +
+              '<div><div class="pip-label">Ask / Investigate</div><div class="pip-val" id="atlas-pip-ask"></div></div>' +
+              '<div><div class="pip-label">Action to take</div><div class="pip-val" id="atlas-pip-action"></div></div>' +
+              '<div><div class="pip-label">Customer script</div><div class="pip-val" id="atlas-pip-script"></div></div>' +
+              '<div><div class="pip-label">Team · SLA · Status</div><div class="pip-val" id="atlas-pip-team-sla"></div></div>' +
               '<div><div class="pip-label">Issue Type</div><div class="pip-val" id="atlas-pip-issue"></div></div>' +
               '<div><div class="pip-label">Macro</div><div class="pip-val" id="atlas-pip-macro"></div></div>' +
               '<div><div class="pip-label">Case Comment</div><div class="pip-val" id="atlas-pip-comment"></div></div>' +
@@ -10218,16 +10243,23 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
     if (currentOutcomeNodeId && cmsData && cmsData.nodes && cmsData.nodes[currentOutcomeNodeId]) {
       var node = cmsData.nodes[currentOutcomeNodeId];
-      if (prompt) prompt.textContent = node.headline || 'Resolution';
+      var guide = companionOutcomeGuide(node);
+      if (prompt) prompt.textContent = guide.headline;
       opts.innerHTML = '';
       if (out) {
         out.classList.add('is-on');
-        var issue = doc.getElementById('atlas-pip-issue');
-        var mac = doc.getElementById('atlas-pip-macro');
-        var com = doc.getElementById('atlas-pip-comment');
-        if (issue) issue.textContent = node.issueType || '—';
-        if (mac) mac.textContent = pickCountryField(node, 'macro') || node.macro || '—';
-        if (com) com.textContent = pickCountryField(node, 'comment_template') || node.comment_template || '—';
+        var setPip = function(id, val) {
+          var el = doc.getElementById(id);
+          if (el) el.textContent = val || '—';
+        };
+        setPip('atlas-pip-headline', guide.headline);
+        setPip('atlas-pip-ask', guide.ask);
+        setPip('atlas-pip-action', guide.action);
+        setPip('atlas-pip-script', guide.script);
+        setPip('atlas-pip-team-sla', guide.teamSla);
+        setPip('atlas-pip-issue', guide.issue);
+        setPip('atlas-pip-macro', guide.macro);
+        setPip('atlas-pip-comment', guide.comment);
       }
       return;
     }
@@ -10240,7 +10272,9 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       opts.innerHTML = '';
       return;
     }
-    if (prompt) prompt.textContent = adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
+    if (prompt) {
+      prompt.textContent = 'Ask / check:\n' + adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
+    }
     opts.innerHTML = '';
     var stepOpts = pickCountryField(stepObj, 'options');
     if (!Array.isArray(stepOpts) || !stepOpts.length) stepOpts = stepObj.options || [];
@@ -10483,6 +10517,35 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     armAtlasCompanion();
   }
 
+  function companionOutcomeGuide(node) {
+    if (!node) {
+      return { headline: '—', ask: '—', action: '—', script: '—', teamSla: '—', issue: '—', macro: '—', comment: '—' };
+    }
+    function clean(raw) {
+      var t = adaptTextForCountry(raw == null ? '' : String(raw));
+      t = t.replace(/\s*Check the link below to know the SLA:\s*/gi, ' ');
+      t = t.replace(/https?:\/\/\S+/gi, '');
+      t = t.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      return t || '—';
+    }
+    var ask = clean(pickCountryField(node, 'agent_expl') || node.agent_expl || '');
+    var action = clean(pickCountryField(node, 'system_action') || node.system_action || '');
+    var script = clean(pickCountryField(node, 'cust_msg') || node.cust_msg || '');
+    var team = node.team || '—';
+    var sla = clean(node.sla || '');
+    var status = node.sf_status || '—';
+    return {
+      headline: clean(node.headline || 'Resolution'),
+      ask: ask,
+      action: action,
+      script: script === '—' ? '—' : '"' + script.replace(/^"|"$/g, '') + '"',
+      teamSla: team + ' · ' + sla + ' · ' + status,
+      issue: clean(node.issueType || ''),
+      macro: clean(pickCountryField(node, 'macro') || node.macro || ''),
+      comment: clean(pickCountryField(node, 'comment_template') || node.comment_template || '')
+    };
+  }
+
   function renderAtlasCompanionPanel() {
     if (!isAtlasCompanionMode && !document.getElementById('atlas-companion-options')) return;
     fillCompanionTopicSelect();
@@ -10498,16 +10561,23 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
     if (currentOutcomeNodeId && cmsData && cmsData.nodes && cmsData.nodes[currentOutcomeNodeId]) {
       var node = cmsData.nodes[currentOutcomeNodeId];
-      if (promptEl) promptEl.textContent = node.headline || 'Resolution';
+      var guide = companionOutcomeGuide(node);
+      if (promptEl) promptEl.textContent = guide.headline;
       optionsEl.innerHTML = '';
       if (outcomeEl) {
         outcomeEl.classList.add('is-visible');
-        var issueEl = document.getElementById('atlas-companion-issue');
-        var macroEl = document.getElementById('atlas-companion-macro');
-        var commentEl = document.getElementById('atlas-companion-comment');
-        if (issueEl) issueEl.textContent = node.issueType || '—';
-        if (macroEl) macroEl.textContent = pickCountryField(node, 'macro') || node.macro || '—';
-        if (commentEl) commentEl.textContent = pickCountryField(node, 'comment_template') || node.comment_template || '—';
+        var setVal = function(id, val) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = val || '—';
+        };
+        setVal('atlas-companion-headline', guide.headline);
+        setVal('atlas-companion-ask', guide.ask);
+        setVal('atlas-companion-action', guide.action);
+        setVal('atlas-companion-script', guide.script);
+        setVal('atlas-companion-team-sla', guide.teamSla);
+        setVal('atlas-companion-issue', guide.issue);
+        setVal('atlas-companion-macro', guide.macro);
+        setVal('atlas-companion-comment', guide.comment);
       }
       return;
     }
@@ -10522,7 +10592,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
     if (promptEl) {
-      promptEl.textContent = adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
+      promptEl.textContent = 'Ask / check:\n' + adaptTextForCountry(pickCountryField(stepObj, 'prompt') || stepObj.prompt || '');
     }
     optionsEl.innerHTML = '';
     if (stepObj.input && stepObj.input.kind === 'payment_reason_code') {
