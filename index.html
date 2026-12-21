@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797864460523">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797864604293">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1797864332944" crossorigin>
 </head>
 <body>
@@ -3600,10 +3600,11 @@ function initData() {
           localStorage.removeItem('tamara_live_hub_data');
         }
         // v64+: refresh topic meta/trees/policies from embedded base so renames (e.g. Normal Refund Cases) are not stuck on stale cache
-        var savedPatch = localStorage.getItem('tamara_live_hub_data_v67') || localStorage.getItem('tamara_live_hub_data_v65') || localStorage.getItem('tamara_live_hub_data_v64') || localStorage.getItem('tamara_live_hub_data_v63');
+        var savedPatch = localStorage.getItem('tamara_live_hub_data_v67');
         if (savedPatch) {
           var parsedPatch = JSON.parse(savedPatch);
-          if (parsedPatch && parsedPatch.topics && parsedPatch.tree) {
+          // Ignore empty/corrupt cache (was wiping the desk to "Loading question...")
+          if (parsedPatch && Array.isArray(parsedPatch.topics) && parsedPatch.topics.length && parsedPatch.tree) {
             var baseTopics = cmsData.topics || [];
             // Published taxonomy always wins — stale cache kept wrong Other > Placing / Dispute rows
             var baseOfficialIssueTypes = Array.isArray(cmsData.officialIssueTypes)
@@ -3886,7 +3887,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797864460523";
+  var CURRENT_HUB_REVISION = "1797864604293";
 
 
   /* ==========================================================
@@ -10126,7 +10127,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         var cachedMacros = localStorage.getItem('tamara_live_macros_v65');
         if (cachedCms) {
           var parsed = JSON.parse(cachedCms);
-          if (parsed && parsed.nodes && Object.keys(parsed.nodes).length) {
+          if (parsed && Array.isArray(parsed.topics) && parsed.topics.length && parsed.nodes && Object.keys(parsed.nodes).length) {
             cmsData = parsed;
             if (cachedMacros) {
               try { masterMacros = JSON.parse(cachedMacros) || []; } catch (e2) {}
