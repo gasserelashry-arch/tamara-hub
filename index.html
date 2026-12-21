@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1797529117676">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1797864089428">
   <link rel="preload" as="fetch" href="data/hub_cms.json?v=1796831040391" crossorigin>
 </head>
 <body>
@@ -3876,7 +3876,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1797529117676";
+  var CURRENT_HUB_REVISION = "1797864089428";
 
 
   /* ==========================================================
@@ -4662,7 +4662,9 @@ function initData() {
 
   function lookupClaimsTierBpSla(tier, bp) {
     if (!tier || !bp) return null;
-    var row = CLAIMS_SLA_BY_TIER_BP[tier];
+    // Prefer live hub matrix (cmsData) so SLA tab + workflow stay in sync after publish
+    var live = (cmsData && cmsData.claimsSlaByTierBp) ? cmsData.claimsSlaByTierBp : null;
+    var row = (live && live[tier]) ? live[tier] : (CLAIMS_SLA_BY_TIER_BP[tier] || null);
     if (!row) return null;
     return row[bp] || null;
   }
