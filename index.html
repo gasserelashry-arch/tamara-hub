@@ -2187,7 +2187,7 @@
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
   <meta id="hub-lazy-rev" name="hub-revision" content="1797864604293">
-  <link rel="preload" as="fetch" href="data/hub_cms.json?v=1797864332944" crossorigin>
+  <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/hub_cms.json" crossorigin>
 </head>
 <body>
 <!-- Option B Greek temple backdrop (dark theme) -->
@@ -10027,26 +10027,35 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     function loadLazyHubData() {
       var rev = hubDataRev();
       var tip = document.getElementById('gate-data-loading');
-      function fetchJson(urls) {
+      function isUsableCms(data) {
+        return !!(data && !data._lazy && Array.isArray(data.topics) && data.topics.length && data.nodes && Object.keys(data.nodes).length);
+      }
+      function isUsableMacros(data) {
+        return Array.isArray(data) && data.length > 0;
+      }
+      function fetchJson(urls, okFn) {
         var i = 0;
         function next() {
           if (i >= urls.length) return Promise.reject(new Error('all sources failed'));
           var url = urls[i++];
-          return fetch(url).then(function(r) {
+          return fetch(url, { cache: 'no-store' }).then(function(r) {
             if (!r.ok) throw new Error(String(r.status));
             return r.json();
+          }).then(function(data) {
+            if (okFn && !okFn(data)) throw new Error('empty-or-lazy');
+            return data;
           }).catch(function() { return next(); });
         }
         return next();
       }
       var cdnBase = 'https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/';
       var rawBase = 'https://raw.githubusercontent.com/gasserelashry-arch/tamara-hub/main/data/';
-      // Pages has no /api — skip it there so we do not wait on a 404 before loading JSON.
+      // Prefer CDN/raw first when Pages may still be serving a stale empty lazy stub.
       var apiP = isLocalHubHost()
         ? fetch('/api/hub-data').then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; })
         : Promise.resolve(null);
       return apiP.then(function(hub) {
-        if (hub && hub.cmsData && hub.cmsData.nodes && Object.keys(hub.cmsData.nodes).length) {
+        if (hub && isUsableCms(hub.cmsData)) {
           return {
             cmsData: hub.cmsData,
             masterMacros: hub.masterMacros || [],
@@ -10054,11 +10063,11 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
             articles: null
           };
         }
-        var q = '?v=' + encodeURIComponent(rev);
+        var q = '?v=' + encodeURIComponent(rev) + '&cb=' + Date.now();
         // Core desk only first (skip articles until idle) — faster gate unlock
         return Promise.all([
-          fetchJson(['data/hub_cms.json' + q, cdnBase + 'hub_cms.json' + q, rawBase + 'hub_cms.json' + q]),
-          fetchJson(['data/hub_macros.json' + q, cdnBase + 'hub_macros.json' + q, rawBase + 'hub_macros.json' + q])
+          fetchJson([cdnBase + 'hub_cms.json' + q, rawBase + 'hub_cms.json' + q, 'data/hub_cms.json' + q], isUsableCms),
+          fetchJson([cdnBase + 'hub_macros.json' + q, rawBase + 'hub_macros.json' + q, 'data/hub_macros.json' + q], isUsableMacros)
         ]).then(function(pack) {
           return { cmsData: pack[0], masterMacros: pack[1], articles: null, revision: rev };
         });
