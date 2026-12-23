@@ -10066,8 +10066,9 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         var q = '?v=' + encodeURIComponent(rev) + '&cb=' + Date.now();
         // Core desk only first (skip articles until idle) — faster gate unlock
         return Promise.all([
-          fetchJson([cdnBase + 'hub_cms.json' + q, rawBase + 'hub_cms.json' + q, 'data/hub_cms.json' + q], isUsableCms),
-          fetchJson([cdnBase + 'hub_macros.json' + q, rawBase + 'hub_macros.json' + q, 'data/hub_macros.json' + q], isUsableMacros)
+          // Prefer raw GitHub first — jsDelivr @main can lag behind the latest publish
+          fetchJson([rawBase + 'hub_cms.json' + q, cdnBase + 'hub_cms.json' + q, 'data/hub_cms.json' + q], isUsableCms),
+          fetchJson([rawBase + 'hub_macros.json' + q, cdnBase + 'hub_macros.json' + q, 'data/hub_macros.json' + q], isUsableMacros)
         ]).then(function(pack) {
           return { cmsData: pack[0], masterMacros: pack[1], articles: null, revision: rev };
         });
