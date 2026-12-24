@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1798119943349">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1798120279781">
   <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/hub_cms.json" crossorigin>
 </head>
 <body>
@@ -3609,7 +3609,7 @@ function initData() {
           localStorage.removeItem('tamara_live_hub_data');
         }
         // v64+: refresh topic meta/trees/policies from embedded base so renames (e.g. Normal Refund Cases) are not stuck on stale cache
-        var savedPatch = localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
+        var savedPatch = localStorage.getItem('tamara_live_hub_data_v69') || localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
         if (savedPatch) {
           var parsedPatch = JSON.parse(savedPatch);
           // Ignore empty/corrupt cache (was wiping the desk to "Loading question...")
@@ -3695,7 +3695,7 @@ function initData() {
             }
             cmsData = parsedPatch;
             try {
-              localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData));
+              localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData));
               localStorage.removeItem('tamara_live_hub_data_v67');
               localStorage.removeItem('tamara_live_hub_data_v66');
               localStorage.removeItem('tamara_live_hub_data_v65');
@@ -3897,7 +3897,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1798119943349";
+  var CURRENT_HUB_REVISION = "1798120279781";
 
 
   /* ==========================================================
@@ -3970,7 +3970,7 @@ function initData() {
         if (applySinglePatchRecord(item)) appliedCount++;
       });
       if (appliedCount > 0) {
-        try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
         try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
         pushLiveUpdateToServer('Applied ' + appliedCount + ' AI Patch(es)');
         populateAgentDropdowns();
@@ -4019,7 +4019,7 @@ function initData() {
           }
         }
         if (newlyApplied > 0) {
-          try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+          try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
           try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
           pushLiveUpdateToServer('Remote Cloud Sync (' + newlyApplied + ' patches)');
           populateAgentDropdowns();
@@ -4065,7 +4065,7 @@ function initData() {
         cmsData.slaSources.lastRemoteCsvRows = Math.max(0, lines.length - 1);
         cmsData.slaSources.lastRemoteSyncAt = new Date().toISOString();
         cmsData.slaSources.lastRemoteCsvPreview = lines.slice(0, 6).join('\n');
-        try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
         if (statusEl) {
           statusEl.innerHTML = '✅ Linked sheet reachable (' + cmsData.slaSources.lastRemoteCsvRows + ' data rows). Due Date doc stays linked for reference. For full verified re-apply (5× topic checks), run <strong>Sync_SLA_From_Downloads.bat</strong> after updating the local files.';
         }
@@ -4241,7 +4241,7 @@ function initData() {
                   .then(function(data) {
                     if (data && data.cmsData) {
                       cmsData = data.cmsData;
-                      try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+                      try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
                       initOfficialIssueTypes();
                       refreshOfficialIssueTypeDropdowns();
                     }
@@ -4488,7 +4488,7 @@ function initData() {
       localStorage.removeItem('tamara_live_hub_data_v65');
       localStorage.removeItem('tamara_live_hub_data_v64');
       localStorage.removeItem('tamara_live_hub_data_v67');
-      localStorage.removeItem('tamara_live_hub_data_v68');
+      localStorage.removeItem('tamara_live_hub_data_v69');
       localStorage.removeItem('tamara_live_macros_v63');
       localStorage.removeItem('tamara_live_macros_v65');
     } catch (e) {}
@@ -4497,7 +4497,7 @@ function initData() {
     try {
       if (dbElem && dbElem.textContent) cmsData = JSON.parse(dbElem.textContent);
       if (mElem && mElem.textContent) masterMacros = JSON.parse(mElem.textContent);
-      try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e2) {}
+      try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e2) {}
       try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e3) {}
     } catch (e) {}
     if (typeof initOfficialIssueTypes === 'function') initOfficialIssueTypes();
@@ -5456,6 +5456,16 @@ function initData() {
     return { ok: true, code: key, entry: entry, statusMismatch: !!statusMismatch };
   }
 
+  function paymentReasonCodeEndConfirm() {
+    return {
+      prompt: 'Was the payment response code explained clearly (customer has no further question on this code)?',
+      options: [
+        { text: 'YES → wrap & close', next: 'HUB_CALL_WRAP_OK' },
+        { text: 'NO → look up another code / restart', next: 'step1' }
+      ]
+    };
+  }
+
   function presentPaymentReasonCodeOutcome(lookup, typedCode, expectedStatus) {
     if (!lookup || !lookup.ok) {
       var unknown = (cmsData && cmsData.nodes && cmsData.nodes.PAY_REASON_CODE_UNKNOWN)
@@ -5476,7 +5486,8 @@ function initData() {
         '\n\n' + (unknown.agent_expl || '');
       unknown.comment_template = 'Resolution: Payment Transaction Reason Code — UNKNOWN\nCode: ' +
         (typedCode || '-') + '\nStatus filter: ' + (expectedStatus || 'any');
-      presentFinalOutcome(unknown);
+      if (!unknown.end_confirm) unknown.end_confirm = paymentReasonCodeEndConfirm();
+      presentFinalOutcome(unknown, 'PAY_REASON_CODE_UNKNOWN');
       return;
     }
     var node = Object.assign({}, lookup.entry);
@@ -5485,7 +5496,8 @@ function initData() {
         '" but code ' + lookup.code + ' belongs to "' + (lookup.entry.status || 'unknown') +
         '". Showing the code library result anyway.\n\n' + (node.agent_expl || '');
     }
-    presentFinalOutcome(node);
+    if (!node.end_confirm) node.end_confirm = paymentReasonCodeEndConfirm();
+    presentFinalOutcome(node, lookup.code || 'PAY_REASON_CODE');
   }
 
   function renderPaymentReasonCodeInput(stepObj, stepNum, optionsBox) {
@@ -5608,6 +5620,34 @@ function initData() {
       presentFinalOutcome(cmsData.nodes[stepKey], stepKey);
       return;
     }
+
+    // Skip forced single-option clicks: land on YES/NO confirm (or next real choice)
+    var _guard = 0;
+    while (_guard++ < 12) {
+      var _st = cmsData.tree[activeTopic] && cmsData.tree[activeTopic][stepKey];
+      if (!_st || (_st.input && _st.input.kind)) break;
+      var _opts = pickCountryField(_st, 'options');
+      if (!Array.isArray(_opts) || !_opts.length) _opts = _st.options || [];
+      var _visible = [];
+      (_opts || []).forEach(function(opt) {
+        var __lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+        if (!String(__lbl || '').trim()) return;
+        var __raw = String(pickCountryField(opt, 'text') || opt.text || '');
+        var __uae = String(currentCountry || 'KSA').toUpperCase() === 'UAE';
+        if (__uae && (/\[KSA-ONLY\]|\bKSA-only\b/i.test(__raw) || (/tawakkalna|absher/i.test(__raw) && !/not\s+required/i.test(__raw)))) return;
+        if (!__uae && /\[UAE-ONLY\]|\bUAE-only\b/i.test(__raw)) return;
+        _visible.push(opt);
+      });
+      if (_visible.length !== 1) break;
+      var _only = _visible[0];
+      var _nxt = resolveWorkflowNext(_only.next);
+      if (!_nxt || (cmsData.nodes && cmsData.nodes[_nxt])) break; // stop before leaf — end_confirm handles that
+      var _lbl = adaptTextForCountry(pickCountryField(_only, 'text') || _only.text || '');
+      if (_lbl && Array.isArray(currentStepPath)) currentStepPath.push(_lbl);
+      stepKey = _nxt;
+      stepNum = (typeof stepNum === 'number' ? stepNum : 1) + 1;
+    }
+
     currentWorkflowStepKey = stepKey;
     currentWorkflowStepNum = stepNum;
     currentOutcomeNodeId = null;
@@ -6166,7 +6206,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function persistOfficialIssueTypes(reasonLabel) {
     if (!cmsData) cmsData = {};
     cmsData.officialIssueTypes = officialIssueTypes.slice();
-    try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
     refreshOfficialIssueTypeDropdowns();
     pushLiveUpdateToServer(reasonLabel || 'Official Issue Type Taxonomy Update');
   }
@@ -6542,7 +6582,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function persistSlaManager(reasonLabel) {
     if (!cmsData) return;
-    try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
     populateSlaCatalogSelect();
     populateSlaMgrNodeLinkSelect();
     if (typeof populateTransfersSlaDropdowns === 'function') {
@@ -8849,7 +8889,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     try {
-      localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData));
+      localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData));
     } catch(e) {
       console.warn("Storage save warning:", e);
     }
@@ -9629,7 +9669,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         }
       });
     });
-    try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
     return cleared;
   }
 
@@ -10211,7 +10251,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         try { initDecisionStepChain(); } catch (e) {}
         try { populateAgentDropdowns(); } catch (e) {}
         try {
-          localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData));
+          localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData));
           localStorage.removeItem('tamara_live_hub_data_v67');
           localStorage.removeItem('tamara_live_hub_data_v66');
           localStorage.removeItem('tamara_live_hub_data_v65');
@@ -10237,7 +10277,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       var tip = document.getElementById('gate-data-loading');
       // Instant paint from last visit cache while network refresh runs.
       try {
-        var cachedCms = localStorage.getItem('tamara_live_hub_data_v68');
+        var cachedCms = localStorage.getItem('tamara_live_hub_data_v69');
         var cachedMacros = localStorage.getItem('tamara_live_macros_v65');
         if (cachedCms) {
           var parsed = JSON.parse(cachedCms);
@@ -10927,6 +10967,32 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         setVal('atlas-companion-macro', guide.macro);
         setVal('atlas-companion-comment', guide.comment);
       }
+      // Show topic-specific YES/NO end confirms as press tabs (same as main desk)
+      var endConfirm = node.end_confirm || null;
+      var followOpts = (endConfirm && Array.isArray(endConfirm.options) && endConfirm.options.length)
+        ? endConfirm.options
+        : ((Array.isArray(node.options) && node.options.length) ? node.options : null);
+      if (followOpts && followOpts.length) {
+        var confPrompt = document.createElement('div');
+        confPrompt.style.cssText = 'font-size:12px;font-weight:800;color:var(--gold-metallic);margin:8px 0 6px;white-space:pre-line;';
+        confPrompt.textContent = adaptTextForCountry(
+          (endConfirm && endConfirm.prompt) || node.end_confirm_prompt || 'End confirm — choose:'
+        );
+        optionsEl.appendChild(confPrompt);
+        var stepNumForEnd = (typeof currentWorkflowStepNum === 'number' ? currentWorkflowStepNum : 1) + 1;
+        followOpts.forEach(function(opt) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-card';
+          var lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+          if (!String(lbl || '').trim()) return;
+          btn.innerText = lbl;
+          btn.onclick = function() {
+            advanceWorkflowFromOption(opt, stepNumForEnd);
+            try { renderAtlasCompanionPanel(); } catch (eC) {}
+          };
+          optionsEl.appendChild(btn);
+        });
+      }
       return;
     }
 
@@ -11237,7 +11303,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
     setLocalhostPushStatus('Saving to localhost…', null);
-    try { localStorage.setItem('tamara_live_hub_data_v68', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v69', JSON.stringify(cmsData)); } catch (e) {}
     try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
     pushLiveUpdateToServer('Save to localhost (UI button)').then(function(sync) {
       if (sync && sync.ok) {
