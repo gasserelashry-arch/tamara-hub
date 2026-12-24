@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1798117894481">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1798117950839">
   <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/hub_cms.json" crossorigin>
 </head>
 <body>
@@ -2479,6 +2479,15 @@
   </div>
   <div id="out-macro-full-preview" style="background:rgba(0,0,0,0.35); border:1px solid var(--border-soft); border-radius:6px; padding:8px 10px; font-size:11.5px; line-height:1.55; white-space:pre-wrap; max-height:145px; overflow-y:auto; color:var(--text-bright);"></div>
 </div><div class="salesforce-meta-grid"><div class="meta-box"><span>Interaction Type (Agent Call Flow)</span><select id="out-interaction-type" class="sidebar-search" style="margin:2px 0 0 0; width:100%; font-size:12px; font-weight:800; padding:5px 8px;" onchange="onWorkflowInteractionChanged(this.value)"><option value="Inquiry">Inquiry</option><option value="Request">Request</option><option value="Complain">Complain</option><option value="Outbound">Outbound</option><option value="Dispute">Dispute</option><option value="Feedback">Feedback</option></select></div><div class="meta-box"><span>Category</span><strong id="out-issue-category">Other</strong></div><div class="meta-box"><span>Sub-Category</span><strong id="out-issue-subcategory">N/A</strong></div><div class="meta-box"><span>Issue Type</span><strong id="out-issue-type-leaf">About Tamara (General)</strong></div><div class="meta-box"><span>Closure Reason</span><select id="out-closure-reason" class="sidebar-search" style="margin:2px 0 0 0; width:100%; font-size:11.5px; font-weight:700; padding:5px 8px;"><option value="2-Resolved" selected>2-Resolved</option><option value="1-Merged">1-Merged</option><option value="3-Unresolved - Disconnected">3-Unresolved - Disconnected</option><option value="4-Unresolved - No Response from Customer">4-Unresolved - No Response from Customer</option><option value="5-Unresolved - No Response from Partner">5-Unresolved - No Response from Partner</option><option value="6-Unresolved - Call abandoned">6-Unresolved - Call abandoned</option></select></div></div><div class="meta-box" style="margin-bottom:8px;"><span>Full Classification Path (Category &gt; Sub-Category &gt; Issue Type)</span><strong id="out-full-path">Other &gt; N/A &gt; About Tamara (General)</strong></div><button class="btn-copy" id="btn-copy-issue" style="background:var(--accent-green); color:#fff; border-color:#047857; margin-top:4px;" onclick="copyIssueType()">Copy Full Issue Type Path</button></div></div>
+          <div id="out-end-confirm-wrap" style="display:none; margin-top:12px;">
+            <div class="section-card">
+              <div class="section-header amber">End confirm (press a tab)</div>
+              <div class="section-body">
+                <div class="step-question-text" id="out-end-confirm-prompt" style="white-space:pre-line; margin-bottom:8px;"></div>
+                <div class="scenario-options" id="out-end-confirm-options"></div>
+              </div>
+            </div>
+          </div>
           <button class="btn-copy" style="width:auto; padding:10px 18px;" onclick="resetWorkflowTopic()">🔄 Handle Another Case Under This Topic</button>
         </div>
       </section>
@@ -3887,7 +3896,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1798117894481";
+  var CURRENT_HUB_REVISION = "1798117950839";
 
 
   /* ==========================================================
@@ -5563,6 +5572,10 @@ function initData() {
     if (cmsData.nodes[nxt]) {
       presentFinalOutcome(cmsData.nodes[nxt], nxt);
     } else {
+      var stepBox = document.getElementById('step-container');
+      var outcomeBox = document.getElementById('outcome-container');
+      if (outcomeBox) outcomeBox.style.display = 'none';
+      if (stepBox) stepBox.style.display = 'block';
       renderWorkflowStep(nxt, stepNum + 1);
     }
   }
@@ -5726,6 +5739,42 @@ function initData() {
     if (leafEl) leafEl.innerText = resolvedLeaf;
     if (pathEl) pathEl.innerText = resolvedFull;
     if (closureEl) closureEl.value = '2-Resolved';
+
+    // Topic-specific end confirms on the resolution page (press tabs)
+    var endWrap = document.getElementById('out-end-confirm-wrap');
+    var endPrompt = document.getElementById('out-end-confirm-prompt');
+    var endOpts = document.getElementById('out-end-confirm-options');
+    var endConfirm = node && (node.end_confirm || null);
+    var followOpts = (endConfirm && Array.isArray(endConfirm.options) && endConfirm.options.length)
+      ? endConfirm.options
+      : ((node && Array.isArray(node.options) && node.options.length) ? node.options : null);
+    if (endWrap && endOpts) {
+      endOpts.innerHTML = '';
+      if (followOpts && followOpts.length) {
+        endWrap.style.display = 'block';
+        if (endPrompt) {
+          endPrompt.innerText = adaptTextForCountry(
+            (endConfirm && endConfirm.prompt) || node.end_confirm_prompt || 'End confirm — choose the matching tab:'
+          );
+        }
+        var stepNumForEnd = (typeof currentWorkflowStepNum === 'number' ? currentWorkflowStepNum : 1) + 1;
+        followOpts.forEach(function(opt) {
+          var btn = document.createElement('button');
+          btn.className = 'opt-card';
+          var lbl = adaptTextForCountry(pickCountryField(opt, 'text') || opt.text || '');
+          if (!String(lbl || '').trim()) return;
+          btn.innerText = lbl;
+          btn.onclick = function() {
+            advanceWorkflowFromOption(opt, stepNumForEnd);
+          };
+          endOpts.appendChild(btn);
+        });
+      } else {
+        endWrap.style.display = 'none';
+        if (endPrompt) endPrompt.innerText = '';
+      }
+    }
+
     if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
