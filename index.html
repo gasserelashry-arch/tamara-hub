@@ -2373,28 +2373,28 @@
             <div id="hub-revision-badge" style="display:none;"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-            <button type="button" id="atlas-companion-launch" class="needs-download" title="Download &amp; install Atlas Companion (required once), then Float for other tools" onclick="window.onAtlasCompanionCta()">
+            <button type="button" id="atlas-companion-launch" class="needs-download" title="Download zip → Unzip folder → Load unpacked (required once), then Float works" onclick="window.onAtlasCompanionCta()">
               <span class="atlas-cta-glyph" id="atlas-companion-cta-glyph" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
               </span>
               <img class="atlas-cta-circle" id="atlas-companion-cta-circle" src="assets/atlas-companion-circle.jpg" alt="" style="display:none;">
-              <span id="atlas-companion-launch-label">Download Companion</span>
+              <span id="atlas-companion-launch-label">Download &amp; Unzip</span>
             </button>
             <button class="btn-copy" style="background:#000; color:#fff;" onclick="relockGate()">🔒 Reset Gate</button>
           </div>
         </div>
         <div id="atlas-ext-install-panel" style="display:none; margin-bottom:14px; padding:12px 14px; border-radius:12px; border:2px solid var(--gold-metallic); background:rgba(212,175,55,0.12);">
-          <div style="font-size:12px; font-weight:800; color:var(--gold-metallic); margin-bottom:6px;">Mandatory once — install Atlas Companion to unlock Float</div>
+          <div style="font-size:12px; font-weight:800; color:var(--gold-metallic); margin-bottom:6px;">Mandatory once — download, unzip, then install to unlock Float</div>
           <ol style="margin:0 0 10px 18px; padding:0; font-size:12px; font-weight:700; line-height:1.55; color:var(--text-bright);">
-            <li>Click <strong>Download Companion</strong> (zip saves to your Downloads)</li>
-            <li>Unzip the folder <code>atlas-companion-extension</code></li>
+            <li>Click <strong>Download &amp; Unzip</strong> — the zip saves to Downloads</li>
+            <li><strong>Unzip it</strong> (right‑click → Extract All) until you see the folder <code>atlas-companion-extension</code> — do <em>not</em> Load unpacked on the .zip file</li>
             <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>)</li>
-            <li>Turn <strong>Developer mode</strong> ON → <strong>Load unpacked</strong> → select the unzipped folder</li>
-            <li>Return here → hard refresh (Ctrl+F5) → button becomes <strong>Float for other tools</strong></li>
+            <li>Turn <strong>Developer mode</strong> ON → <strong>Load unpacked</strong> → select the <strong>unzipped folder</strong></li>
+            <li>Return here → Ctrl+F5 → button becomes <strong>Float for other tools</strong></li>
           </ol>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.downloadAtlasCompanionExtension()">Download zip again</button>
-            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.refreshAtlasCompanionCta()">I installed it — check</button>
+            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.refreshAtlasCompanionCta()">I unzipped &amp; installed — check</button>
             <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="document.getElementById('atlas-ext-install-panel').style.display='none'">Dismiss</button>
           </div>
           <div id="atlas-ext-folder-path" style="display:none;">atlas-companion-extension</div>
@@ -10535,7 +10535,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     a.remove();
     showAtlasExtInstallPanel();
     if (typeof showAtlasToast === 'function') {
-      showAtlasToast('Download started — unzip, then Load unpacked in chrome://extensions');
+      showAtlasToast('Downloaded — now UNZIP the folder, then Load unpacked (not the .zip)');
     }
     startAtlasExtInstallWatch();
     refreshAtlasCompanionCta();
@@ -10577,13 +10577,13 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     if (glyph) glyph.style.display = hasExt ? 'none' : 'inline-flex';
     if (circle) circle.style.display = hasExt ? 'inline-block' : 'none';
     if (label) {
-      if (!hasExt) label.textContent = 'Download Companion';
+      if (!hasExt) label.textContent = 'Download & Unzip';
       else if (armed) label.textContent = 'Circle ON — click to close';
       else label.textContent = 'Float for other tools';
     }
     btn.title = hasExt
       ? 'Float the Atlas circle over Contact Center / Salesforce'
-      : 'Mandatory once — download & install the Companion extension to unlock Float';
+      : 'Mandatory once — download zip, UNZIP the folder, then Load unpacked to unlock Float';
   }
 
   function onAtlasCompanionCta() {
