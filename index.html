@@ -1291,23 +1291,84 @@
       border: 1.5px solid #c4a574;
     }
 
-    /* Atlas Companion — website only; circle floats while on other tools */
+    /* Atlas Companion CTA — Download (mandatory) or Float; lightning vein bg */
     #atlas-companion-launch {
       display: none;
+      position: relative;
       align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      font-size: 10.5px;
+      justify-content: center;
+      gap: 8px;
+      min-width: 168px;
+      padding: 10px 16px;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.02em;
       border-radius: 999px;
       border: 1.5px solid var(--gold-metallic);
-      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(0,0,0,0.35));
-      color: var(--text-bright);
+      color: #fff8e7;
       cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.55);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.08);
+      background-color: #1a1220;
+      background-image: url('assets/gate-card-vein-dark-fast.jpg');
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
+    html[data-theme="light"] #atlas-companion-launch {
+      color: #2a1a08;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+      border-color: #b8892a;
+      background-color: #e8dcc8;
+      background-image: url('assets/gate-card-vein-light-fast.jpg');
+      box-shadow: 0 4px 14px rgba(90,60,20,0.18), inset 0 0 0 1px rgba(255,255,255,0.35);
+    }
+    #atlas-companion-launch::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.42), rgba(0,0,0,0.18) 45%, rgba(212,175,55,0.12));
+      pointer-events: none;
+    }
+    html[data-theme="light"] #atlas-companion-launch::before {
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,248,230,0.12) 50%, rgba(180,120,40,0.1));
+    }
+    #atlas-companion-launch > * { position: relative; z-index: 1; }
     #atlas-companion-launch.is-enabled { display: inline-flex; }
-    #atlas-companion-launch img {
+    #atlas-companion-launch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(212,175,55,0.28), inset 0 0 0 1px rgba(255,255,255,0.12);
+    }
+    #atlas-companion-launch.needs-download {
+      border-color: #f0c14b;
+      animation: atlas-dl-pulse 2.2s ease-in-out infinite;
+    }
+    #atlas-companion-launch.is-armed {
+      border-color: #34d399;
+    }
+    @keyframes atlas-dl-pulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(0,0,0,0.28), 0 0 0 0 rgba(240,193,75,0.35); }
+      50% { box-shadow: 0 6px 18px rgba(212,175,55,0.35), 0 0 0 4px rgba(240,193,75,0.12); }
+    }
+    #atlas-companion-launch .atlas-cta-glyph {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #atlas-companion-launch .atlas-cta-glyph svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    #atlas-companion-launch img.atlas-cta-circle {
       width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+      border: 1px solid rgba(245,208,97,0.55);
     }
     #atlas-float-shell {
       display: none;
@@ -2312,26 +2373,31 @@
             <div id="hub-revision-badge" style="display:none;"></div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-            <button type="button" id="atlas-companion-launch" title="Requires Atlas Companion extension — shows ONLY the circle (no square window)" onclick="window.armAtlasCompanion()">
-              <img src="assets/atlas-companion-circle.jpg" alt="">
-              <span id="atlas-companion-launch-label">Float for other tools</span>
+            <button type="button" id="atlas-companion-launch" class="needs-download" title="Download &amp; install Atlas Companion (required once), then Float for other tools" onclick="window.onAtlasCompanionCta()">
+              <span class="atlas-cta-glyph" id="atlas-companion-cta-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>
+              </span>
+              <img class="atlas-cta-circle" id="atlas-companion-cta-circle" src="assets/atlas-companion-circle.jpg" alt="" style="display:none;">
+              <span id="atlas-companion-launch-label">Download Companion</span>
             </button>
             <button class="btn-copy" style="background:#000; color:#fff;" onclick="relockGate()">🔒 Reset Gate</button>
           </div>
         </div>
         <div id="atlas-ext-install-panel" style="display:none; margin-bottom:14px; padding:12px 14px; border-radius:12px; border:2px solid var(--gold-metallic); background:rgba(212,175,55,0.12);">
-          <div style="font-size:12px; font-weight:800; color:var(--gold-metallic); margin-bottom:6px;">Install Atlas Companion extension (once) — required for the circle</div>
+          <div style="font-size:12px; font-weight:800; color:var(--gold-metallic); margin-bottom:6px;">Mandatory once — install Atlas Companion to unlock Float</div>
           <ol style="margin:0 0 10px 18px; padding:0; font-size:12px; font-weight:700; line-height:1.55; color:var(--text-bright);">
-            <li>Open a new tab: <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>)</li>
-            <li>Turn <strong>Developer mode</strong> ON (top right)</li>
-            <li>Click <strong>Load unpacked</strong></li>
-            <li>Select folder: <code id="atlas-ext-folder-path">atlas-companion-extension</code></li>
-            <li>Come back here → hard refresh (Ctrl+F5) → click <strong>Float for other tools</strong> again</li>
+            <li>Click <strong>Download Companion</strong> (zip saves to your Downloads)</li>
+            <li>Unzip the folder <code>atlas-companion-extension</code></li>
+            <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>)</li>
+            <li>Turn <strong>Developer mode</strong> ON → <strong>Load unpacked</strong> → select the unzipped folder</li>
+            <li>Return here → hard refresh (Ctrl+F5) → button becomes <strong>Float for other tools</strong></li>
           </ol>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.copyAtlasExtFolderPath()">Copy folder path</button>
+            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.downloadAtlasCompanionExtension()">Download zip again</button>
+            <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="window.refreshAtlasCompanionCta()">I installed it — check</button>
             <button type="button" class="btn-copy" style="padding:7px 10px; font-size:11px;" onclick="document.getElementById('atlas-ext-install-panel').style.display='none'">Dismiss</button>
           </div>
+          <div id="atlas-ext-folder-path" style="display:none;">atlas-companion-extension</div>
         </div>
         <div class="policy-panel" id="topic-policy-banner" style="display:none; margin-bottom:16px;">
           <button type="button" class="before-escalating-toggle policy-toggle" id="policy-toggle" onclick="window.togglePolicyPanel()" aria-expanded="false">
@@ -3614,7 +3680,7 @@ function initData() {
           localStorage.removeItem('tamara_live_hub_data');
         }
         // v64+: refresh topic meta/trees/policies from embedded base so renames (e.g. Normal Refund Cases) are not stuck on stale cache
-        var savedPatch = localStorage.getItem('tamara_live_hub_data_v72') || localStorage.getItem('tamara_live_hub_data_v69') || localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
+        var savedPatch = localStorage.getItem('tamara_live_hub_data_v73') || localStorage.getItem('tamara_live_hub_data_v69') || localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
         if (savedPatch) {
           var parsedPatch = JSON.parse(savedPatch);
           // Ignore empty/corrupt cache (was wiping the desk to "Loading question...")
@@ -3700,7 +3766,7 @@ function initData() {
             }
             cmsData = parsedPatch;
             try {
-              localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
+              localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData));
               localStorage.removeItem('tamara_live_hub_data_v67');
               localStorage.removeItem('tamara_live_hub_data_v66');
               localStorage.removeItem('tamara_live_hub_data_v65');
@@ -3733,6 +3799,7 @@ function initData() {
       darkBtn.classList.toggle('active', t === 'dark');
       lightBtn.classList.toggle('active', t === 'light');
     }
+    if (typeof refreshAtlasCompanionCta === 'function') refreshAtlasCompanionCta();
     applyStageAtmosphere(t);
     var gateTitle = document.getElementById('gate-main-title');
     if (gateTitle) {
@@ -3975,7 +4042,7 @@ function initData() {
         if (applySinglePatchRecord(item)) appliedCount++;
       });
       if (appliedCount > 0) {
-        try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
         try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
         pushLiveUpdateToServer('Applied ' + appliedCount + ' AI Patch(es)');
         populateAgentDropdowns();
@@ -4024,7 +4091,7 @@ function initData() {
           }
         }
         if (newlyApplied > 0) {
-          try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+          try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
           try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
           pushLiveUpdateToServer('Remote Cloud Sync (' + newlyApplied + ' patches)');
           populateAgentDropdowns();
@@ -4070,7 +4137,7 @@ function initData() {
         cmsData.slaSources.lastRemoteCsvRows = Math.max(0, lines.length - 1);
         cmsData.slaSources.lastRemoteSyncAt = new Date().toISOString();
         cmsData.slaSources.lastRemoteCsvPreview = lines.slice(0, 6).join('\n');
-        try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
         if (statusEl) {
           statusEl.innerHTML = '✅ Linked sheet reachable (' + cmsData.slaSources.lastRemoteCsvRows + ' data rows). Due Date doc stays linked for reference. For full verified re-apply (5× topic checks), run <strong>Sync_SLA_From_Downloads.bat</strong> after updating the local files.';
         }
@@ -4246,7 +4313,7 @@ function initData() {
                   .then(function(data) {
                     if (data && data.cmsData) {
                       cmsData = data.cmsData;
-                      try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+                      try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
                       initOfficialIssueTypes();
                       refreshOfficialIssueTypeDropdowns();
                     }
@@ -4460,7 +4527,10 @@ function initData() {
       if (!opts.skipCompanionSync && typeof syncCompanionState === 'function') syncCompanionState();
       try {
         var launchBtn = document.getElementById('atlas-companion-launch');
-        if (launchBtn && isAtlasCompanionEnabled && !isAtlasCompanionMode) launchBtn.classList.add('is-enabled');
+        if (launchBtn && isAtlasCompanionEnabled && !isAtlasCompanionMode) {
+          launchBtn.classList.add('is-enabled');
+          if (typeof refreshAtlasCompanionCta === 'function') refreshAtlasCompanionCta();
+        }
       } catch (eLaunch) {}
     } catch(err) {
       console.error("Unlock error:", err);
@@ -4493,7 +4563,7 @@ function initData() {
       localStorage.removeItem('tamara_live_hub_data_v65');
       localStorage.removeItem('tamara_live_hub_data_v64');
       localStorage.removeItem('tamara_live_hub_data_v67');
-      localStorage.removeItem('tamara_live_hub_data_v72');
+      localStorage.removeItem('tamara_live_hub_data_v73');
       localStorage.removeItem('tamara_live_macros_v63');
       localStorage.removeItem('tamara_live_macros_v65');
     } catch (e) {}
@@ -4502,7 +4572,7 @@ function initData() {
     try {
       if (dbElem && dbElem.textContent) cmsData = JSON.parse(dbElem.textContent);
       if (mElem && mElem.textContent) masterMacros = JSON.parse(mElem.textContent);
-      try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e2) {}
+      try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e2) {}
       try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e3) {}
     } catch (e) {}
     if (typeof initOfficialIssueTypes === 'function') initOfficialIssueTypes();
@@ -6329,7 +6399,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function persistOfficialIssueTypes(reasonLabel) {
     if (!cmsData) cmsData = {};
     cmsData.officialIssueTypes = officialIssueTypes.slice();
-    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
     refreshOfficialIssueTypeDropdowns();
     pushLiveUpdateToServer(reasonLabel || 'Official Issue Type Taxonomy Update');
   }
@@ -6705,7 +6775,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function persistSlaManager(reasonLabel) {
     if (!cmsData) return;
-    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
     populateSlaCatalogSelect();
     populateSlaMgrNodeLinkSelect();
     if (typeof populateTransfersSlaDropdowns === 'function') {
@@ -9012,7 +9082,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     try {
-      localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
+      localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData));
     } catch(e) {
       console.warn("Storage save warning:", e);
     }
@@ -9792,7 +9862,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         }
       });
     });
-    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
     return cleared;
   }
 
@@ -10374,7 +10444,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         try { initDecisionStepChain(); } catch (e) {}
         try { populateAgentDropdowns(); } catch (e) {}
         try {
-          localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
+          localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData));
           localStorage.removeItem('tamara_live_hub_data_v67');
           localStorage.removeItem('tamara_live_hub_data_v66');
           localStorage.removeItem('tamara_live_hub_data_v65');
@@ -10400,7 +10470,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       var tip = document.getElementById('gate-data-loading');
       // Instant paint from last visit cache while network refresh runs.
       try {
-        var cachedCms = localStorage.getItem('tamara_live_hub_data_v72');
+        var cachedCms = localStorage.getItem('tamara_live_hub_data_v73');
         var cachedMacros = localStorage.getItem('tamara_live_macros_v65');
         if (cachedCms) {
           var parsed = JSON.parse(cachedCms);
@@ -10449,12 +10519,83 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       if (on) localStorage.setItem(COMPANION_ARMED_KEY, '1');
       else localStorage.removeItem(COMPANION_ARMED_KEY);
     } catch (e) {}
+    if (typeof refreshAtlasCompanionCta === 'function') refreshAtlasCompanionCta();
+  }
+
+  var _atlasExtWatchTimer = null;
+
+  function downloadAtlasCompanionExtension() {
+    try { localStorage.setItem('atlas_ext_download_started_v1', '1'); } catch (e0) {}
+    var a = document.createElement('a');
+    a.href = 'assets/atlas-companion-extension.zip';
+    a.download = 'atlas-companion-extension.zip';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showAtlasExtInstallPanel();
+    if (typeof showAtlasToast === 'function') {
+      showAtlasToast('Download started — unzip, then Load unpacked in chrome://extensions');
+    }
+    startAtlasExtInstallWatch();
+    refreshAtlasCompanionCta();
+  }
+
+  function startAtlasExtInstallWatch() {
+    if (_atlasExtWatchTimer) clearInterval(_atlasExtWatchTimer);
+    var tries = 0;
+    _atlasExtWatchTimer = setInterval(function() {
+      tries += 1;
+      refreshAtlasCompanionCta();
+      if (isAtlasExtensionPresent()) {
+        clearInterval(_atlasExtWatchTimer);
+        _atlasExtWatchTimer = null;
+        var panel = document.getElementById('atlas-ext-install-panel');
+        if (panel) panel.style.display = 'none';
+        if (typeof showAtlasToast === 'function') {
+          showAtlasToast('Companion installed — Float for other tools is unlocked');
+        }
+      } else if (tries > 90) {
+        clearInterval(_atlasExtWatchTimer);
+        _atlasExtWatchTimer = null;
+      }
+    }, 2000);
+  }
+
+  function refreshAtlasCompanionCta() {
     var btn = document.getElementById('atlas-companion-launch');
     var label = document.getElementById('atlas-companion-launch-label');
-    if (btn && isAtlasCompanionEnabled && !isAtlasCompanionMode) {
-      btn.classList.add('is-enabled');
-      if (label) label.textContent = on ? 'Circle ON — click to close' : 'Float for other tools';
+    var glyph = document.getElementById('atlas-companion-cta-glyph');
+    var circle = document.getElementById('atlas-companion-cta-circle');
+    if (!btn || !isAtlasCompanionEnabled || isAtlasCompanionMode) return;
+    btn.classList.add('is-enabled');
+    var hasExt = isAtlasExtensionPresent();
+    var armed = hasExt && isCompanionArmed();
+    btn.classList.toggle('needs-download', !hasExt);
+    btn.classList.toggle('is-ready', hasExt && !armed);
+    btn.classList.toggle('is-armed', !!armed);
+    if (glyph) glyph.style.display = hasExt ? 'none' : 'inline-flex';
+    if (circle) circle.style.display = hasExt ? 'inline-block' : 'none';
+    if (label) {
+      if (!hasExt) label.textContent = 'Download Companion';
+      else if (armed) label.textContent = 'Circle ON — click to close';
+      else label.textContent = 'Float for other tools';
     }
+    btn.title = hasExt
+      ? 'Float the Atlas circle over Contact Center / Salesforce'
+      : 'Mandatory once — download & install the Companion extension to unlock Float';
+  }
+
+  function onAtlasCompanionCta() {
+    if (!isAtlasCompanionEnabled) {
+      alert('Atlas Companion is available on the published agent website only — not on localhost.');
+      return;
+    }
+    if (!isAtlasExtensionPresent()) {
+      downloadAtlasCompanionExtension();
+      return;
+    }
+    armAtlasCompanion();
   }
 
   function postCompanionCmd(cmd) {
@@ -10923,6 +11064,12 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       alert('Atlas Companion is available on the published agent website only — not on localhost.');
       return;
     }
+    // Float is locked until the extension is installed
+    if (!isAtlasExtensionPresent()) {
+      setCompanionArmed(false);
+      downloadAtlasCompanionExtension();
+      return;
+    }
     var hubUrl = location.href.split('#')[0].split('?')[0];
     if (hubUrl.slice(-1) !== '/' && hubUrl.indexOf('.html') === -1) hubUrl += '/';
 
@@ -10934,14 +11081,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       var hidePanel = document.getElementById('atlas-ext-install-panel');
       if (hidePanel) hidePanel.style.display = 'none';
       if (typeof showAtlasToast === 'function') showAtlasToast('Companion off');
-      return;
-    }
-
-    // Extension required for a real circle (no square window)
-    if (!isAtlasExtensionPresent()) {
-      setCompanionArmed(false);
-      showAtlasExtInstallPanel();
-      copyAtlasExtFolderPath();
+      refreshAtlasCompanionCta();
       return;
     }
 
@@ -10958,6 +11098,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         if (typeof showAtlasToast === 'function') {
           showAtlasToast('ATLAS circle is on — switch to Contact Center / Salesforce (no refresh needed).');
         }
+        refreshAtlasCompanionCta();
       }
     }
     window.addEventListener('message', onExtReply);
@@ -10970,11 +11111,15 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       if (gotExt) return;
       setCompanionArmed(false);
       showAtlasExtInstallPanel();
+      if (typeof showAtlasToast === 'function') {
+        showAtlasToast('Extension not responding — reinstall via Download Companion');
+      }
+      refreshAtlasCompanionCta();
     }, 600);
   }
 
   function popOutAtlasCompanion() {
-    armAtlasCompanion();
+    onAtlasCompanionCta();
   }
 
   function companionOutcomeGuide(node) {
@@ -11290,6 +11435,9 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   window.popOutAtlasCompanion = popOutAtlasCompanion;
   window.armAtlasCompanion = armAtlasCompanion;
   window.copyAtlasExtFolderPath = copyAtlasExtFolderPath;
+  window.downloadAtlasCompanionExtension = downloadAtlasCompanionExtension;
+  window.refreshAtlasCompanionCta = refreshAtlasCompanionCta;
+  window.onAtlasCompanionCta = onAtlasCompanionCta;
   window.showAtlasExtInstallPanel = showAtlasExtInstallPanel;
   window.expandAtlasCompanionSquare = expandAtlasCompanionSquare;
   window.collapseAtlasCompanionCircle = collapseAtlasCompanionCircle;
@@ -11426,7 +11574,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
     setLocalhostPushStatus('Saving to localhost…', null);
-    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v73', JSON.stringify(cmsData)); } catch (e) {}
     try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
     pushLiveUpdateToServer('Save to localhost (UI button)').then(function(sync) {
       if (sync && sync.ok) {
