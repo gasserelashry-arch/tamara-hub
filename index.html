@@ -2292,7 +2292,7 @@
       <nav class="nav-tabs">
         <button class="tab-btn active" id="tab-nav-workflow" onclick="showTopTab('workflow')">🎯 Work Flow</button>
         <button class="tab-btn" id="tab-nav-macros" onclick="showTopTab('macros')">💬 Macros Library</button>
-        <button class="tab-btn" id="tab-nav-agent" onclick="showTopTab('agent')">🔒 AI Update Agent</button>
+        <button class="tab-btn" id="tab-nav-agent" data-localhost-only="1" style="display:none;" onclick="showTopTab('agent')">🔒 AI Update Agent</button>
         <button class="tab-btn" id="tab-nav-articles" onclick="showTopTab('articles')">📚 Knowledge Articles</button>
         <button class="tab-btn" id="tab-nav-cms" onclick="showTopTab('cms')">⚙️ CMS Editor</button>
       </nav>
@@ -2637,8 +2637,8 @@
           </select>
         </div>
 
-        <!-- Quick Edit Link to Update Hub -->
-        <button type="button" class="btn-copy" style="width:100%; padding:10px; font-size:11.5px; background:rgba(255,255,255,0.08); color:var(--gold-metallic); border-color:var(--gold-border);" onclick="window.editCurrentMacroInUpdateHub()">
+        <!-- Quick Edit Link to Update Hub — localhost admin only -->
+        <button type="button" id="btn-edit-macro-update-hub" data-localhost-only="1" class="btn-copy" style="display:none; width:100%; padding:10px; font-size:11.5px; background:rgba(255,255,255,0.08); color:var(--gold-metallic); border-color:var(--gold-border);" onclick="window.editCurrentMacroInUpdateHub()">
           ✏️ Edit This Macro in Update Hub
         </button>
       </div>
@@ -3631,6 +3631,32 @@ function stripEscalationSourceLine(text) {
     var h = String(location.hostname || '').toLowerCase();
     return h === '127.0.0.1' || h === 'localhost' || h === '0.0.0.0' || h === '';
   }
+  // Update Hub / AI Update Agent is localhost vanity-admin only — never on the agent website
+  function isLocalAdminHost() {
+    return isLocalHubHostForCompanion();
+  }
+  function applyLocalhostAdminOnlyUI() {
+    var show = isLocalAdminHost();
+    var nodes = document.querySelectorAll('[data-localhost-only="1"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el) continue;
+      if (show) {
+        el.style.display = (el.tagName === 'BUTTON' && el.classList.contains('tab-btn')) ? '' : (el.id === 'btn-edit-macro-update-hub' ? 'block' : '');
+        if (el.classList.contains('tab-btn')) el.style.display = '';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+    var agentTab = document.getElementById('tab-nav-agent');
+    if (agentTab) agentTab.style.display = show ? '' : 'none';
+    var editBtn = document.getElementById('btn-edit-macro-update-hub');
+    if (editBtn) editBtn.style.display = show ? 'block' : 'none';
+    if (!show) {
+      var agentView = document.getElementById('tab-agent');
+      if (agentView) agentView.classList.remove('active');
+    }
+  }
   // Companion is agent-website only (GitHub Pages) — never on localhost admin desk
   var isAtlasCompanionEnabled = !isLocalHubHostForCompanion();
   var isAtlasCompanionMode = isAtlasCompanionEnabled && /(?:^|[?&])companion=1(?:&|$)/.test(String(location.search || ''));
@@ -4451,6 +4477,11 @@ function initData() {
   }
 
   function showTopTab(name) {
+    // Update Hub is localhost-only — never open on the published agent website
+    if (name === 'agent' && typeof isLocalAdminHost === 'function' && !isLocalAdminHost()) {
+      if (typeof showAtlasToast === 'function') showAtlasToast('Update Hub is available on localhost only');
+      name = 'workflow';
+    }
     if (name === 'agent') { syncAgentHubLockUI(); }
     var tabs = document.querySelectorAll('.tab-btn');
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
@@ -9642,6 +9673,10 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   function editCurrentMacroInUpdateHub() {
+    if (typeof isLocalAdminHost === 'function' && !isLocalAdminHost()) {
+      if (typeof showAtlasToast === 'function') showAtlasToast('Update Hub is available on localhost only');
+      return;
+    }
     var nameDrop = document.getElementById('macros-name-dropdown');
     var selId = nameDrop ? nameDrop.value : '';
     showTopTab('agent');
@@ -10310,6 +10345,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   }
 
   window.addEventListener('DOMContentLoaded', function() {
+    // Hide Update Hub on the published website; keep it on localhost only
+    try { applyLocalhostAdminOnlyUI(); } catch (eAdminUi) {}
     // Show verification gate immediately; defer heavy JSON/UI work so the panel is responsive.
     try { validateGate(); } catch (e) {}
     // Theme art is CSS-only (fast JPGs) — no heavy Image() upgrade on boot.
