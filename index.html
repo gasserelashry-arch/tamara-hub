@@ -2186,7 +2186,7 @@
   </style>
   <link rel="preload" as="image" href="assets/atlas-atm-dark-fast.jpg?v=goldtab27">
   <link rel="preload" as="image" href="assets/gate-card-vein-dark-fast.jpg?v=goldtab27">
-  <meta id="hub-lazy-rev" name="hub-revision" content="1798366714515">
+  <meta id="hub-lazy-rev" name="hub-revision" content="1798368505064">
   <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/gh/gasserelashry-arch/tamara-hub@main/data/hub_cms.json" crossorigin>
 </head>
 <body>
@@ -2453,6 +2453,7 @@
           <div class="scenario-options" id="step-options-container"></div>
         </div>
         <div id="outcome-container" class="outcome-panel" style="display:none;">
+          <div id="out-multi-topic-tabs" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;"></div>
           <div class="section-card"><div class="section-header blue">📌 1. Resolution &amp; Explanation</div><div class="section-body"><div style="margin-bottom:8px;"><strong style="color:var(--accent-blue); font-size:11px;">Part A: Agent Explanation</strong><p id="out-agent-expl" style="margin-top:3px; white-space:pre-line;"></p></div><div style="background:rgba(0,0,0,0.3); border-left:3px solid var(--accent-blue); padding:10px 14px; border-radius:4px;"><strong style="font-size:11px;">Part B: What to Inform Customer</strong><p id="out-cust-msg" style="margin-top:3px; font-style:italic; color:#e2e8f0;"></p></div></div></div>
           <div class="section-card"><div class="section-header amber">🛠 2. System Action (CS Panel &amp; Salesforce)</div><div class="section-body"><div id="out-system-action" style="white-space:pre-line;"></div><div class="sf-case-comment-box"><div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span class="sf-case-comment-label">Salesforce Case Comment</span><button class="btn-copy" style="padding:3px 8px; font-size:9.5px;" onclick="copyCaseComment()">Copy Comment</button></div><div id="out-case-comment-content"></div></div></div></div>
           <div class="section-card"><div class="section-header purple">🚀 3. Escalation &amp; SLA</div><div class="section-body"><div class="salesforce-meta-grid"><div class="meta-box"><span>Team</span><strong id="out-team">-</strong></div><div class="meta-box"><span>SLA</span><strong id="out-sla">-</strong></div><div class="meta-box"><span>Status</span><strong id="out-sf-status">-</strong></div></div></div></div>
@@ -3553,6 +3554,10 @@ function stripEscalationSourceLine(text) {
   var currentWorkflowStepNum = 1;
   var currentOutcomeNodeId = null;
   var workflowUnlocked = false;
+  // INFO "any other question? YES" parks a leaf; another topic can then show dual resolutions
+  var pendingInfoResolutions = [];
+  var multiTopicResolutions = [];
+  var activeMultiTopicIdx = 0;
   var COMPANION_STATE_KEY = 'tamara_companion_state_v1';
   var COMPANION_ARMED_KEY = 'tamara_companion_armed_v1';
   var COMPANION_CMD_KEY = 'tamara_companion_cmd_v1';
@@ -3609,7 +3614,7 @@ function initData() {
           localStorage.removeItem('tamara_live_hub_data');
         }
         // v64+: refresh topic meta/trees/policies from embedded base so renames (e.g. Normal Refund Cases) are not stuck on stale cache
-        var savedPatch = localStorage.getItem('tamara_live_hub_data_v71') || localStorage.getItem('tamara_live_hub_data_v69') || localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
+        var savedPatch = localStorage.getItem('tamara_live_hub_data_v72') || localStorage.getItem('tamara_live_hub_data_v69') || localStorage.getItem('tamara_live_hub_data_v68') || localStorage.getItem('tamara_live_hub_data_v67');
         if (savedPatch) {
           var parsedPatch = JSON.parse(savedPatch);
           // Ignore empty/corrupt cache (was wiping the desk to "Loading question...")
@@ -3695,7 +3700,7 @@ function initData() {
             }
             cmsData = parsedPatch;
             try {
-              localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData));
+              localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
               localStorage.removeItem('tamara_live_hub_data_v67');
               localStorage.removeItem('tamara_live_hub_data_v66');
               localStorage.removeItem('tamara_live_hub_data_v65');
@@ -3897,7 +3902,7 @@ function initData() {
   /* ==========================================================
      LIVE SERVER AUTO-PUSH & SAME-LINK AGENT SYNC ENGINE
      ========================================================== */
-  var CURRENT_HUB_REVISION = "1798366714515";
+  var CURRENT_HUB_REVISION = "1798368505064";
 
 
   /* ==========================================================
@@ -3970,7 +3975,7 @@ function initData() {
         if (applySinglePatchRecord(item)) appliedCount++;
       });
       if (appliedCount > 0) {
-        try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
         try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
         pushLiveUpdateToServer('Applied ' + appliedCount + ' AI Patch(es)');
         populateAgentDropdowns();
@@ -4019,7 +4024,7 @@ function initData() {
           }
         }
         if (newlyApplied > 0) {
-          try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+          try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
           try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e) {}
           pushLiveUpdateToServer('Remote Cloud Sync (' + newlyApplied + ' patches)');
           populateAgentDropdowns();
@@ -4065,7 +4070,7 @@ function initData() {
         cmsData.slaSources.lastRemoteCsvRows = Math.max(0, lines.length - 1);
         cmsData.slaSources.lastRemoteSyncAt = new Date().toISOString();
         cmsData.slaSources.lastRemoteCsvPreview = lines.slice(0, 6).join('\n');
-        try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+        try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
         if (statusEl) {
           statusEl.innerHTML = '✅ Linked sheet reachable (' + cmsData.slaSources.lastRemoteCsvRows + ' data rows). Due Date doc stays linked for reference. For full verified re-apply (5× topic checks), run <strong>Sync_SLA_From_Downloads.bat</strong> after updating the local files.';
         }
@@ -4241,7 +4246,7 @@ function initData() {
                   .then(function(data) {
                     if (data && data.cmsData) {
                       cmsData = data.cmsData;
-                      try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+                      try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
                       initOfficialIssueTypes();
                       refreshOfficialIssueTypeDropdowns();
                     }
@@ -4488,7 +4493,7 @@ function initData() {
       localStorage.removeItem('tamara_live_hub_data_v65');
       localStorage.removeItem('tamara_live_hub_data_v64');
       localStorage.removeItem('tamara_live_hub_data_v67');
-      localStorage.removeItem('tamara_live_hub_data_v71');
+      localStorage.removeItem('tamara_live_hub_data_v72');
       localStorage.removeItem('tamara_live_macros_v63');
       localStorage.removeItem('tamara_live_macros_v65');
     } catch (e) {}
@@ -4497,7 +4502,7 @@ function initData() {
     try {
       if (dbElem && dbElem.textContent) cmsData = JSON.parse(dbElem.textContent);
       if (mElem && mElem.textContent) masterMacros = JSON.parse(mElem.textContent);
-      try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e2) {}
+      try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e2) {}
       try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros)); } catch (e3) {}
     } catch (e) {}
     if (typeof initOfficialIssueTypes === 'function') initOfficialIssueTypes();
@@ -5458,12 +5463,107 @@ function initData() {
 
   function paymentReasonCodeEndConfirm() {
     return {
-      prompt: 'Is the customer’s question about the SAME topic or ANOTHER topic?',
+      prompt: 'Is the Issue got sorted?',
       options: [
-        { text: 'Same topic → restart this topic navigation', next: 'step1' },
-        { text: 'Another topic → show this topic resolution, then pick the other topic from the list', next: 'HUB_PICK_OTHER_TOPIC' }
+        { text: 'YES → show the resolution', next: 'HUB_CALL_WRAP_OK' },
+        { text: 'NO → Show the topic from the beginning', next: 'step1' }
       ]
     };
+  }
+
+  function topicDisplayName(topicId) {
+    var meta = (cmsData && cmsData.topics || []).find(function(t) { return t.id === topicId; });
+    return (meta && meta.name) || topicId || 'Topic';
+  }
+
+  function parkInfoResolution(leafId, topicId) {
+    if (!leafId || !cmsData || !cmsData.nodes || !cmsData.nodes[leafId]) return;
+    var tid = topicId || activeTopic;
+    pendingInfoResolutions = (pendingInfoResolutions || []).filter(function(p) {
+      return !(p.topicId === tid && p.leafId === leafId);
+    });
+    pendingInfoResolutions.push({
+      topicId: tid,
+      topicName: topicDisplayName(tid),
+      leafId: leafId,
+      node: cmsData.nodes[leafId]
+    });
+    if (pendingInfoResolutions.length > 4) pendingInfoResolutions = pendingInfoResolutions.slice(-4);
+  }
+
+  function showMultiTopicPopup(count) {
+    var existing = document.getElementById('atlas-multi-topic-modal');
+    if (existing) existing.remove();
+    var modal = document.createElement('div');
+    modal.id = 'atlas-multi-topic-modal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);padding:16px;';
+    modal.innerHTML =
+      '<div style="max-width:420px;width:100%;background:var(--card-bg,#1a1228);border:1.5px solid var(--gold-metallic,#d4af37);border-radius:12px;padding:18px 20px;color:var(--text-bright,#fff);box-shadow:0 12px 40px rgba(0,0,0,0.45);">' +
+        '<div style="font-size:11px;font-weight:800;color:var(--gold-metallic,#d4af37);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Multiple topics on this contact</div>' +
+        '<div style="font-size:16px;font-weight:800;margin-bottom:8px;">There is more than 1 topic</div>' +
+        '<div style="font-size:13px;line-height:1.5;color:var(--text-muted,#cbd5e1);margin-bottom:14px;">' +
+          'Customer asked about <strong style="color:var(--gold-metallic,#d4af37);">' + count + ' topics</strong>. Use the resolution tabs to open each answer and get all the info.' +
+        '</div>' +
+        '<button type="button" class="btn-copy" id="atlas-multi-topic-ok" style="width:100%;padding:10px 14px;">Got it — show both resolutions</button>' +
+      '</div>';
+    document.body.appendChild(modal);
+    var ok = document.getElementById('atlas-multi-topic-ok');
+    if (ok) ok.onclick = function() { modal.remove(); };
+    modal.onclick = function(e) { if (e.target === modal) modal.remove(); };
+  }
+
+  function renderMultiTopicTabs() {
+    var tabs = document.getElementById('out-multi-topic-tabs');
+    if (!tabs) return;
+    if (!multiTopicResolutions || multiTopicResolutions.length < 2) {
+      tabs.style.display = 'none';
+      tabs.innerHTML = '';
+      return;
+    }
+    tabs.style.display = 'flex';
+    tabs.innerHTML = '';
+    multiTopicResolutions.forEach(function(item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-copy';
+      btn.style.cssText = 'padding:8px 12px;font-weight:800;' + (idx === activeMultiTopicIdx
+        ? 'border-color:var(--gold-metallic);background:rgba(212,175,55,0.18);'
+        : '');
+      btn.textContent = 'Resolution ' + (idx + 1) + ': ' + (item.topicName || item.topicId);
+      btn.onclick = function() {
+        activeMultiTopicIdx = idx;
+        presentFinalOutcome(item.node, item.leafId, { skipMultiBuild: true });
+        renderMultiTopicTabs();
+      };
+      tabs.appendChild(btn);
+    });
+  }
+
+  function buildMultiTopicBundle(currentLeafId) {
+    var current = {
+      topicId: activeTopic,
+      topicName: topicDisplayName(activeTopic),
+      leafId: currentLeafId,
+      node: cmsData.nodes[currentLeafId]
+    };
+    var others = (pendingInfoResolutions || []).filter(function(p) {
+      return p && p.leafId && p.leafId !== currentLeafId && p.topicId !== activeTopic;
+    });
+    if (!others.length) {
+      multiTopicResolutions = [];
+      activeMultiTopicIdx = 0;
+      // consume same-topic parks silently
+      pendingInfoResolutions = (pendingInfoResolutions || []).filter(function(p) {
+        return p.topicId !== activeTopic;
+      });
+      return false;
+    }
+    multiTopicResolutions = others.concat([current]).slice(-2);
+    // prefer showing newest (current) first as active tab index last
+    activeMultiTopicIdx = multiTopicResolutions.length - 1;
+    pendingInfoResolutions = [];
+    showMultiTopicPopup(multiTopicResolutions.length);
+    return true;
   }
 
   function presentPaymentReasonCodeOutcome(lookup, typedCode, expectedStatus) {
@@ -5584,6 +5684,22 @@ function initData() {
     currentStepPath.push('Step ' + stepNum);
     currentOutcomeNodeId = null;
     var nxt = resolveWorkflowNext(opt && opt.next);
+    if (nxt === 'HUB_INFO_CONTINUE') {
+      parkInfoResolution(opt && opt.park_leaf, (opt && opt.park_topic) || activeTopic);
+      if (typeof showAtlasToast === 'function') {
+        showAtlasToast('Continue navigation — pick another scenario or another topic. Parked resolution will stay available.');
+      }
+      var stepBoxC = document.getElementById('step-container');
+      var outcomeBoxC = document.getElementById('outcome-container');
+      if (outcomeBoxC) outcomeBoxC.style.display = 'none';
+      if (stepBoxC) stepBoxC.style.display = 'block';
+      currentStepPath = ['Start'];
+      currentWorkflowStepKey = 'step1';
+      currentWorkflowStepNum = 1;
+      renderWorkflowStep('step1', 1);
+      if (typeof syncCompanionState === 'function') syncCompanionState();
+      return;
+    }
     if (nxt === 'TRF_OPEN_PANEL') {
       showTransfersSlaPanel(true);
       if (typeof syncCompanionState === 'function') syncCompanionState();
@@ -5699,12 +5815,19 @@ function initData() {
     if (typeof syncCompanionState === 'function') syncCompanionState();
   }
 
-  function presentFinalOutcome(node, nodeIdHint) {
+  function presentFinalOutcome(node, nodeIdHint, opts) {
+    opts = opts || {};
     var stepBox = document.getElementById('step-container');
     var outcomeBox = document.getElementById('outcome-container');
     if (stepBox) stepBox.style.display = 'none';
     if (outcomeBox) outcomeBox.style.display = 'flex';
     currentOutcomeNodeId = nodeIdHint || (node && (node.id || node.nodeId)) || currentOutcomeNodeId;
+    if (!opts.skipMultiBuild && currentOutcomeNodeId) {
+      buildMultiTopicBundle(currentOutcomeNodeId);
+      renderMultiTopicTabs();
+    } else if (opts.skipMultiBuild) {
+      renderMultiTopicTabs();
+    }
     if (!currentOutcomeNodeId && node && cmsData && cmsData.nodes) {
       Object.keys(cmsData.nodes).some(function(k) {
         if (cmsData.nodes[k] === node) { currentOutcomeNodeId = k; return true; }
@@ -5806,22 +5929,11 @@ function initData() {
     if (pathEl) pathEl.innerText = resolvedFull;
     if (closureEl) closureEl.value = '2-Resolved';
 
-    // Topic-specific end confirms on the resolution page (press tabs)
-    // Fallback: every scenario must end with YES/NO even if a leaf missed end_confirm in data
+    // Optional leaf end_confirm (most topics use pre-leaf ACTION/INFO gates instead)
     var endWrap = document.getElementById('out-end-confirm-wrap');
     var endPrompt = document.getElementById('out-end-confirm-prompt');
     var endOpts = document.getElementById('out-end-confirm-options');
     var endConfirm = node && (node.end_confirm || null);
-    if (!endConfirm || !Array.isArray(endConfirm.options) || !endConfirm.options.length) {
-      var leafKey = currentOutcomeNodeId || 'step1';
-      endConfirm = {
-        prompt: 'Is the customer’s question about the SAME topic or ANOTHER topic?',
-        options: [
-          { text: 'Same topic → restart this topic navigation', next: 'step1' },
-          { text: 'Another topic → show this topic resolution, then pick the other topic from the list', next: 'HUB_PICK_OTHER_TOPIC' }
-        ]
-      };
-    }
     var followOpts = (endConfirm && Array.isArray(endConfirm.options) && endConfirm.options.length)
       ? endConfirm.options
       : ((node && Array.isArray(node.options) && node.options.length) ? node.options : null);
@@ -6217,7 +6329,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
   function persistOfficialIssueTypes(reasonLabel) {
     if (!cmsData) cmsData = {};
     cmsData.officialIssueTypes = officialIssueTypes.slice();
-    try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
     refreshOfficialIssueTypeDropdowns();
     pushLiveUpdateToServer(reasonLabel || 'Official Issue Type Taxonomy Update');
   }
@@ -6593,7 +6705,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
 
   function persistSlaManager(reasonLabel) {
     if (!cmsData) return;
-    try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
     populateSlaCatalogSelect();
     populateSlaMgrNodeLinkSelect();
     if (typeof populateTransfersSlaDropdowns === 'function') {
@@ -8900,7 +9012,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
     }
 
     try {
-      localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData));
+      localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
     } catch(e) {
       console.warn("Storage save warning:", e);
     }
@@ -9680,7 +9792,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         }
       });
     });
-    try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
     return cleared;
   }
 
@@ -10262,7 +10374,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         try { initDecisionStepChain(); } catch (e) {}
         try { populateAgentDropdowns(); } catch (e) {}
         try {
-          localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData));
+          localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData));
           localStorage.removeItem('tamara_live_hub_data_v67');
           localStorage.removeItem('tamara_live_hub_data_v66');
           localStorage.removeItem('tamara_live_hub_data_v65');
@@ -10288,7 +10400,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       var tip = document.getElementById('gate-data-loading');
       // Instant paint from last visit cache while network refresh runs.
       try {
-        var cachedCms = localStorage.getItem('tamara_live_hub_data_v71');
+        var cachedCms = localStorage.getItem('tamara_live_hub_data_v72');
         var cachedMacros = localStorage.getItem('tamara_live_macros_v65');
         if (cachedCms) {
           var parsed = JSON.parse(cachedCms);
@@ -10978,18 +11090,8 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
         setVal('atlas-companion-macro', guide.macro);
         setVal('atlas-companion-comment', guide.comment);
       }
-      // Show topic-specific YES/NO end confirms as press tabs (same as main desk)
+      // Leaf end_confirm tabs (most topics use pre-leaf ACTION/INFO gates in the step list)
       var endConfirm = node.end_confirm || null;
-      if (!endConfirm || !Array.isArray(endConfirm.options) || !endConfirm.options.length) {
-        var leafKeyC = currentOutcomeNodeId || 'step1';
-        endConfirm = {
-          prompt: 'Is the customer’s question about the SAME topic or ANOTHER topic?',
-          options: [
-            { text: 'Same topic → restart this topic navigation', next: 'step1' },
-            { text: 'Another topic → show this topic resolution, then pick the other topic from the list', next: 'HUB_PICK_OTHER_TOPIC' }
-          ]
-        };
-      }
       var followOpts = (endConfirm && Array.isArray(endConfirm.options) && endConfirm.options.length)
         ? endConfirm.options
         : ((Array.isArray(node.options) && node.options.length) ? node.options : null);
@@ -11324,7 +11426,7 @@ var officialIssueTypes = DEFAULT_OFFICIAL_ISSUE_TYPES.slice();
       return;
     }
     setLocalhostPushStatus('Saving to localhost…', null);
-    try { localStorage.setItem('tamara_live_hub_data_v71', JSON.stringify(cmsData)); } catch (e) {}
+    try { localStorage.setItem('tamara_live_hub_data_v72', JSON.stringify(cmsData)); } catch (e) {}
     try { localStorage.setItem('tamara_live_macros_v65', JSON.stringify(masterMacros || [])); } catch (e) {}
     pushLiveUpdateToServer('Save to localhost (UI button)').then(function(sync) {
       if (sync && sync.ok) {
